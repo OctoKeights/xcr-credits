@@ -208,7 +208,7 @@ only replaced, so the software now recognises them and moves people off them:
    OS-CSPRNG fix. The replacement version-marked key (`5209f3b37291…`) is stored strictly offline
    with an air-gapped 24-word paper backup, and `OFFICIAL_RELEASE_CLASSICAL_PUBKEY_HEX` pins it. The
    handover release, build 117 (`0.4.117.696abc1`), was signed with the old key and published to
-   the `desktop-binaries` branch, so installed apps accept it and from then on trust only the new
+   the `desktop-binaries` branch, since removed, so installed apps accept it and from then on trust only the new
    key. Every later release is signed with the new key. An app that missed build 117 can't update
    itself again; it needs a fresh download.
 2. **Validators: replaced 2026-11-30.** All three seed validators run build 119

@@ -2,7 +2,7 @@
 
 # Getting started with Credits
 
-Welcome to Credits. At launch the published apps are the node and a small command-line wallet for Linux and Windows: make or restore a wallet, see the balance, send, receive, and talk to a node. This guide then walks through the windowed desktop, which is released after that, Linux first and then Windows, and through sending, receiving, trading, protecting your savings, and earning. Android follows the desktop apps. Mac, iPhone and iPad are last. Each of those releases waits until the one before it has been out long enough to see how people use it.
+Welcome to Credits. At launch the published apps are the node and a text wallet for Linux and Windows: make or restore a wallet, see the balance, send, receive, and talk to a node. You build them from source. This guide then walks through the windowed desktop, which is released after that, Linux first and then Windows, and through sending, receiving, trading, protecting your savings, and earning. Android follows the desktop apps. Mac, iPhone and iPad are last. Each of those releases waits until the one before it has been out long enough to see how people use it.
 
 Credits Desktop groups its screens in a sidebar: **Home**, **Activity**, **Pay**, **Trade**, **Grow**, **Other assets**, **Together**, **Ownership**, **Mining and proving**, **Node**, **Security and recovery**, **Settings** and **Advanced**. Credits Mobile (coming soon) has five tabs: **Home**, **Pay**, **Trade**, **Grow** and **You**. Some features are available only in the command-line wallet, `xcr-cli`; this guide says so where that is the case. Give `xcr-cli` the network with `--testnet` (or `--devnet` for a local development network); without one it uses mainnet's keys and signs for mainnet. Every signature names the network it was made for, so use the same network as the node you send to: a node refuses anything signed for another network.
 
@@ -10,42 +10,33 @@ Credits Desktop groups its screens in a sidebar: **Home**, **Activity**, **Pay**
 
 ---
 
-## 1. Install Credits Desktop
+## 1. Build the text wallet and the node
 
-Each release of Credits Desktop has its own installer, which installs that release and no other. Replace `<tag>` with a tag from the [releases page of `xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop/releases).
+There is no published executable. You build the two text programs from source. You need Rust 1.88 or later, and three checkouts side by side: [`xcr-core`](https://github.com/xcr-org/xcr-core), [`xcr-tui`](https://github.com/xcr-org/xcr-tui), and the package for your system, [`xcr-tui-linux`](https://github.com/xcr-org/xcr-tui-linux) or [`xcr-tui-windows`](https://github.com/xcr-org/xcr-tui-windows).
 
-Download the installer, check it, read it, then run it. The installer attached to a release is listed in that release's `SHA256SUMS.txt`, and the release workflow's build-provenance attestation covers it, so `gh attestation verify` (the [GitHub CLI](https://cli.github.com), signed in) shows it is the file `xcr-org/xcr-desktop`'s release workflow published for that tag.
+On Linux:
 
-On Windows (64-bit x86), in PowerShell:
+```bash
+git clone https://github.com/xcr-org/xcr-core.git
+git clone https://github.com/xcr-org/xcr-tui.git
+git clone https://github.com/xcr-org/xcr-tui-linux.git
+cd xcr-tui-linux
+sh install.sh
+```
+
+`install.sh` builds `credits-wallet` and `credits-node` and copies them to `~/.local/bin`. Read the script before you run it. `sh install.sh --start` also starts the node.
+
+On Windows, in PowerShell, from `xcr-tui-windows` after the same three clones:
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing https://github.com/xcr-org/xcr-desktop/releases/download/<tag>/install-desktop.ps1 -OutFile install-desktop.ps1
-gh attestation verify install-desktop.ps1 --repo xcr-org/xcr-desktop
-notepad install-desktop.ps1          # read it
-powershell -ExecutionPolicy Bypass -File .\install-desktop.ps1 -RequireAttestation
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-This installs `xcr-desktop.exe` in `%LOCALAPPDATA%\Programs\Credits` and adds a **Credits Wallet & Miner** shortcut to your desktop and Start menu.
+Read `install.ps1` before you run it. It copies `credits-wallet.exe` and `credits-node.exe` to `%LOCALAPPDATA%\Credits\bin` and adds that directory to your user PATH. `-StartNode` starts the node after the copy.
 
-On Linux (x86-64):
+The node pays its own wallet until you choose **Pay this wallet** in `credits-wallet`. Stop the node and start it again after that choice. Coins already in the node's own wallet stay there.
 
-```bash
-curl --proto '=https' --tlsv1.2 -fsSLO \
-  https://github.com/xcr-org/xcr-desktop/releases/download/<tag>/install-desktop.sh
-gh attestation verify install-desktop.sh --repo xcr-org/xcr-desktop
-less install-desktop.sh              # read it
-XCR_REQUIRE_ATTESTATION=1 bash install-desktop.sh
-```
-
-With `XCR_REQUIRE_ATTESTATION=1` (Linux) or `-RequireAttestation` (Windows) the installer refuses to install the app unless its attestation verifies too. Without the GitHub CLI, leave out the `gh` line and the setting: the installer then checks the app only against `SHA256SUMS.txt` from the same release.
-
-This installs `xcr-desktop` in `~/.local/bin`. The [`xcr-org/xcr-desktop` README](https://github.com/xcr-org/xcr-desktop#readme) lists what the installers check. To build from source instead, you need Rust 1.88 or later and a checkout of `xcr-org/xcr-desktop`:
-
-```bash
-cargo run --release -p xcr-desktop
-```
-
-The installers above are for the windowed desktop, which is not the launch release. Linux is published first, then Windows, with a gap between them. Android follows those. Mac, iPhone and iPad are last. Each step waits until the one before it has been out long enough to see how people use it. Their code stays in the open in [`xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop), [`xcr-org/xcr-ios`](https://github.com/xcr-org/xcr-ios) and [`xcr-org/xcr-android`](https://github.com/xcr-org/xcr-android), and the phone apps share the interface and light-client engine in [`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui).
+The windowed desktop, Android, and Mac, iPhone and iPad come later. Each waits until the one before it has been out long enough to see how people use it. The rest of this guide describes that windowed desktop. It is not a download.
 
 ---
 

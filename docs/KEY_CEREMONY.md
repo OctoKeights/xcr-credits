@@ -321,7 +321,7 @@ Git Bash. Plug in `PUBLIC`; it is called `/e` below, so use its real drive lette
      `desktop-X.Y.N`;
    - `scripts\publish-desktop-release.ps1 -ReleaseTag desktop-X.Y.N -Policy <xcrmsig1_…> -ClassicalWallet <KEY-C>\release-C.wallet`;
    - when three key custodians have replied, the same script with `-AuthorisationKeys` their three lines.
-   The `desktop-binaries` branch keeps serving installed apps; don't delete it.
+   There is no binaries branch. The text wallet and the node are built from source.
 7. Send every key custodian the `xcrmsig1_` policy text from `policy.txt`, which is public.
 8. Put `KEY-C` back where it is kept. It is plugged in only to approve an updated version.
 

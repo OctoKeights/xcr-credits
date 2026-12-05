@@ -26,12 +26,9 @@ Credits (`XCR`, symbol `∀`) is an open-source currency protocol written in Rus
 | Repository | Contents |
 | :--- | :--- |
 | **[`xcr-org/xcr-core`](https://github.com/xcr-org/xcr-core)** *(this repository)* | Zero-dependency core protocol, `xcr-node`, `xcr-cli`, the wallet libraries (`xcr-sdk`, `xcr-wallet`) and the protocol specifications (`docs/`) |
-| **[`xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop)** | Credits Desktop (`xcr-desktop`) for Windows and Linux (macOS coming soon), plus signed desktop release manifests |
-| **[`xcr-org/xcr-ios`](https://github.com/xcr-org/xcr-ios)** | Credits for iPhone & iPad, coming soon (`xcr-ios`: UIKit, Keychain/Face ID, AVFoundation camera) |
-| **[`xcr-org/xcr-android`](https://github.com/xcr-org/xcr-android)** | Credits for Android, coming soon (`xcr-android`: NativeActivity, Android Keystore JNI, NDK Camera2) |
-| **[`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui)** | Shared `#![forbid(unsafe_code)]` design system (`xcr-ui`) and mobile light-client engine (`xcr-mobile`) |
-| **[`xcr-org/xcr-gateway`](https://github.com/xcr-org/xcr-gateway)** | Self-hosted merchant HTTP/JSON-RPC POS (`xcr-gateway`), live browser wallet, explorer feed, and EVM HTLC contracts |
-| **[`xcr-org/xcr-web`](https://github.com/xcr-org/xcr-web)** | Official websites (`xcr-credits.com`, `.org`, `.dev`, `.net`), shared design tokens, and brand kit |
+| **[`xcr-org/xcr-tui`](https://github.com/xcr-org/xcr-tui)** | Shared behaviour of the text wallet and the text node |
+| **[`xcr-org/xcr-tui-linux`](https://github.com/xcr-org/xcr-tui-linux)** | Linux package: `credits-wallet` and `credits-node`, one install |
+| **[`xcr-org/xcr-tui-windows`](https://github.com/xcr-org/xcr-tui-windows)** | Windows package: the same two programs, one installer |
 
 ---
 
@@ -108,7 +105,7 @@ The workspace is kept in three layers. A crate may depend on the layers above it
 
 ### Install a release build
 
-**Release order.** At launch, Credits publishes the node (`xcr-node` for Linux x86-64 and ARM64) and a small command-line wallet for Linux and Windows. That wallet is the desktop app cut down to what gets a person onto the network: make or restore a wallet, see the balance, send, receive, and talk to a node. The windowed desktop follows, Linux first and then Windows. Android follows those. Mac, iPhone and iPad are last, and they are looked at together. Each step waits until the one before it has been out long enough to see how people use it. The next release is not scheduled on top of the last. The later apps stay in the open repositories and are not released until their step.
+**Release order.** At launch, Credits publishes the node and a text wallet for Linux and Windows. The wallet makes or restores a wallet, shows the balance, sends, receives, and talks to a node. The windowed desktop follows, Linux first and then Windows. Android follows those. Mac, iPhone and iPad are last, and they are looked at together. Each step waits until the one before it has been out long enough to see how people use it. The public repositories are this one and the three text-app repositories above.
 
 Take the install script from a release tag (`<tag>` as listed on the [releases page](https://github.com/xcr-org/xcr-core/releases), for example `v0.5.2-testnet`), read it, then run it. Never pipe a script from the `main` branch into a shell: `main` changes with every push, and a tag does not.
 
@@ -127,7 +124,7 @@ notepad install.ps1                  # read it
 $env:XCR_VERSION = "<tag>"; powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Credits Desktop has its own installers, one for each updated version, in [`xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop#install); see also [Getting started](docs/GETTING_STARTED.md).
+The text wallet and the text node are built from source. Check out `xcr-core`, `xcr-tui`, and either `xcr-tui-linux` or `xcr-tui-windows` as sibling directories, then run that package's `install.sh` or `install.ps1`. The steps are in [Getting started](docs/GETTING_STARTED.md). There is no published executable to download.
 
 What these commands trust: the script as it is at that tag. It installs the updated version `XCR_VERSION` names (without it, the newest updated version on a channel, `XCR_CHANNEL`, `testnet` until Mainnet launches, named by a signed archive manifest), and checks the manifest and the archive with `xcr-release-verify`, a small program whose SHA-256 the script pins, under the authentication key and the release key the script pins. A forged or changed archive is refused even if whoever changed it also changed the checksum next to it. **Until the release key is pinned** (it is not yet) there is no authorisation key to check: for a testnet updated version the script says so in a warning and checks the archive only against the SHA-256 file published with that [updated version](https://github.com/xcr-org/xcr-core/releases), which catches a damaged download but not a forged one. **A Mainnet updated version is never installed that way:** asked for the `mainnet` channel or a tag without `testnet` in it, a script that can't check the authentication key and the release key installs nothing and exits with status 1.
 

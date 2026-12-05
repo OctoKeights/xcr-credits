@@ -183,7 +183,6 @@ file unchanged.
 | :--- | :--- | :--- | :--- |
 | `main` | All seven | The next release. Every change lands here first. | Pull requests (today: the maintainer directly) |
 | `release/X.Y` | `xcr-core`, `xcr-gateway`, `xcr-ui`, `xcr-desktop`, `xcr-ios`, `xcr-android` | One release series (`0.5`, `0.6`, …): its release candidates, its point releases and fixes copied from `main`. Never merged back. | Maintainers, by copying commits from `main` |
-| `desktop-binaries` | `xcr-desktop` (default branch) | The signed `desktop-update.manifest` and binaries that installed apps read. | The publish script only |
 | `explorer-data` | `xcr-gateway` | The network snapshot (`explorer.json`) that the explorer page reads. Rewritten every run. | `.github/workflows/explorer.yml` only |
 
 `xcr-web` has no release branch: the websites publish from `main` (Tier 1), and their reference
@@ -359,8 +358,7 @@ Dependabot alerts.
 
 **Each repository → Settings → Rules → Rulesets → New branch ruleset.**
 - Name `protect-main-and-releases`, enforcement **Active**, bypass list **empty**.
-- Targets: include the default branch (for `xcr-desktop`, add `main` by name, because its
-  default branch is `desktop-binaries`) and the pattern `release/**`.
+- Targets: include the default branch and the pattern `release/**`.
 - Rules: Restrict deletions; Require linear history; Require signed commits; Block force pushes;
   Require a pull request before merging, with 2 required approvals, "Dismiss stale pull request
   approvals when new commits are pushed", "Require review from Code Owners", "Require approval of
