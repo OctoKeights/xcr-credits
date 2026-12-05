@@ -110,7 +110,7 @@ jobs:
           cat launch-readiness.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run release-optimized build & smoke simulation
-        run: cargo run --release -p xcr-node-engine --example genesis_simulation
+        run: cargo run --release -p xcr-node --example genesis_simulation
 
   # Testing layers 3 and 4 (docs/TESTING.md): scenarios and attack tests on a private network
   # of real xcr-headless-node processes (crates/xcr-testnet). Run on every merge to main; the long ones
@@ -132,7 +132,7 @@ jobs:
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Build the node the tests start
-        run: cargo build -p xcr-node-engine --bin xcr-headless-node
+        run: cargo build -p xcr-node --bin xcr-headless-node
 
       - name: Network scenarios and attack tests
         run: cargo test -p xcr-testnet
@@ -227,7 +227,7 @@ jobs:
 
       - name: Build xcr-headless-node and package it like a release
         run: |
-          cargo build -p xcr-node-engine -p xcr-cli -p xcr-release
+          cargo build -p xcr-node -p xcr-cli -p xcr-release
           sh scripts/package-node.sh target/debug/xcr-headless-node x86_64 ../release
 
       - name: install.sh installs a signed release and refuses a forged one

@@ -32,7 +32,7 @@ jobs:
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Build the node the network tests start
-        run: cargo build -p xcr-node-engine --bin xcr-headless-node
+        run: cargo build -p xcr-node --bin xcr-headless-node
 
       # Every ignored test except the two Mainnet readiness gates (release.yml runs those) and
       # the attack tests of open weaknesses (named open_weakness_*, expected to fail; next step).

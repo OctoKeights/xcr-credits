@@ -40,7 +40,7 @@
 //! This crate is part of the rules layer (`docs/UPGRADES.md` §10): every node must get the same
 //! answer, or the committee cannot agree. A change to what it returns is a network upgrade. It is
 //! sealed like `xcr-contracts`: it reads no file, socket, clock or random generator. The node
-//! engine (`xcr-node-engine`) passes in the clock and what the node has seen, and applies the answer.
+//! engine (`xcr-node`) passes in the clock and what the node has seen, and applies the answer.
 
 #![forbid(unsafe_code)]
 

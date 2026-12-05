@@ -69,7 +69,7 @@ use xcr_cli::{
 };
 use xcr_consensus::{NetworkProfile, RuleSchedule};
 use xcr_net_link::NodeRpcResponse;
-use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
+use xcr_node::{MeshPeerConfig, run_mesh_peer};
 use xcr_sdk::new_master_seed;
 use xcr_stark::pool::LegacySweepKey;
 use xcr_types::{Address, Amount, MIN_BASE_FEE_BITS, split_bits_by_bps};

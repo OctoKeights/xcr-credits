@@ -76,7 +76,7 @@ fn merchant(tag: &str) -> String {
         .meta_address()
         .to_uri()
 }
-use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
+use xcr_node::{MeshPeerConfig, run_mesh_peer};
 use xcr_types::{Amount, EpochId, Hash32};
 
 const ENV_PEER_DATADIR: &str = "XCR_TEST_MESH_DATADIR";
@@ -266,15 +266,15 @@ fn four_process_encrypted_p2p_mesh_quorum_and_late_joiner_sync() {
             .unwrap_or(60_000);
         let bind_addr: SocketAddr = "127.0.0.1:0".parse().unwrap();
         let network = if env::var(ENV_PEER_NETWORK).is_ok_and(|v| v == "devnet") {
-            xcr_node_engine::NetworkProfile::LocalDevnet
+            xcr_node::NetworkProfile::LocalDevnet
         } else {
-            xcr_node_engine::NetworkProfile::TestnetBeta
+            xcr_node::NetworkProfile::TestnetBeta
         };
         let rules = env::var(ENV_PEER_FEE_ACTIVATION)
             .ok()
             .and_then(|v| v.parse::<u64>().ok())
             .map(|at| {
-                xcr_node_engine::RuleSchedule::for_network(network)
+                xcr_node::RuleSchedule::for_network(network)
                     .with_local_test_activation(EpochId(at), |r| {
                         r.min_base_fee_bits = RAISED_MIN_FEE_BITS;
                     })

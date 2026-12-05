@@ -55,7 +55,7 @@ which transaction.
 | SHA-3 / SHAKE (building block for ML-DSA and ML-KEM) | `xcr-crypto/src/keccak.rs` | FIPS 202 Keccak-f[1600] | Safe (Grover only). Passes every NIST CAVP vector (§9, item 4) |
 | ML-DSA-65 signatures (for hybrid accounts) | `xcr-crypto/src/ml_dsa.rs` | FIPS 204 module lattices | Quantum-safe. Passes every applicable NIST ACVP vector (§9, item 5). Used by every hybrid account, validator vote and multisig member |
 | ML-KEM-768 key exchange | `xcr-crypto/src/ml_kem.rs` | FIPS 203 module lattices | Quantum-safe. Passes every NIST ACVP vector (item 8). Used by the transport, stealth addresses, pool notes and Heartbeat Legacy Split personal notes |
-| Desktop & P2P node release signing (`XCR_UPDATE_V1` V3 & `XCR_NODE_RELEASE_V1`) | `xcr-release`, `xcr-node-engine/src/self_update.rs`, `xcr-desktop/src/updater.rs` | V3 Hybrid Schnorr + ML-DSA-65 (and optional `k`-of-`n` `HybridMultisig`) alongside Curve25519 Schnorr + `32 KiB` chunk Merkle trees | Implemented across `xcr-release`, `xcr-headless-node` and `xcr-desktop` (item 15); the hybrid release key (`OFFICIAL_RELEASE_AUTHORITY_KEY_HEX`) is not yet pinned |
+| Desktop & P2P node release signing (`XCR_UPDATE_V1` V3 & `XCR_NODE_RELEASE_V1`) | `xcr-release`, `xcr-node/src/self_update.rs`, `xcr-desktop/src/updater.rs` | V3 Hybrid Schnorr + ML-DSA-65 (and optional `k`-of-`n` `HybridMultisig`) alongside Curve25519 Schnorr + `32 KiB` chunk Merkle trees | Implemented across `xcr-release`, `xcr-headless-node` and `xcr-desktop` (item 15); the hybrid release key (`OFFICIAL_RELEASE_AUTHORITY_KEY_HEX`) is not yet pinned |
 
 ---
 
@@ -1067,7 +1067,7 @@ verifier, the base of the quantum-safe shielded pool (§6.7).
     pool's notes and balance are part of the state root and the locked-supply total. Replay
     and compaction rebuild the pool exactly; the compaction test fails if the pool's
     compaction block is switched off.
-  - **Node** (the rules in `xcr-ops/src/pq_pool.rs`, run by `xcr-node-engine/src/pq_pool.rs`): it checks the fee, the anchor, the nullifiers (new
+  - **Node** (the rules in `xcr-ops/src/pq_pool.rs`, run by `xcr-node-ledger/src/pq_pool.rs`): it checks the fee, the anchor, the nullifiers (new
     and distinct), the deposit signature and balance, that the withdrawal Pocket exists, and
     the turnstile. Then it verifies the proof and writes the record.
   - **Pool conservation in every build (E18, 2026-12-04):** the node's check that the new pool

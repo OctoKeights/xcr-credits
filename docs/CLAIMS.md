@@ -64,7 +64,7 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - proof: 🟦 wiring
 - doc: docs/CONSENSUS_PONC.md | "This class was once for phones"
 - doc: docs/WHITEPAPER.md | "Phones don't mine: only nodes do."
-- test: crates/xcr-node-engine/src/mesh_node/share_work_tests.rs::no_network_accepts_earn_only_work
+- test: crates/xcr-node/src/mesh_node/share_work_tests.rs::no_network_accepts_earn_only_work
 
 ## CLAIM-MINE-02: Nodes earn rewards for relaying peer traffic via verified receipts, bounded by anti-collusion limits, square-root diminishing returns, and a self-adjusting relay share capped at 50%
 
@@ -81,9 +81,9 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - launch: 🔹 not required
 - proof: 🟦 wiring
 - doc: docs/CONSENSUS_PONC.md | "**OpenCL runs outside the node.**"
-- test: crates/xcr-node-engine/src/mesh_node/gpu_prover.rs::a_gpu_worker_that_crashes_is_stopped_restarted_after_a_pause_then_given_up
-- test: crates/xcr-node-engine/src/mesh_node/gpu_prover.rs::a_gpu_worker_that_hangs_or_answers_nonsense_is_stopped
-- test: crates/xcr-node-engine/src/mesh_node/gpu_prover.rs::a_nonce_from_the_gpu_earns_only_if_the_cpu_finds_the_work_in_it
+- test: crates/xcr-node/src/mesh_node/gpu_prover.rs::a_gpu_worker_that_crashes_is_stopped_restarted_after_a_pause_then_given_up
+- test: crates/xcr-node/src/mesh_node/gpu_prover.rs::a_gpu_worker_that_hangs_or_answers_nonsense_is_stopped
+- test: crates/xcr-node/src/mesh_node/gpu_prover.rs::a_nonce_from_the_gpu_earns_only_if_the_cpu_finds_the_work_in_it
 
 # Privacy
 
@@ -103,8 +103,8 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/ZK_COMPLIANCE.md | "**Zero-knowledge proof** (`xcr_stark::CleanOriginProof`)" | "active"
-- test: crates/xcr-node-engine/src/pq_pool_innocence_attack_tests.rs::a_proof_about_clean_note_a_cannot_vouch_for_a_spend_of_note_b
-- test: crates/xcr-node-engine/src/pq_pool_innocence_attack_tests.rs::a_proof_of_innocence_cannot_be_replayed_or_reused
+- test: crates/xcr-node-ledger/src/pq_pool_innocence_attack_tests.rs::a_proof_about_clean_note_a_cannot_vouch_for_a_spend_of_note_b
+- test: crates/xcr-node-ledger/src/pq_pool_innocence_attack_tests.rs::a_proof_of_innocence_cannot_be_replayed_or_reused
 - test: crates/xcr-wallet/src/pq_wallet.rs::the_wallet_attaches_the_clean_origin_proof_and_the_recipient_verifies_it
 - test: crates/xcr-stark/tests/pool_innocence.rs::the_recipient_learns_no_leaf_path_or_commitment
 - test: crates/xcr-stark/src/clean_origin.rs::the_proof_is_bound_to_the_spend_nullifier_of_the_proven_note
@@ -116,8 +116,8 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - launch: 🔶 required
 - proof: 🟥 attack
 - doc: docs/ZK_COMPLIANCE.md | "**Carry-forward.**" | "Active"
-- test: crates/xcr-node-engine/src/pq_pool_innocence_attack_tests.rs::a_publisher_carries_a_proven_payment_forward_to_its_outputs
-- test: crates/xcr-node-engine/src/pq_pool_innocence_attack_tests.rs::a_publisher_refuses_foreign_partial_replayed_and_duplicated_proofs
+- test: crates/xcr-node-ledger/src/pq_pool_innocence_attack_tests.rs::a_publisher_carries_a_proven_payment_forward_to_its_outputs
+- test: crates/xcr-node-ledger/src/pq_pool_innocence_attack_tests.rs::a_publisher_refuses_foreign_partial_replayed_and_duplicated_proofs
 - test: crates/xcr-stark/src/clean_origin.rs::a_clean_leaf_names_a_note_at_its_pool_position
 - note: Per ZK_COMPLIANCE.md §4 items 1 and 6, each leaf commits to a note at its exact pool index, H(cm, position); publishers verify proofs against their own published roots, network finality of the spend, and unambiguous output positions without requiring consensus changes.
 
@@ -129,8 +129,8 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - doc: docs/ZK_COMPLIANCE.md | "**Closed on Mainnet until audited (decided December 2026).**"
 - test: crates/xcr-consensus/src/rules.rs::shielded_pool_deposits_are_closed_on_mainnet_until_a_later_entry_opens_them
 - test: crates/xcr-cli/src/commands/shielded_pool.rs::pool_shield_says_deposits_open_after_the_audit_on_mainnet
-- test: crates/xcr-node-engine/src/pq_pool_turnstile_attack_tests.rs::a_deposit_before_the_pool_opens_is_refused_but_spends_and_withdrawals_are_not
-- note: Governed by `ProtocolRules::shielded_pool_deposits` (`false` in Mainnet genesis rules; `true` on testnet and local devnets). Enforced across every node inside `xcr_ops::pq_pool::transact_decoded` (covering both epoch-sealed contract execution and the fast path, which independently rejects deposits via `crates/xcr-node-engine/src/mesh_node/pool_spend_attack_tests.rs::a_deposit_cannot_enter_the_pool_through_the_fast_path`), while `xcr-cli pool-shield` aborts pre-proof on Mainnet. Spends, withdrawals, and day-one stealth addresses are never gated. Activation uses a signalled deployment (UPGRADES.md §§3, 9) persisted in ledger state across restarts and snapshot syncs.
+- test: crates/xcr-node-ledger/src/pq_pool_turnstile_attack_tests.rs::a_deposit_before_the_pool_opens_is_refused_but_spends_and_withdrawals_are_not
+- note: Governed by `ProtocolRules::shielded_pool_deposits` (`false` in Mainnet genesis rules; `true` on testnet and local devnets). Enforced across every node inside `xcr_ops::pq_pool::transact_decoded` (covering both epoch-sealed contract execution and the fast path, which independently rejects deposits via `crates/xcr-node/src/mesh_node/pool_spend_attack_tests.rs::a_deposit_cannot_enter_the_pool_through_the_fast_path`), while `xcr-cli pool-shield` aborts pre-proof on Mainnet. Spends, withdrawals, and day-one stealth addresses are never gated. Activation uses a signalled deployment (UPGRADES.md §§3, 9) persisted in ledger state across restarts and snapshot syncs.
 
 ## CLAIM-PRIV-05: The shielded-pool turnstile invariant holds on every node: aggregate pool balance is tracked in the state root, uncovered withdrawals are rejected regardless of proof validity, and value is conserved to the bit across restarts
 
@@ -138,8 +138,8 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - launch: 🔶 required
 - proof: 🟥 attack
 - doc: docs/ZK_COMPLIANCE.md | "**Turnstile.** The pool's public balance limits every withdrawal"
-- test: crates/xcr-node-engine/src/pq_pool_turnstile_attack_tests.rs::a_withdrawal_the_pool_cannot_cover_is_refused_by_every_node
-- test: crates/xcr-node-engine/src/pq_pool_turnstile_attack_tests.rs::pool_operations_conserve_money_and_the_pool_total_survives_restart
+- test: crates/xcr-node-ledger/src/pq_pool_turnstile_attack_tests.rs::a_withdrawal_the_pool_cannot_cover_is_refused_by_every_node
+- test: crates/xcr-node-ledger/src/pq_pool_turnstile_attack_tests.rs::pool_operations_conserve_money_and_the_pool_total_survives_restart
 - note: State validation (`xcr-state/src/pq_pool_check.rs`, error E18) rejects value-inflating pool records on both live append and WAL replay (`crates/xcr-storage/src/tests.rs::shielded_pool_records_that_create_money_are_refused_on_append_and_replay`). Catching-up nodes accept pool totals exclusively inside certified state roots.
 
 ## CLAIM-PRIV-10: Shielded-pool spends reach finality in one round trip once the committee certifies their nullifiers, and the subsequent epoch seal applies every certified spend even if omitted by the seal proposer
@@ -149,9 +149,9 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - proof: 🟦 wiring
 - doc: docs/CONSENSUS_PONC.md | "in the node, under the rule `fast_pool_spends`"
 - doc: docs/ZK_COMPLIANCE.md | "**Fast confirmation (active).**"
-- test: crates/xcr-node-engine/src/mesh_node/pool_spend_tests.rs::a_certified_pool_spend_is_final_and_the_seal_applies_it
-- test: crates/xcr-node-engine/src/mesh_node/pool_spend_tests.rs::a_conflicting_second_spend_is_refused
-- test: crates/xcr-node-engine/src/mesh_node/pool_spend_tests.rs::a_seal_that_omits_a_certified_spend_is_refused_and_the_spend_still_applies
+- test: crates/xcr-node/src/mesh_node/pool_spend_tests.rs::a_certified_pool_spend_is_final_and_the_seal_applies_it
+- test: crates/xcr-node/src/mesh_node/pool_spend_tests.rs::a_conflicting_second_spend_is_refused
+- test: crates/xcr-node/src/mesh_node/pool_spend_tests.rs::a_seal_that_omits_a_certified_spend_is_refused_and_the_spend_still_applies
 
 ## CLAIM-PRIV-11: No shielded note can be double-spent via the fast path: split-committee race attempts settle at most once, stale Merkle roots are rejected, and certificates cannot replay across networks or genesis hashes
 
@@ -159,10 +159,10 @@ Consequently, changing a guarantee's status requires an atomic commit updating t
 - launch: 🔶 required
 - proof: 🟥 attack
 - doc: docs/CONSENSUS_PONC.md | "**The conflict rule.**"
-- test: crates/xcr-node-engine/src/mesh_node/pool_spend_attack_tests.rs::a_double_spend_raced_across_two_halves_of_a_committee_settles_at_most_once
-- test: crates/xcr-node-engine/src/mesh_node/pool_spend_attack_tests.rs::a_spend_against_a_stale_root_is_refused_at_the_vote_and_at_the_seal
-- test: crates/xcr-node-engine/src/mesh_node/pool_spend_attack_tests.rs::a_certificate_replayed_on_another_network_or_genesis_proves_nothing
-- test: crates/xcr-node-engine/src/mesh_node/pool_spend_attack_tests.rs::a_deposit_cannot_enter_the_pool_through_the_fast_path
+- test: crates/xcr-node/src/mesh_node/pool_spend_attack_tests.rs::a_double_spend_raced_across_two_halves_of_a_committee_settles_at_most_once
+- test: crates/xcr-node/src/mesh_node/pool_spend_attack_tests.rs::a_spend_against_a_stale_root_is_refused_at_the_vote_and_at_the_seal
+- test: crates/xcr-node/src/mesh_node/pool_spend_attack_tests.rs::a_certificate_replayed_on_another_network_or_genesis_proves_nothing
+- test: crates/xcr-node/src/mesh_node/pool_spend_attack_tests.rs::a_deposit_cannot_enter_the_pool_through_the_fast_path
 
 ## CLAIM-PRIV-12: Viewing-key isolation holds strictly: only the recipient's incoming or full viewing key decrypts private payment details, and unrelated keys reveal nothing
 
@@ -278,7 +278,7 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - doc: docs/SECURITY.md | "| **Fee-free transfers farmed from empty Pockets** |"
 - doc: docs/CONSENSUS_PONC.md | "The three free transfers a day are counted the same way"
 - test: crates/xcr-testnet/tests/attacks.rs::hopping_one_coin_through_new_pockets_earns_no_free_transfers
-- test: crates/xcr-node-engine/src/mesh_node/seal_clock_tests.rs::a_free_transfer_runs_only_in_a_seal_of_its_own_day
+- test: crates/xcr-node/src/mesh_node/seal_clock_tests.rs::a_free_transfer_runs_only_in_a_seal_of_its_own_day
 
 ## CLAIM-ATK-04: A minority partition sealing a rival Epoch 0 cannot pull honest nodes off canonical genesis: provisional Epoch 0 handover requires signatures from >1/3 of the node's own genesis committee
 
@@ -323,7 +323,7 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/BITCOIN_ETHEREUM_XRP.md | "**The EVM contract opens after its audit**"
-- test: crates/xcr-node-engine/src/contracts/tests.rs::mainnet_refuses_evm_swap_offers_until_the_contract_is_audited
+- test: crates/xcr-node-ledger/src/contracts/tests.rs::mainnet_refuses_evm_swap_offers_until_the_contract_is_audited
 
 # Releases
 
@@ -334,10 +334,10 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - proof: 🟦 wiring
 - doc: docs/UPGRADES.md | "**Status:** active in the node updater and in the ledger."
 - doc: docs/WHITEPAPER.md | "**Software releases:** the release keys decide when an update can be sent"
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::a_release_signed_by_too_few_keyholders_is_refused
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::a_replacement_policy_chain_is_checked_from_the_pinned_root
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::keys_send_the_update_and_a_concentrated_window_cannot_veto_it
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::a_broad_window_installs_only_after_a_real_rebuild_and_the_grace_period
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::a_release_signed_by_too_few_keyholders_is_refused
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::a_replacement_policy_chain_is_checked_from_the_pinned_root
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::keys_send_the_update_and_a_concentrated_window_cannot_veto_it
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::a_broad_window_installs_only_after_a_real_rebuild_and_the_grace_period
 
 ## CLAIM-REL-02: Release-authority handover triggers deterministically from on-chain sealed metrics: ≥10,000 distinct compute authors comprising half of daily work, zero single author >15%, and non-fading fees in every epoch across 30 consecutive days
 
@@ -354,9 +354,9 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - test: crates/xcr-state/src/release_handover_attack_tests.rs::the_keys_retire_at_the_end_of_two_windows_of_broad_compute_and_steady_fees
 - test: crates/xcr-state/src/release_handover_attack_tests.rs::the_leaves_kept_seal_by_seal_match_a_rebuilt_tree
 - test: crates/xcr-state/src/release_handover_attack_tests.rs::the_ledger_records_the_handover_and_a_snapshot_carries_it
-- test: crates/xcr-node-engine/src/mesh_node/reward_binding_tests.rs::a_seal_records_its_compute_for_the_release_handover
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::the_handover_comes_from_the_ledger_even_for_a_node_that_joined_from_a_snapshot
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::keys_send_the_update_and_a_concentrated_window_cannot_veto_it
+- test: crates/xcr-node/src/mesh_node/reward_binding_tests.rs::a_seal_records_its_compute_for_the_release_handover
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::the_handover_comes_from_the_ledger_even_for_a_node_that_joined_from_a_snapshot
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::keys_send_the_update_and_a_concentrated_window_cannot_veto_it
 - test: crates/xcr-cli/tests/release_authority.rs::a_miner_signals_a_build_with_its_node_key
 - note: Replaced earlier off-chain heuristics (autonomous-system counts and external DEX liquidity) with strictly objective on-chain sealed metrics (December 2026). Tracked from genesis on Mainnet and local devnets (`records_release_handover`); disabled on the practice network.
 
@@ -385,7 +385,7 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - proof: ⬜ unit
 - doc: docs/RELEASE_AND_OPERATIONS.md | "**Mainnet needs k of n.**"
 - test: crates/xcr-release/src/release_authority.rs::mainnet_trusts_only_a_pinned_threshold_authority
-- test: crates/xcr-node-engine/src/self_update/tests.rs::a_mainnet_node_without_a_pinned_threshold_authority_refuses_every_release
+- test: crates/xcr-node-update-daemon/src/tests.rs::a_mainnet_node_without_a_pinned_threshold_authority_refuses_every_release
 - test: crates/xcr-release/tests/verifier_program.rs::on_mainnet_the_verifier_refuses_a_single_key_or_the_placeholder
 - note: Verified end to end in CI by `scripts/test-install-scripts.sh` (accepting a 2-of-3 threshold Mainnet release while rejecting single-key signatures). Credits Desktop enforces the identical threshold check via `update_release_authority` in `xcr-desktop`.
 
@@ -432,7 +432,7 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - doc: docs/UPGRADES.md | "**What every node checks before it installs a release.**"
 - doc: docs/UPGRADES.md | "| Upgrades that can't touch the money (§12)"
 - test: crates/xcr-net-operator/src/constitution.rs::a_release_that_changes_the_money_rules_is_refused
-- test: crates/xcr-node-engine/src/self_update/tests.rs::a_binary_that_reports_another_build_than_its_manifest_is_not_staged
+- test: crates/xcr-node-update-daemon/src/tests.rs::a_binary_that_reports_another_build_than_its_manifest_is_not_staged
 - note: Specified in UPGRADES.md §12 (`self_update/safeguards.rs`), executing `--constitution-report` against the staged binary immediately following its self-check.
 
 ## CLAIM-UPG-02: Staged releases shadow-verify against the node's live ledger prior to cutover and abort immediately on any state divergence
@@ -441,7 +441,7 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/UPGRADES.md | "### 2. Shadow run before switching"
-- test: crates/xcr-node-engine/src/self_update/shadow.rs::a_shadow_passes_on_agreeing_seals_and_is_rejected_on_one_difference
+- test: crates/xcr-node-update-daemon/src/shadow.rs::a_shadow_passes_on_agreeing_seals_and_is_rejected_on_one_difference
 - test: crates/xcr-cli/tests/p2p_self_update_swarm.rs::p2p_merkle_swarm_distributes_multi_chunk_release_and_executes_live_binary_swap_with_zero_cdn
 - note: Specified in UPGRADES.md §12. The candidate binary tails the live write-ahead log read-only via `xcr_storage::WalFollower` and verifies state checkpoints ahead of each epoch seal before the P2P swarm updater commits the binary swap.
 
@@ -459,7 +459,7 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/UPGRADES.md | "### 4. Automatic rollback"
-- test: crates/xcr-node-engine/src/self_update/health.rs::a_clear_slowdown_after_a_switch_rolls_back_and_noise_does_not
+- test: crates/xcr-node-update-daemon/src/health.rs::a_clear_slowdown_after_a_switch_rolls_back_and_noise_does_not
 - note: Specified in UPGRADES.md §12, distinguishing sustained post-cutover degradation from transient network jitter.
 
 ## CLAIM-UPG-05: Every release installation and fixed-epoch bug-fix activation enforces a mandatory advance notice window with a public countdown
@@ -468,7 +468,7 @@ Adversarial exploit regressions executed against live `xcr-headless-node` proces
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/UPGRADES.md | "### 5. A notice period with a public countdown"
-- test: crates/xcr-node-engine/src/self_update/notice_tests.rs::no_release_installs_without_its_notice_and_the_countdown_is_public
+- test: crates/xcr-node-update-daemon/src/notice_tests.rs::no_release_installs_without_its_notice_and_the_countdown_is_public
 - test: crates/xcr-net-operator/src/constitution.rs::a_release_that_changes_the_money_rules_is_refused
 - note: Specified in UPGRADES.md §12.
 
@@ -492,7 +492,7 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **1** | PoNC scaling |"
-- test: crates/xcr-node-engine/src/mesh_node/share_work_tests.rs::stateless_q8_difficulty_scaling
+- test: crates/xcr-node/src/mesh_node/share_work_tests.rs::stateless_q8_difficulty_scaling
 
 ## CLAIM-SAFE-02: Spent nullifiers and long-dormant Pockets compress out of active validator RAM into archival commitments
 
@@ -508,9 +508,9 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **3** | Self-updates |"
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::a_single_founder_key_sunsets_and_the_policy_it_handed_to_outlives_it
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::a_replacement_policy_chain_is_checked_from_the_pinned_root
-- test: crates/xcr-node-engine/src/self_update/release_authority_attack_tests.rs::keys_send_the_update_and_a_concentrated_window_cannot_veto_it
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::a_single_founder_key_sunsets_and_the_policy_it_handed_to_outlives_it
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::a_replacement_policy_chain_is_checked_from_the_pinned_root
+- test: crates/xcr-node-update-daemon/src/release_authority_attack_tests.rs::keys_send_the_update_and_a_concentrated_window_cannot_veto_it
 
 ## CLAIM-SAFE-04a: Accounts can migrate seamlessly to purely hash-based signatures should lattice assumptions behind ML-DSA-65 ever weaken
 
@@ -529,11 +529,11 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - proof: 🟦 wiring
 - doc: docs/KEY_ROTATION_PLAN.md | "**The dormant switch is active on every node.**"
 - test: crates/xcr-consensus/src/rules.rs::key_rotation_is_off_everywhere_until_a_signalled_deployment_activates_it
-- test: crates/xcr-node-engine/src/key_rotation_tests.rs::every_network_refuses_key_rotation_until_a_signalled_upgrade_switches_it_on
-- test: crates/xcr-node-engine/src/key_rotation_tests.rs::an_activated_key_change_hands_the_account_to_the_new_key_in_one_seal
-- test: crates/xcr-node-engine/src/key_rotation_tests.rs::escape_signed_only_accounts_take_key_changes_from_the_escape_key_alone
-- test: crates/xcr-node-engine/src/key_rotation_tests.rs::multisig_and_archived_accounts_cannot_change_their_key
-- test: crates/xcr-node-engine/src/key_rotation_inventory_tests.rs::no_node_handler_matches_an_account_to_a_key_by_hashing_the_key
+- test: crates/xcr-node/src/key_rotation_tests.rs::every_network_refuses_key_rotation_until_a_signalled_upgrade_switches_it_on
+- test: crates/xcr-node/src/key_rotation_tests.rs::an_activated_key_change_hands_the_account_to_the_new_key_in_one_seal
+- test: crates/xcr-node/src/key_rotation_tests.rs::escape_signed_only_accounts_take_key_changes_from_the_escape_key_alone
+- test: crates/xcr-node/src/key_rotation_tests.rs::multisig_and_archived_accounts_cannot_change_their_key
+- test: crates/xcr-node/src/key_rotation_inventory_tests.rs::no_node_handler_matches_an_account_to_a_key_by_hashing_the_key
 - test: crates/xcr-storage/src/state_tests/key_records.rs::a_key_record_moves_the_pocket_bundle_and_handles_to_the_new_key_and_travels
 - test: crates/xcr-storage/src/state_tests/key_records.rs::a_rotated_account_survives_archiving_and_never_returns_to_its_first_key
 - test: crates/xcr-cli/tests/key_change_daemon.rs::the_wallet_builds_a_key_change_and_a_devnet_node_refuses_it_until_switched_on
@@ -558,7 +558,7 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **7** | Networking |" | "not yet active"
-- note: Implemented alongside `crates/xcr-node-engine/tests/ipv6_peers.rs::nodes_peer_over_ipv6_and_dial_no_unreachable_address` (requiring IPv6 loopback, enforced in CI via `XCR_REQUIRE_IPV6=1` on `ubuntu-latest`). Ready for promotion to `active` once CI IPv6 runs are confirmed green.
+- note: Implemented alongside `crates/xcr-node/tests/ipv6_peers.rs::nodes_peer_over_ipv6_and_dial_no_unreachable_address` (requiring IPv6 loopback, enforced in CI via `XCR_REQUIRE_IPV6=1` on `ubuntu-latest`). Ready for promotion to `active` once CI IPv6 runs are confirmed green.
 
 ## CLAIM-SAFE-07b: Nodes support censorship-resistant overlay transports, packet radio meshes, and delay-tolerant bundle links
 
@@ -582,7 +582,7 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **9** | Namespaces |" | "active"
-- test: crates/xcr-node-engine/src/mesh_node/stealth_page_tests.rs::start_up_drops_announcements_and_memos_of_claimed_stealth_outputs
+- test: crates/xcr-node/src/mesh_node/stealth_page_tests.rs::start_up_drops_announcements_and_memos_of_claimed_stealth_outputs
 
 ## CLAIM-SAFE-09b: Registered `@name.xcr` handles remain permanently bound while funded or active, recycling only when a wallet sits completely empty with zero signed activity for five years plus a grace window
 
@@ -590,9 +590,9 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **9** | Namespaces |" | "Active"
-- test: crates/xcr-node-engine/src/exchange_and_polls/handle_expiry_tests.rs::a_funded_dormant_wallet_keeps_its_handle_and_an_empty_one_frees_it_after_five_years_and_grace
-- test: crates/xcr-node-engine/src/exchange_and_polls/handle_expiry_tests.rs::an_empty_wallet_with_recent_signed_activity_keeps_its_handle
-- test: crates/xcr-node-engine/src/exchange_and_polls/handle_expiry_tests.rs::an_owner_can_release_its_handle_and_nobody_else_can
+- test: crates/xcr-node-ledger/src/exchange_and_polls/handle_expiry_tests.rs::a_funded_dormant_wallet_keeps_its_handle_and_an_empty_one_frees_it_after_five_years_and_grace
+- test: crates/xcr-node-ledger/src/exchange_and_polls/handle_expiry_tests.rs::an_empty_wallet_with_recent_signed_activity_keeps_its_handle
+- test: crates/xcr-node-ledger/src/exchange_and_polls/handle_expiry_tests.rs::an_owner_can_release_its_handle_and_nobody_else_can
 - note: Also supports explicit owner release (`ReleaseHandle`), while `owner_since_epoch` in lookup responses enables clients to warn users when a handle recently changed hands. Active from genesis on Mainnet and from `PRACTICE_SUPPLY_FLOOR_EPOCH` (rule version 2) on testnet.
 
 ## CLAIM-SAFE-10: Each epoch seal advances consensus time monotonically by at least 1 second and at most 3 epoch intervals
@@ -601,7 +601,7 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **10** | Timekeeping |" | "active"
-- test: crates/xcr-node-engine/src/mesh_node/seal_agreement/tests.rs::consensus_time_moves_at_least_a_second_and_at_most_three_epochs_per_seal
+- test: crates/xcr-node/src/mesh_node/seal_agreement/tests.rs::consensus_time_moves_at_least_a_second_and_at_most_three_epochs_per_seal
 - note: Controlled by `seal_time_cap` (`SEAL_TIME_CAP_EPOCHS = 3`): active from genesis on Mainnet and devnets, and from `PRACTICE_SUPPLY_FLOOR_EPOCH` on testnet, allowing consensus clocks to catch up smoothly after network halts without unbounded time jumps (CONSENSUS_PONC.md §4.2.5).
 
 ## CLAIM-SAFE-10b: Consensus seal timestamps derive from a compute-weighted median-time-past validator clock
@@ -634,7 +634,7 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **13** | Divisibility |"
-- test: crates/xcr-node-engine/src/contracts/paychan_subbit_tests.rs::sub_bit_close_pays_the_rounded_down_amount_and_returns_the_rest_to_the_payer
+- test: crates/xcr-node-ledger/src/contracts/paychan_subbit_tests.rs::sub_bit_close_pays_the_rounded_down_amount_and_returns_the_rest_to_the_payer
 
 ## CLAIM-SAFE-14: Ledger state commitments support seamless widening to 384-bit and 512-bit cryptographic digests
 
@@ -657,8 +657,8 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **16** | Supply deflation |"
-- test: crates/xcr-node-engine/src/mesh_node/supply_floor_tests.rs::the_seal_burns_fees_above_the_supply_floor_and_pools_the_burn_below_it
-- test: crates/xcr-node-engine/src/mesh_node/supply_floor_tests.rs::every_charge_path_leaves_its_whole_fee_for_the_seal_under_a_supply_floor
+- test: crates/xcr-node/src/mesh_node/supply_floor_tests.rs::the_seal_burns_fees_above_the_supply_floor_and_pools_the_burn_below_it
+- test: crates/xcr-node/src/mesh_node/supply_floor_tests.rs::every_charge_path_leaves_its_whole_fee_for_the_seal_under_a_supply_floor
 
 ## CLAIM-SAFE-17: Shielded-pool Merkle trees roll over seamlessly into new note-tree eras upon reaching capacity without stranding prior notes
 
@@ -666,8 +666,8 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **17** | Shielded pool |" | "active"
-- test: crates/xcr-node-engine/src/pq_pool.rs::a_full_note_tree_starts_a_new_era_whose_notes_are_spendable
-- test: crates/xcr-node-engine/src/pq_pool.rs::a_spend_claiming_a_later_era_for_an_era_0_root_is_refused
+- test: crates/xcr-node-ledger/src/pq_pool.rs::a_full_note_tree_starts_a_new_era_whose_notes_are_spendable
+- test: crates/xcr-node-ledger/src/pq_pool.rs::a_spend_claiming_a_later_era_for_an_era_0_root_is_refused
 - test: crates/xcr-stark/tests/pool_tx.rs::the_same_commitment_at_the_same_index_in_two_eras_is_two_notes
 - note: Governed by `pool_note_eras` (active from genesis on Mainnet and from `PRACTICE_SUPPLY_FLOOR_EPOCH` on testnet). Nullifiers and clean-origin leaves bind to global coordinates `era * 2^32 + index`, keeping Era 0 bit-identical. Multi-era wallet scanning is tracked separately as planned client work.
 
@@ -692,7 +692,7 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **19** | Inheritance |" | "active"
-- test: crates/xcr-node-engine/src/vault_and_legacy/tests.rs::mainnet_legacy_plans_allow_a_25_year_window_and_no_longer
+- test: crates/xcr-node-ledger/src/vault_and_legacy/tests.rs::mainnet_legacy_plans_allow_a_25_year_window_and_no_longer
 
 ## CLAIM-SAFE-19b: Unclaimed inheritance allocations cascade proportionally to responsive surviving heirs once the claim window closes
 
@@ -700,8 +700,8 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **19** | Inheritance |" | "Active"
-- test: crates/xcr-node-engine/src/vault_and_legacy/estate_cascade_tests.rs::unclaimed_estate_shares_go_to_the_heirs_who_claimed_when_the_window_closes
-- test: crates/xcr-node-engine/src/vault_and_legacy/estate_cascade_tests.rs::shares_stay_where_they_were_paid_when_nobody_claims_or_the_rules_have_no_window
+- test: crates/xcr-node-ledger/src/vault_and_legacy/estate_cascade_tests.rs::unclaimed_estate_shares_go_to_the_heirs_who_claimed_when_the_window_closes
+- test: crates/xcr-node-ledger/src/vault_and_legacy/estate_cascade_tests.rs::shares_stay_where_they_were_paid_when_nobody_claims_or_the_rules_have_no_window
 - note: Governed by `heir_claim_window_epochs` (2 years; active from genesis on Mainnet and from `PRACTICE_SUPPLY_FLOOR_EPOCH` on testnet). Applies to native XCR balances; custom tokens and deeds settle in a single pass.
 
 ## CLAIM-SAFE-20: Vault withdrawal cancellations and inheritance vetoes accept stateless hybrid post-quantum guardian keys
@@ -710,8 +710,8 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **20** | Guardian keys |" | "Active"
-- test: crates/xcr-node-engine/src/vault_and_legacy/stateless_guardian_tests.rs::a_stateless_guardian_key_cancels_a_vault_withdrawal_and_a_wrong_key_or_replay_does_not
-- test: crates/xcr-node-engine/src/vault_and_legacy/stateless_guardian_tests.rs::a_stateless_guardian_key_vetoes_a_legacy_claim_and_a_wrong_key_or_replay_does_not
+- test: crates/xcr-node-ledger/src/vault_and_legacy/stateless_guardian_tests.rs::a_stateless_guardian_key_cancels_a_vault_withdrawal_and_a_wrong_key_or_replay_does_not
+- test: crates/xcr-node-ledger/src/vault_and_legacy/stateless_guardian_tests.rs::a_stateless_guardian_key_vetoes_a_legacy_claim_and_a_wrong_key_or_replay_does_not
 
 ## CLAIM-SAFE-21: Zero-knowledge proving rewards and committee weight are capped at 30% on Mainnet so CPU miners retain majority control
 
@@ -752,7 +752,7 @@ Tracks each of the 27 century-scale protocol risks documented in [LONG_TERM_SUST
 - launch: 🔶 required
 - proof: 🟦 wiring
 - doc: docs/LONG_TERM_SUSTAINABILITY.md | "| **25** | Daily-limit trap |"
-- test: crates/xcr-node-engine/src/mesh_node/stale_limit_rescue_tests.rs::a_stale_daily_limit_sweeps_to_the_owners_own_vault_and_nowhere_else
+- test: crates/xcr-node/src/mesh_node/stale_limit_rescue_tests.rs::a_stale_daily_limit_sweeps_to_the_owners_own_vault_and_nowhere_else
 
 ## CLAIM-SAFE-26: Extended network partitions reconcile deterministically upon healing by merging bounded offline payment allowances
 

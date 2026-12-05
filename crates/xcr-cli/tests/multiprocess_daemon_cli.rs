@@ -62,7 +62,7 @@ fn merchant(tag: &str) -> String {
         .meta_address()
         .to_uri()
 }
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_types::Amount;
 
 const CHILD_DAEMON_ENV: &str = "XCR_TEST_CHILD_DAEMON_DATADIR";

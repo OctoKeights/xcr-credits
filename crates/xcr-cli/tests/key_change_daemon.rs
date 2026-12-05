@@ -47,7 +47,7 @@ use std::time::Duration;
 use xcr_cli::WalletFile;
 use xcr_cli::{cli_init_wallet, cli_shutdown_daemon};
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_types::Address;
 
 const CHILD_DAEMON_ENV: &str = "XCR_TEST_KEY_CHANGE_DAEMON_DATADIR";

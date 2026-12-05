@@ -48,7 +48,7 @@ use xcr_cli::WalletFile;
 use xcr_cli::payments::{KeyStatus, PaymentsAction, PaymentsCtx, PaymentsView, run};
 use xcr_cli::{cli_get_balance, cli_init_wallet, cli_session_spend, cli_shutdown_daemon};
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::checkout::FeeCoverRequest;
 use xcr_types::{Address, Amount, MIN_BASE_FEE_BITS};
 

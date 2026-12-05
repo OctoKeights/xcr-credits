@@ -62,7 +62,7 @@ use xcr_cli::{
     load_wallet_seed,
 };
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::Recipient;
 use xcr_sdk::cancellable_sends::CancellableStatus;
 use xcr_sdk::co_pilot::{

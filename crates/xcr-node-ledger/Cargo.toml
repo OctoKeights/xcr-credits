@@ -1,0 +1,24 @@
+[package]
+name = "xcr-node-ledger"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "The node's ledger: accounts, contracts, pools, vaults, and the other requests a seal applies."
+
+[dependencies]
+xcr-types = { path = "../xcr-types" }
+xcr-consensus = { path = "../xcr-consensus" }
+xcr-crypto = { path = "../xcr-crypto" }
+xcr-net-link = { path = "../xcr-net-link" }
+xcr-storage = { path = "../xcr-storage" }
+xcr-contracts = { path = "../xcr-contracts" }
+xcr-ops = { path = "../xcr-ops" }
+xcr-stark = { path = "../xcr-stark" }
+
+[dev-dependencies]
+xcr-sdk = { path = "../xcr-sdk" }
+
+[lints]
+workspace = true

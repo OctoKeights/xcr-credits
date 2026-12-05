@@ -50,7 +50,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
+use xcr_node::{MeshPeerConfig, run_mesh_peer};
 
 const ENV_PEER_DATADIR: &str = "XCR_TEST_PEER_DISCOVERY_DATADIR";
 const ENV_PEER_SEEDS: &str = "XCR_TEST_PEER_DISCOVERY_SEEDS";
@@ -145,7 +145,7 @@ fn nodes_find_each_other_and_find_the_network_again_without_seeds() {
             .map(|s| s.parse().expect("seed address"))
             .collect();
         run_mesh_peer(MeshPeerConfig {
-            network: xcr_node_engine::NetworkProfile::TestnetBeta,
+            network: xcr_node::NetworkProfile::TestnetBeta,
             bind_addr: "127.0.0.1:0".parse().unwrap(),
             data_dir: PathBuf::from(dir),
             seed_peers,
@@ -177,7 +177,7 @@ fn nodes_find_each_other_and_find_the_network_again_without_seeds() {
     assert_eq!(peers_of(a.addr, 1).len(), 1, "no more than asked for");
 
     // B writes down the peers it met.
-    let saved = base.join("b").join(xcr_node_engine::PEERS_FILE);
+    let saved = base.join("b").join(xcr_node::PEERS_FILE);
     wait_until("B to save its peers", 45, || {
         fs::read_to_string(&saved).is_ok_and(|t| {
             t.lines().any(|l| l == a.addr.to_string()) && t.lines().any(|l| l == c.addr.to_string())

@@ -65,7 +65,7 @@ use xcr_cli::{
     load_wallet_seed,
 };
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::silent_sos::{AlertState, SOS_FRESHNESS_SECS, SosMessage, SosReason};
 use xcr_sdk::{SOS_KIT_FILE_LEN, SOS_PACK_PREFIX};
 use xcr_types::{Address, Amount, MIN_BASE_FEE_BITS};

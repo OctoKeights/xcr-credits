@@ -51,7 +51,7 @@ use xcr_cli::group_tabs::{
 };
 use xcr_cli::{cli_init_wallet, cli_shutdown_daemon, load_wallet_seed, save_wallet_seed};
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::group_tabs::{GROUP_EXPENSE_PREFIX, GROUP_INVITE_PREFIX, GROUP_SIGNATURE_PREFIX};
 use xcr_types::{Address, Amount};
 

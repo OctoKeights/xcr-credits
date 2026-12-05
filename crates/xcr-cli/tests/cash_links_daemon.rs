@@ -53,7 +53,7 @@ use xcr_cli::cash_links::{
 use xcr_cli::community::{HeldPaymentView, HeldStatus, held_payment_status, receipt_result};
 use xcr_cli::{cli_init_wallet, cli_shutdown_daemon};
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::{
     CASH_LINK_DEFAULT_KDF_ROUNDS, CashLinkError, cash_link_address, held_payment_claim_digest,
     sign_cash_link_claim, sign_self_contained,

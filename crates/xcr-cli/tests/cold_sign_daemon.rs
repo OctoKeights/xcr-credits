@@ -53,7 +53,7 @@ use xcr_cli::{
     cli_send_bulletproof_payment_with_memo, cli_shutdown_daemon, cli_stealth_address,
 };
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::{
     ColdSignRequest, ColdTransferRequest, RECIPIENT_NOT_CHECKED, SignedColdTransfer, hex_encode,
     legacy_pocket_keypair,

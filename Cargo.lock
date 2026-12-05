@@ -56,7 +56,7 @@ dependencies = [
  "xcr-consensus",
  "xcr-crypto",
  "xcr-net-link",
- "xcr-node-engine",
+ "xcr-node",
  "xcr-ponc",
  "xcr-sdk",
  "xcr-stark",
@@ -139,7 +139,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "xcr-node-engine"
+name = "xcr-node"
 version = "0.5.6"
 dependencies = [
  "xcr-codec",
@@ -151,6 +151,8 @@ dependencies = [
  "xcr-net-link",
  "xcr-net-operator",
  "xcr-net-protocol",
+ "xcr-node-ledger",
+ "xcr-node-update-daemon",
  "xcr-ops",
  "xcr-os-rng",
  "xcr-ponc",
@@ -159,6 +161,37 @@ dependencies = [
  "xcr-secrets",
  "xcr-stark",
  "xcr-state",
+ "xcr-storage",
+ "xcr-types",
+ "xcr-zk",
+]
+
+[[package]]
+name = "xcr-node-ledger"
+version = "0.5.6"
+dependencies = [
+ "xcr-consensus",
+ "xcr-contracts",
+ "xcr-crypto",
+ "xcr-net-link",
+ "xcr-ops",
+ "xcr-sdk",
+ "xcr-stark",
+ "xcr-storage",
+ "xcr-types",
+]
+
+[[package]]
+name = "xcr-node-update-daemon"
+version = "0.5.6"
+dependencies = [
+ "xcr-consensus",
+ "xcr-crypto",
+ "xcr-net-link",
+ "xcr-net-operator",
+ "xcr-ponc",
+ "xcr-release",
+ "xcr-sdk",
  "xcr-storage",
  "xcr-types",
  "xcr-zk",

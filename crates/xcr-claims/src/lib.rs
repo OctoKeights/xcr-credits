@@ -118,7 +118,7 @@ impl Status {
 pub enum Proof {
     /// Any test.
     Unit,
-    /// At least one test drives the real node (`crates/xcr-node-engine`) or the sealed consensus kernel
+    /// At least one test drives the real node (`crates/xcr-node`) or the sealed consensus kernel
     /// it judges shares and seals with (`crates/xcr-net-operator`).
     Wiring,
     /// At least one test runs a network of real nodes (`crates/xcr-testnet`).
@@ -155,7 +155,7 @@ impl Proof {
         match self {
             Self::Unit => true,
             Self::Wiring => {
-                test_path.starts_with("crates/xcr-node-engine/")
+                test_path.starts_with("crates/xcr-node/")
                     || test_path.starts_with("crates/xcr-net-operator/")
             }
             Self::Network => test_path.starts_with("crates/xcr-testnet/"),

@@ -158,7 +158,7 @@ for label in $TARGETS; do
     say "Building for $label ($triple)"
     # shellcheck disable=SC2086 # $jobs is empty or "--jobs N"
     (cd "$BUILD" && cargo build --release --locked $jobs --target "$triple" \
-        -p xcr-node-engine -p xcr-cli -p xcr-release \
+        -p xcr-node -p xcr-cli -p xcr-release \
         --bin xcr-headless-node --bin xcr-cli --bin xcr-release-verify)
     mkdir -p "$DIST/$label"
     for bin in xcr-headless-node xcr-cli xcr-release-verify; do

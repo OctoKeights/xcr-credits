@@ -226,12 +226,12 @@ fn the_required_proof_layer_is_enforced() {
     );
     assert_one(&r.problems(), "needs a wiring test");
     r.file("crates/a/src/lib.rs", "")
-        .file("crates/xcr-node-engine/src/lib.rs", TEST_OK)
+        .file("crates/xcr-node/src/lib.rs", TEST_OK)
         .file(
             "docs/CLAIMS.md",
             &ledger("").replace(
                 "- test: crates/a/src/lib.rs::hedged",
-                "- proof: wiring\n- test: crates/xcr-node-engine/src/lib.rs::hedged",
+                "- proof: wiring\n- test: crates/xcr-node/src/lib.rs::hedged",
             ),
         );
     assert_eq!(r.problems(), Vec::<String>::new());

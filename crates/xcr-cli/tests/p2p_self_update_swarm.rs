@@ -61,7 +61,7 @@ use xcr_cli::{
 };
 use xcr_consensus::{NetworkProfile, RuleSchedule};
 use xcr_net_link::NodeRpcResponse;
-use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
+use xcr_node::{MeshPeerConfig, run_mesh_peer};
 use xcr_sdk::new_master_seed;
 use xcr_types::{Amount, EpochId};
 
@@ -85,11 +85,11 @@ fn a_mock_release_answers_the_money_rule_check_with_the_node_code() {
     match args.first().map(String::as_str) {
         Some("--constitution-report") => {
             let challenge = args.get(1).map(String::as_str).unwrap_or("");
-            xcr_node_engine::self_update::constitution::print_money_report(challenge).unwrap();
+            xcr_node::self_update::constitution::print_money_report(challenge).unwrap();
             std::process::exit(0);
         }
         Some("--shadow-replay") => std::process::exit(
-            xcr_node_engine::self_update::shadow::shadow_replay_command(&args[1..]),
+            xcr_node::self_update::shadow::shadow_replay_command(&args[1..]),
         ),
         _ => std::process::exit(2),
     }
@@ -180,7 +180,7 @@ fn spawn_peer_with_exe(
         cmd.env(ENV_SWARM_SEED, s.to_string());
     }
     if let Some(authority) = release_authority {
-        cmd.env(xcr_node_engine::RELEASE_AUTHORITY_ENV, authority);
+        cmd.env(xcr_node::RELEASE_AUTHORITY_ENV, authority);
     }
     let mut child = cmd.spawn().unwrap();
     let stdout = child.stdout.take().unwrap();

@@ -19,7 +19,7 @@ xcr-wallet = { path = "../xcr-wallet" }
 xcr-stark = { path = "../xcr-stark" }
 
 [dev-dependencies]
-xcr-node-engine = { path = "../xcr-node-engine" }
+xcr-node = { path = "../xcr-node" }
 xcr-storage = { path = "../xcr-storage" }
 
 [lints]

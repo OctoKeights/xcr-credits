@@ -368,7 +368,7 @@ build_from_source() {
         git clone --quiet --branch "$BRANCH" "$REPO" "$SRC"
     fi
     say "Building xcr-headless-node at $(git -C "$SRC" rev-parse --short HEAD) (this takes a few minutes)"
-    cargo build --release --quiet --manifest-path "$SRC/Cargo.toml" -p xcr-node-engine
+    cargo build --release --quiet --manifest-path "$SRC/Cargo.toml" -p xcr-node
     NEW_BIN="$SRC/target/release/xcr-headless-node"
     NEW_VERSION="$(version_of "$NEW_BIN")"
 }

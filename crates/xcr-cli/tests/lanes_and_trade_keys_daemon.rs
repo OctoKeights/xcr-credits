@@ -60,7 +60,7 @@ use xcr_cli::{
     cli_shutdown_daemon,
 };
 use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::{
     KEY_ROLE_TRADE_ONLY, PresignedTransferV2, SubscriptionTerms, TokenIssue, TradeKeyBand,
     presign_subscription_schedule, sign_restricted_key_bind,

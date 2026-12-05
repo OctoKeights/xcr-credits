@@ -45,7 +45,7 @@
 //! new recipient above a threshold the user sets ([`offer_window_by_default`]).
 //!
 //! This module holds the ids and signatures the node checks, and the wallet-side choices the
-//! apps share. The node side is `xcr_node_engine::cancellable_sends`; the window limits per network are
+//! apps share. The node side is `xcr_node::cancellable_sends`; the window limits per network are
 //! `xcr_consensus::CancelWindowRules`.
 
 use xcr_crypto::{PublicKey, chain_domain_hash, domain_hash};

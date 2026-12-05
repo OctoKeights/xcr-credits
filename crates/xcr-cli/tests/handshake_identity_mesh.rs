@@ -53,7 +53,7 @@ use xcr_net_link::{
     ChannelTag, NodeRpcRequest, NodeRpcResponse, P2pHandshakePacket, P2pMessage, UdpQuicEndpoint,
     hello_chain_id_hash, rpc_call,
 };
-use xcr_node_engine::{MeshPeerConfig, NetworkProfile, run_mesh_peer};
+use xcr_node::{MeshPeerConfig, NetworkProfile, run_mesh_peer};
 
 const ENV_NODE_DATADIR: &str = "XCR_TEST_HANDSHAKE_IDENTITY_DATADIR";
 const NETWORK: NetworkProfile = NetworkProfile::TestnetBeta;

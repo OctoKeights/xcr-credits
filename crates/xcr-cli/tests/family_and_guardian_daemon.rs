@@ -49,7 +49,7 @@ use xcr_cli::guardian::{GuardianAction, GuardianStatus, GuardianView, authorize_
 use xcr_cli::payments::{KeyStatus, PaymentsCtx};
 use xcr_cli::{cli_get_balance, cli_init_wallet, cli_shutdown_daemon};
 use xcr_net_link::{GuardianRegistrationWire, NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node_engine::run_node_daemon;
+use xcr_node::run_node_daemon;
 use xcr_sdk::guardian_keys::{
     DeviceGuardianKey, GUARDIAN_ROTATION_DELAY_SECS, guardian_register_digest,
     verify_guardian_authorization,
