@@ -538,11 +538,10 @@ fn cashing_a_cheque_opens_the_payees_pocket_in_the_same_record() {
     let _ = fs::remove_dir_all(dir);
 }
 
-/// Mainnet's offer book refuses swaps that need the unaudited EVM swap contract and lists
-/// Bitcoin and Lightning swaps; a practice network lists both.
-/// Proves CLAIM-SWAP-02.
+/// Mainnet's offer book lists Bitcoin and Lightning. Litecoin and Ethereum stay closed.
+/// A practice network still lists them. Proves CLAIM-SWAP-02.
 #[test]
-fn mainnet_refuses_evm_swap_offers_until_the_contract_is_audited() {
+fn mainnet_lists_bitcoin_and_lightning_swaps() {
     let mut wal_path = std::env::temp_dir();
     wal_path.push(format!("xcr_evm_offer_gate_{}.wal", std::process::id()));
     let _ = std::fs::remove_file(&wal_path);
@@ -552,6 +551,7 @@ fn mainnet_refuses_evm_swap_offers_until_the_contract_is_audited() {
     let (_, hashlock) = generate_htlc_secret(&[0x5A; 32]);
     for (network, asset, listed) in [
         (xcr_consensus::NetworkProfile::Mainnet, "ETH", false),
+        (xcr_consensus::NetworkProfile::Mainnet, "LTC", false),
         (xcr_consensus::NetworkProfile::Mainnet, "USDC-BASE", false),
         (xcr_consensus::NetworkProfile::Mainnet, "BTC-LN", true),
         (xcr_consensus::NetworkProfile::TestnetBeta, "ETH", true),
@@ -591,7 +591,7 @@ fn mainnet_refuses_evm_swap_offers_until_the_contract_is_audited() {
         assert_eq!(accepted, listed, "{network:?} {asset}: {message}");
         assert_eq!(offers.len(), usize::from(listed), "{network:?} {asset}");
         if !listed {
-            assert!(message.contains("independent audit"), "{message}");
+            assert!(message.contains("reviewed"), "{message}");
         }
     }
     let _ = std::fs::remove_file(&wal_path);

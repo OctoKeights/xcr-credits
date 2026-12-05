@@ -457,7 +457,7 @@ who had not kept their recovery words could not get back in. Decided December 20
 
 - **Derivation is frozen.** The domain strings and paths that turn the 24 words into the XCR keys
   and the keys for the seven other chains (Bitcoin, Litecoin, Ethereum, Base, Arbitrum, Solana and
-  XRPL, in `xcr-multichain`) never change. A new key type gets a new domain string.
+  XRPL, in `xcr-multichain`) never change. The apps offer Bitcoin. The other paths stay frozen and are not offered until that coin has been reviewed. A new key type gets a new domain string.
 - **Golden vectors guard it.** A fixed test phrase must give the same addresses on all eight
   chains in every release, and a release whose tests give anything else does not ship. The
   phrase is public test data (the seed `01 02 … 20`): `amberborn april grainborn …`. In

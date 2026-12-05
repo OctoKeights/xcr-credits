@@ -78,14 +78,10 @@ pub const FIAT_OFFER_PREFIX: &str = "FIAT:";
 /// Endorsement schema recorded for a buyer after each completed fiat trade.
 pub const P2P_REPUTATION_SCHEMA: &str = "P2P-TRADE-OK-V1";
 
-/// Chains you can swap XCR with: `(code, plain name)`.
+/// Coins you can swap XCR with at launch: `(code, plain name)`. Bitcoin and Lightning.
 pub const EXTERNAL_RAILS: &[(&str, &str)] = &[
     ("BTC", "Bitcoin"),
     ("LN-BTC", "Bitcoin Lightning"),
-    ("USDT-ERC20", "Tether USDT (Ethereum)"),
-    ("USDC-BASE", "USD Coin (Base)"),
-    ("ETH", "Ethereum"),
-    ("LTC", "Litecoin"),
 ];
 
 /// Ways to pay cash in a fiat trade: `(code, plain name)`.

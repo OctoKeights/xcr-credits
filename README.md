@@ -200,7 +200,7 @@ Run it as the user that owns the node; run it as root only to have it install th
 | [Hard lessons](docs/HARD_LESSONS.md) | A timeline of crypto's hacks, frauds, pump-and-dumps and failed coins since 1983, the laws each produced, and what Credits takes from them |
 | [Coin comparison](docs/CRYPTO_COIN_COMPARISON.md) | The 50 largest cryptocurrencies compared with Credits |
 | [Protocol comparison](docs/CRYPTO_PROTOCOL_COMPARISON.md) | The 50 largest DeFi and infrastructure protocols, and which have Credits equivalents |
-| [Bitcoin, Ethereum and XRP](docs/BITCOIN_ETHEREUM_XRP.md) | A closer comparison, and how Credits works with all three without becoming an exchange |
+| [Bitcoin, Ethereum and XRP](docs/BITCOIN_ETHEREUM_XRP.md) | A closer comparison. Launch works with Bitcoin, and a trade never leaves your wallet |
 
 ---
 

@@ -61,7 +61,7 @@ The first time you open Credits Desktop, three steps set up your wallet:
 The **Home** screen shows what you hold:
 
 - **XCR**, split into what is **Available** to spend (your Pocket) and what is in your **Safety Vault**.
-- **Holdings**, which also lists other tokens issued on Credits and, under **Other assets**, coins on other chains held by the same recovery phrase.
+- **Holdings**, which also lists other tokens issued on Credits and, under **Other assets**, Bitcoin held by the same recovery phrase. Other coins are not available yet.
 - **Hide balances**, in the top bar of Credits Desktop (Ctrl+Shift+H) and under **Settings** in both apps, masks every amount in the app. This is useful in public or when you share your screen.
 
 **One set of words, one address per network.** Your 24 recovery words give your wallet a different address on the practice network and on mainnet, and every payment and signed request also names the network it was signed for, so practice payments can never be replayed with real money. Switching networks switches the address the app shows; the words stay the same.
@@ -90,13 +90,13 @@ Sending and receiving are on the **Pay** screen in both apps.
 
 ## 5. Trading
 
-On the **Trade** screen you trade from your own wallet, without depositing funds with anyone. Credits Desktop divides it into **Swap**, **Orders**, **Other coins** and **Cash**.
+On the **Trade** screen you trade from your own wallet, without depositing funds with anyone. Credits Desktop divides it into **Swap**, **Orders**, **Bitcoin** and **Cash**.
 
 - **Swap or place orders.** Swaps are routed across the on-chain order book and the liquidity pools for the best price. You can also place limit orders, including immediate-or-cancel.
 - **Bundles: several steps, all or nothing.** Under **Several trades at once** (desktop: **Trade → Swap**) or **Bundle** (mobile: **Trade**), add up to 16 steps: pay XCR, send a token, buy or sell a token. For example, sell a token, pay two people from the proceeds and send a third some of what's left, in one go. Buys and sells get a price limit from the order book when you add them, plus the price room you pick. Steps run in the order shown (on Desktop you can move a step up). The app checks each step against what you'll have at that point, then the review lists every step and the most XCR the bundle can take, which is signed into it. Either every step happens or none do, and nothing is spent.
 - **Automated market making (optional).** Under **Trade → Orders**, Credits Desktop can quote buy and sell prices for you using a restricted key that can trade but cannot withdraw.
 - **Trade-only keys have limits you set.** A key that can trade for you is bound to one token, a lowest price it may sell at, a highest price it may buy at (never above the sell price), and how many units and how much in fees it may use in one order and in one day. The network refuses any order outside those limits, so whoever holds the key can't sell your tokens for nothing, buy at any price or spend your balance on fees. The network no longer accepts a trade-only key without limits. From the command line: `xcr-cli restricted-key-bind --role trade --pubkey <key> --asset <token id> --min-sell-bits <N> --max-buy-bits <N> --max-units-day <N>` (optionally `--max-units-order`, `--max-fee-bits`, `--max-fee-bits-day`); the key's holder places orders with `xcr-cli restricted-key-trade --owner <you> --asset <token id> --sell|--buy --units <N> --price-bits <N>`; `--role revoke` removes the key and its limits, and every order or vote it signed before then stays refused even if you bind it again. `xcr-cli restricted-key-show --owner <you>` shows the key's holder its limits and what it has used today. If the market moves far from your limits, change them or revoke the key: the limits are yours, and no price feed adjusts them.
-- **Swaps with other coins.** Trade XCR directly with Bitcoin (on-chain or Lightning), ETH, USDT or USDC through atomic swaps. Either both sides of the trade complete, or both are refunded, and nobody holds your funds in between.
+- **Swaps with Bitcoin.** Trade XCR directly with Bitcoin, on-chain or over Lightning, through atomic swaps. Either both sides of the trade complete, or both are refunded, and nobody holds your funds in between. Other coins are not available yet.
 - **Cash trades.** Buy or sell XCR for a bank transfer through a two-of-three escrow with a security deposit. You and the other trader choose an arbiter you both trust.
 
 ---
