@@ -300,7 +300,6 @@ impl NodeState {
         if self.last_maintenance.elapsed() >= Duration::from_millis(75) {
             self.last_maintenance = Instant::now();
             self.check_peer_versions();
-            self.notice_pay_to();
             self.dial_peers()?;
             self.drive_sync()?;
             self.mine_and_seal()?;
@@ -314,26 +313,6 @@ impl NodeState {
         }
 
         Ok(None)
-    }
-
-    /// Pays the wallet named by [`PAY_TO_FILE`] once that file appears or changes.
-    ///
-    /// The file is a public key. Rewards already in `node.wallet` stay there. A missing or
-    /// damaged file leaves the key the node is already using.
-    fn notice_pay_to(&mut self) {
-        let path = self.genesis_headers_file.with_file_name(PAY_TO_FILE);
-        let Ok(bytes) = fs::read(&path) else {
-            return;
-        };
-        let Some(pk) = pay_to_pubkey(&bytes) else {
-            return;
-        };
-        if pk == self.local_reward_pk {
-            return;
-        }
-        self.local_reward_pk = pk;
-        self.share_meta
-            .insert(self.local_address, (self.local_val_pk, pk));
     }
 
     /// Streams missing `32 KiB` binary chunks from peers and triggers atomic binary swap when ready.

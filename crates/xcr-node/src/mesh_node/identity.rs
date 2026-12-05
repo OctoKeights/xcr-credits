@@ -164,9 +164,9 @@ pub(super) fn load_or_create_node_wallet_pubkey(
 
 /// File in the node data folder that names the wallet new rewards should reach.
 ///
-/// It holds a public key only. The wallet seed and the PIN never go in it. A node that is
-/// already running reads it on its next maintenance pass and pays there from then on. Coins
-/// already earned stay in `node.wallet`.
+/// It holds a public key only. The wallet seed and the PIN never go in it. The node reads it
+/// when it starts, after someone has chosen that wallet. Until then rewards go to `node.wallet`.
+/// Coins already earned stay where they were paid.
 pub const PAY_TO_FILE: &str = "pay_to.pub";
 
 /// 1 scheme byte and 32 merkle-root bytes.
