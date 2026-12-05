@@ -40,7 +40,7 @@ use xcr_cli::{
     cli_register_handle, cli_release_handle, cli_resolve_onchain_handle, cli_transfer_handle,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_sdk::{LocalHandleBook, resolve_remote_handle};
 
 use crate::{CliOpts, fail};

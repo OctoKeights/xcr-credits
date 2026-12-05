@@ -56,8 +56,8 @@ use xcr_cli::{
     SafeSendError, SafeSendOutcome, cli_free_transfer_with_seed, cli_get_balance, cli_init_wallet,
     cli_register_handle_with_seed, cli_send_to_recipient_with_seed, cli_shutdown_daemon,
 };
-use xcr_net::NodeRpcResponse;
-use xcr_node::run_node_daemon;
+use xcr_net_link::NodeRpcResponse;
+use xcr_node_engine::run_node_daemon;
 use xcr_sdk::{EndorsementProof, EndorsementVerdict, Recipient};
 use xcr_types::{Address, Amount, DEPOSIT_FILTER_BELOW_MINIMUM, Hash32, MIN_BASE_FEE_BITS};
 

@@ -40,7 +40,7 @@ use xcr_contracts::group_pledges::{sign_group_pledge_create, sign_group_pledge_j
 use xcr_contracts::keys::pocket_keypair;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome};
 

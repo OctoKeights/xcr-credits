@@ -45,7 +45,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::sign_deposit_filter;
 use xcr_types::{
     Address, Amount, DEPOSIT_FILTER_BELOW_MINIMUM, DEPOSIT_FILTER_NOT_APPROVED,

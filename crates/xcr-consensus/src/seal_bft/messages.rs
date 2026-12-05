@@ -266,7 +266,7 @@ impl SealCertificate {
     /// keys in it, each with its weight there, in address order. Unlike [`Self::verify`],
     /// `committee` may be any committee: a node that still waits on its own Epoch 0 asks which
     /// members of the committee that seal elected have signed seals of another chain
-    /// (`xcr_kernel::seal_chain::backs_rival_genesis`). Precommits from anyone else, and ones
+    /// (`xcr_net_operator::seal_chain::backs_rival_genesis`). Precommits from anyone else, and ones
     /// that do not verify, are left out.
     pub fn signers_in(
         &self,

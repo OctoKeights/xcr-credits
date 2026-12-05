@@ -33,11 +33,11 @@
 ##                            :::::::::::                                                         ##
 ## ============================================================================================== ##
 
-# Packages a built xcr-node as the node-only download that validators install:
-#   xcr-node-linux-<arch>.tar.gz          xcr-node, LICENSE
-#   xcr-node-linux-<arch>.tar.gz.sha256   "<sha256>  xcr-node-linux-<arch>.tar.gz"
+# Packages a built xcr-headless-node as the node-only download that validators install:
+#   xcr-headless-node-linux-<arch>.tar.gz          xcr-headless-node, LICENSE
+#   xcr-headless-node-linux-<arch>.tar.gz.sha256   "<sha256>  xcr-headless-node-linux-<arch>.tar.gz"
 #
-# Usage: scripts/package-node.sh <path/to/xcr-node> <arch> <out-dir>
+# Usage: scripts/package-node.sh <path/to/xcr-headless-node> <arch> <out-dir>
 # The CI redeploy test uses it to check an archive laid out as releases ship it. Releases make
 # theirs in contrib/repro/build-inside.sh, packed the same deterministic way: name order, the
 # commit's time, root owner, fixed modes and gzip -n (docs/REPRODUCIBLE_BUILDS.md).
@@ -47,16 +47,16 @@ BIN="$1"
 ARCH="$2"
 OUT="$3"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-NAME="xcr-node-linux-$ARCH.tar.gz"
+NAME="xcr-headless-node-linux-$ARCH.tar.gz"
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-install -m 755 "$BIN" "$STAGE/xcr-node"
+install -m 755 "$BIN" "$STAGE/xcr-headless-node"
 install -m 644 "$ROOT/LICENSE" "$STAGE/LICENSE"
 MTIME="${SOURCE_DATE_EPOCH:-$(git -C "$ROOT" log -1 --format=%ct 2>/dev/null || echo 0)}"
 
 mkdir -p "$OUT"
 tar --sort=name --mtime="@$MTIME" --owner=0 --group=0 --numeric-owner --mode='u=rwX,go=rX' \
-    --format=gnu -C "$STAGE" -cf - LICENSE xcr-node | gzip -9 -n > "$OUT/$NAME"
+    --format=gnu -C "$STAGE" -cf - LICENSE xcr-headless-node | gzip -9 -n > "$OUT/$NAME"
 (cd "$OUT" && sha256sum "$NAME" > "$NAME.sha256")
-echo "$OUT/$NAME ($("$STAGE/xcr-node" --version))"
+echo "$OUT/$NAME ($("$STAGE/xcr-headless-node" --version))"

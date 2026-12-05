@@ -41,7 +41,7 @@ use std::time::Duration;
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::{Scalar, domain_hash, seal_stealth_memo};
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::{BearerVoucher, EncryptedActivityLog, PaymentRequestUri};
 use xcr_types::{Address, Amount, Transaction, TransactionKind};
 use xcr_zk::BulletproofRange64;

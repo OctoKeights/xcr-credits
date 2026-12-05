@@ -43,7 +43,7 @@
 use std::io;
 use std::net::SocketAddr;
 
-use xcr_net::{EscapeKeyRegistrationWire, KeyRotationWire, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{EscapeKeyRegistrationWire, KeyRotationWire, NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::key_rotation::{KeyRecord, plan_escape_registration, plan_key_change};
 use xcr_types::{Address, Amount, EpochId, MIN_BASE_FEE_BITS};
 

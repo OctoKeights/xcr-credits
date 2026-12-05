@@ -39,7 +39,7 @@ use xcr_cli::{
     cli_generate_bolt11_swap_invoice, cli_lock_xcr_to_bolt11,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::{CliOpts, fail};

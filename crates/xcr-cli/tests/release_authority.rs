@@ -365,7 +365,7 @@ fn a_two_of_three_release_needs_two_members_for_desktop_and_node() {
     assert!(ok.contains("k-of-n quantum-safe signed"), "{ok}");
 
     // Node manifest, signed by the same members.
-    let node_bin = dir.join("xcr-node");
+    let node_bin = dir.join("xcr-headless-node");
     fs::write(&node_bin, vec![0xA5u8; 70_000]).unwrap();
     let summary = cli_node_release_sign(
         &WalletFile::new(&classical_wallet),
@@ -733,7 +733,7 @@ fn a_miner_signals_a_build_with_its_node_key() {
     use xcr_cli::node_update_cli::cli_node_release_signal;
     let dir = test_dir("signal");
     let wallet = release_wallet(&dir, "release.wallet");
-    let node_bin = dir.join("xcr-node");
+    let node_bin = dir.join("xcr-headless-node");
     fs::write(&node_bin, vec![0xA5u8; 70_000]).unwrap();
     let summary = cli_node_release_sign(
         &WalletFile::new(&wallet),

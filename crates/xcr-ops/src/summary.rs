@@ -36,7 +36,7 @@
 
 use xcr_state::LedgerState;
 use xcr_types::Amount;
-use xcr_wire::rpc::NodeRpcResponse;
+use xcr_net_protocol::rpc::NodeRpcResponse;
 
 use crate::Outcome;
 

@@ -49,7 +49,7 @@ use xcr_contracts::restricted_keys::{
 };
 use xcr_state::{LedgerState, StoredOrder, StoredTradeKey, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::polls::POLLS_NOT_ON_THIS_NETWORK;
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};

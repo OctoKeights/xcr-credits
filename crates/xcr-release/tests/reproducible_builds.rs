@@ -138,18 +138,18 @@ impl Fixture {
         let full = b"full linux archive".to_vec();
         let (node_exe, cli_exe) = (built_exe(1), built_exe(2));
         let sums = format!(
-            "{}  credits-{TAG}-linux-x86_64.tar.gz\n{}  windows-x86_64/xcr-cli.exe\n{}  windows-x86_64/xcr-node.exe\n{}  xcr-node-linux-aarch64.tar.gz\n{}  xcr-node-linux-x86_64.tar.gz\n",
+            "{}  credits-{TAG}-linux-x86_64.tar.gz\n{}  windows-x86_64/xcr-cli.exe\n{}  windows-x86_64/xcr-headless-node.exe\n{}  xcr-headless-node-linux-aarch64.tar.gz\n{}  xcr-headless-node-linux-x86_64.tar.gz\n",
             sha256_hex(&full),
             sha256_hex(&cli_exe),
             sha256_hex(&node_exe),
             sha256_hex(&node_arm),
             sha256_hex(&node_x86),
         );
-        self.write("release/xcr-node-linux-x86_64.tar.gz", &node_x86);
-        self.write("release/xcr-node-linux-aarch64.tar.gz", &node_arm);
+        self.write("release/xcr-headless-node-linux-x86_64.tar.gz", &node_x86);
+        self.write("release/xcr-headless-node-linux-aarch64.tar.gz", &node_arm);
         self.write(&format!("release/credits-{TAG}-linux-x86_64.tar.gz"), &full);
         let win = format!("credits-{TAG}-windows-x86_64");
-        self.write(&format!("pack/{win}/xcr-node.exe"), &signed(&node_exe));
+        self.write(&format!("pack/{win}/xcr-headless-node.exe"), &signed(&node_exe));
         self.write(&format!("pack/{win}/xcr-cli.exe"), &signed(&cli_exe));
         let (ok, out) = run(Command::new("tar")
             .arg("-czf")
@@ -234,7 +234,7 @@ fn a_release_passes_only_when_three_listed_builders_reproduced_it() {
     assert!(out.contains("3 builders agree"), "{out}");
     // The Windows executables match once their signatures are removed.
     assert!(
-        out.contains("xcr-node.exe = windows-x86_64/xcr-node.exe"),
+        out.contains("xcr-headless-node.exe = windows-x86_64/xcr-headless-node.exe"),
         "{out}"
     );
 }
@@ -272,7 +272,7 @@ fn a_release_file_that_is_not_the_reproduced_build_is_refused() {
     let win = format!("credits-{TAG}-windows-x86_64");
     let mut exe = signed(&built_exe(1));
     exe[0x300] ^= 1;
-    f.write(&format!("pack/{win}/xcr-node.exe"), &exe);
+    f.write(&format!("pack/{win}/xcr-headless-node.exe"), &exe);
     let (ok, out) = run(Command::new("tar")
         .arg("-czf")
         .arg(f.path(&format!("release/{win}.tar.gz")))
@@ -283,12 +283,12 @@ fn a_release_file_that_is_not_the_reproduced_build_is_refused() {
     let (ok, out) = f.check(3);
     assert!(!ok, "{out}");
     assert!(
-        out.contains("xcr-node.exe is not the reproduced build"),
+        out.contains("xcr-headless-node.exe is not the reproduced build"),
         "{out}"
     );
 
     // A Linux archive that differs by one byte.
-    f.write(&format!("pack/{win}/xcr-node.exe"), &signed(&built_exe(1)));
+    f.write(&format!("pack/{win}/xcr-headless-node.exe"), &signed(&built_exe(1)));
     run(Command::new("tar")
         .arg("-czf")
         .arg(f.path(&format!("release/{win}.tar.gz")))
@@ -296,13 +296,13 @@ fn a_release_file_that_is_not_the_reproduced_build_is_refused() {
         .arg(f.path("pack"))
         .arg(&win));
     f.write(
-        "release/xcr-node-linux-aarch64.tar.gz",
+        "release/xcr-headless-node-linux-aarch64.tar.gz",
         b"node archive aarch65",
     );
     let (ok, out) = f.check(3);
     assert!(!ok, "{out}");
     assert!(
-        out.contains("xcr-node-linux-aarch64.tar.gz is not the reproduced build"),
+        out.contains("xcr-headless-node-linux-aarch64.tar.gz is not the reproduced build"),
         "{out}"
     );
 }

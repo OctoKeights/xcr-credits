@@ -43,7 +43,7 @@ use xcr_contracts::checks::{
 use xcr_contracts::keys::pocket_keypair;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, EpochId, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Ctx, Outcome};
 

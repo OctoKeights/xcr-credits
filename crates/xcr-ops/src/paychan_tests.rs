@@ -41,7 +41,7 @@ use xcr_contracts::keys::pocket_keypair;
 use xcr_contracts::paychan::{PayChanVoucher, sign_paychan_open};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome};
 

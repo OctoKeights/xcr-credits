@@ -23,7 +23,7 @@ The framework has five layers. Each change to the code or the documents must kee
 
 ## 2. Wiring tests: the running node uses each rule
 
-1. A rule that exists only in a library proves nothing about the network. For every safeguard and consensus rule in the ledger, at least one test drives the real node (`xcr-node`, through its request handlers and epoch seals) and observes the rule taking effect.
+1. A rule that exists only in a library proves nothing about the network. For every safeguard and consensus rule in the ledger, at least one test drives the real node (`xcr-headless-node`, through its request handlers and epoch seals) and observes the rule taking effect.
 2. Each wiring test checks both sides: the case the rule must allow, and the case it must refuse. Examples:
    - a guardian action the rule must refuse is refused by the node;
    - a handle on an empty wallet dormant for five years is freed, and a handle on a funded wallet is kept;
@@ -41,7 +41,7 @@ The framework has five layers. Each change to the code or the documents must kee
    - a signed release spreading in waves, and a desktop update prompt;
    - the Mainnet genesis unlock from a Bitcoin header chain.
 3. Every claim about how the network behaves as a whole is proven here, not only piece by piece.
-4. The harness is `crates/xcr-testnet`. It starts 7 real `xcr-node` processes by default (up to 20) on the loopback address, each with its own data folder and port, on the development network's profile. The nodes reach each other only through a relay inside the harness, which adds latency, jitter and packet loss and splits the network into sides and joins it again. Its scenarios are in `crates/xcr-testnet/tests/network.rs`. Clocks cannot be controlled yet: a node reads the operating system's clock and has no setting to change it.
+4. The harness is `crates/xcr-testnet`. It starts 7 real `xcr-headless-node` processes by default (up to 20) on the loopback address, each with its own data folder and port, on the development network's profile. The nodes reach each other only through a relay inside the harness, which adds latency, jitter and packet loss and splits the network into sides and joins it again. Its scenarios are in `crates/xcr-testnet/tests/network.rs`. Clocks cannot be controlled yet: a node reads the operating system's clock and has no setting to change it.
 
 ## 4. Attack tests: every known weakness
 

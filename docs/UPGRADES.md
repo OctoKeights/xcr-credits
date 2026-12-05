@@ -279,7 +279,7 @@ threshold change only through a signalled deployment in a release (§3).
 
 ### How to update
 
-**Before a node release is signed.** `xcr-cli node-release-sign` runs `xcr-node --release-suite` on each binary it is about to sign, and signs nothing if that fails. The binary recomputes every pinned message, log record, state leaf, fee split and named refusal, and it runs an accept and a refuse through each crate and each node module compiled into it. The kernel is checked through every decision it makes: each public rule and both sides of each branch, every epoch of the first two years of issuance and every halving boundary after that, and the seal chain's forged, broken, and minority cases. Those results must match the pins compiled into it (`crates/xcr-node/src/self_update/release_suite.rs`). The modules that only run once a socket is open are named and are not started here. A case with no pin is not covered. This is earlier than the shadow run: the shadow run still happens on each node's own ledger after the release is sent.
+**Before a node release is signed.** `xcr-cli node-release-sign` runs `xcr-headless-node --release-suite` on each binary it is about to sign, and signs nothing if that fails. The binary recomputes every pinned message, log record, state leaf, fee split and named refusal, and it runs an accept and a refuse through each crate and each node module compiled into it. The kernel is checked through every decision it makes: each public rule and both sides of each branch, every epoch of the first two years of issuance and every halving boundary after that, and the seal chain's forged, broken, and minority cases. Those results must match the pins compiled into it (`crates/xcr-node-engine/src/self_update/release_suite.rs`). The modules that only run once a socket is open are named and are not started here. A case with no pin is not covered. This is earlier than the shadow run: the shadow run still happens on each node's own ledger after the release is sent.
 
 **Before a node update can install.** The node updater accepts only a node binary signed under
 the release authority compiled into it: the pinned authentication key and the release key
@@ -297,11 +297,11 @@ That node can still be running the old binary. Every node that holds the manifes
 new peer as they connect, and passes a newly accepted one on once. A neighbor's build number
 only says which binary that neighbor is running. If no peer serves the file, and the manifest
 names an HTTPS address, the node tries that address once and checks the bytes the same way.
-After the checks in this section have passed, `xcr-node peer` replaces its own binary and
+After the checks in this section have passed, `xcr-headless-node peer` replaces its own binary and
 restarts. Its place in the rollout waves is the wait that remains.
 
 1. **The node updates itself over the peer-to-peer network** (`--auto-update=canary`, the
-   default for `xcr-node peer`).
+   default for `xcr-headless-node peer`).
    - **Manifests.** Nodes pass on signed manifests for updated versions, for every platform
      (`XCR_NODE_RELEASE_V1`). A manifest needs both a classical Curve25519 Schnorr signature and
      a quantum-safe signature under the pinned key: one `HybridSchnorr25519MlDsa65` key, or a
@@ -340,9 +340,9 @@ restarts. Its place in the rollout waves is the wait that remains.
      spread over the rest of it. A node outside
      the first 1% installs only after at least one epoch has sealed since it first saw the
      updated version.
-   - **Rollback.** The previous binary is kept as `xcr-node.prev`. If the new build fails to
+   - **Rollback.** The previous binary is kept as `xcr-headless-node.prev`. If the new build fails to
      start twice before it reaches its normal running loop, the next start restores
-     `xcr-node.prev` and sets the failed binary aside (`update_boot_guard.txt` in the data
+     `xcr-headless-node.prev` and sets the failed binary aside (`update_boot_guard.txt` in the data
      directory keeps the count). It also goes back by itself if seals or confirmations get
      clearly slower in the day after the switch (§12 item 4, being built).
    - **Modes** (`--auto-update=<mode>` or `XCR_AUTO_UPDATE`):
@@ -367,7 +367,7 @@ restarts. Its place in the rollout waves is the wait that remains.
    Desktop binaries are published on GitHub with build-provenance attestations
    ([RELEASE_AND_OPERATIONS.md](RELEASE_AND_OPERATIONS.md) §1).
 3. **Manual or scripted installs.** `scripts/install.sh` and `scripts/install.ps1` install
-   `xcr-node` and `xcr-cli` from an updated version published on GitHub, and `scripts/redeploy-testnet-node.sh` updates
+   `xcr-headless-node` and `xcr-cli` from an updated version published on GitHub, and `scripts/redeploy-testnet-node.sh` updates
    a running practice-network validator. Each checks that updated version's signed archive manifest
    (`XCR_ARCHIVES_V1`) and the download with `xcr-release-verify` under the pinned authentication key and the release key.
    Until the release key is pinned they warn and check only the SHA-256 file published with that
@@ -510,8 +510,8 @@ This table is the authority on what works now.
 | Advisory polls (`poll-create`, `poll-delegate`, `poll-vote`, `poll-list`) | **Practice network and local devnet only.** Mainnet's rules (`polls_enabled: false`) refuse polls, votes, delegation and votes by restricted key, with a message pointing here. Results are never applied on any network. |
 | Check on poll parameters (`check_poll_parameter`) | **Built and enforced.** Refuses polls about changing emission, adding a premine, or adding freeze or clawback powers. |
 | Signed update manifests (`XCR_UPDATE_V1` for Credits Desktop, `XCR_NODE_RELEASE_V1` for the node) | **Built; waiting for the release key.** Both need a classical Curve25519 Schnorr signature and a quantum-safe signature (`HybridSchnorr25519MlDsa65`, or a `k`-of-`n` `HybridMultisig` of at most 6 signatures) under the pinned authority. `OFFICIAL_RELEASE_AUTHORITY_KEY_HEX` is a placeholder until the key is pinned (§7). |
-| Peer-to-peer node updater (`AnnounceNodeRelease`, P2P tag 31; `RequestReleaseChunk`, tag 32; `ReleaseChunkData`, tag 33; `SeedNodeReleaseChunk`, request tag 191) | **Built and tested** (`crates/xcr-node/src/self_update.rs` and `self_update/`; end-to-end test `crates/xcr-cli/tests/p2p_self_update_swarm.rs`), with rollout waves, `--self-check` and rollback to `.prev`. It installs nothing under the official authority until the release key is pinned. |
-| Who may publish releases (§11): `k`-of-`n` policy, signed replacement policies checked from the pinned authority, and the compute vote before a node installs | **Built and enforced** by the node updater (`crates/xcr-node/src/self_update/handover.rs`). The keys are for a node binary only (§10). They decide when that binary can be sent. A concentrated window cannot veto it. A wide window also requires 85% and the grace period. The ledger measures every seal against the thresholds of §11 item 4 and records the epoch they were met (`crates/xcr-state/src/release_handover.rs`), on Mainnet and the local development network from genesis (`records_release_handover`); the practice network does not record it. That record does not change the install rule. Credits Desktop still checks the pinned keys before it offers Update now; a screen change that should not wait is published for download instead. |
+| Peer-to-peer node updater (`AnnounceNodeRelease`, P2P tag 31; `RequestReleaseChunk`, tag 32; `ReleaseChunkData`, tag 33; `SeedNodeReleaseChunk`, request tag 191) | **Built and tested** (`crates/xcr-node-engine/src/self_update.rs` and `self_update/`; end-to-end test `crates/xcr-cli/tests/p2p_self_update_swarm.rs`), with rollout waves, `--self-check` and rollback to `.prev`. It installs nothing under the official authority until the release key is pinned. |
+| Who may publish releases (§11): `k`-of-`n` policy, signed replacement policies checked from the pinned authority, and the compute vote before a node installs | **Built and enforced** by the node updater (`crates/xcr-node-engine/src/self_update/handover.rs`). The keys are for a node binary only (§10). They decide when that binary can be sent. A concentrated window cannot veto it. A wide window also requires 85% and the grace period. The ledger measures every seal against the thresholds of §11 item 4 and records the epoch they were met (`crates/xcr-state/src/release_handover.rs`), on Mainnet and the local development network from genesis (`records_release_handover`); the practice network does not record it. That record does not change the install rule. Credits Desktop still checks the pinned keys before it offers Update now; a screen change that should not wait is published for download instead. |
 | Forward-version safety: framed catch-up sync items, and a write-ahead log that refuses records it doesn't know | **Built and tested.** |
 | Upgrades that can't touch the money (§12): the money-rule check before install, the money guard on every seal, the shadow run, automatic rollback, and the notice period with its countdown | **Built** (Sam's decision, 4 December 2026). Every node's updater runs them. |
 | Two-sided consent (§12 item 3): private holder signals over coins held at the snapshot | **Being built** (Sam's decision, 4 December 2026). The zero-knowledge signal and the refusal rule are written; signals are not yet carried in seals. Until they are, and while the shielded pool is closed on Mainnet, compute decides alone. |
@@ -528,11 +528,11 @@ The release keys do two jobs: they allow a **node** binary to be sent, and a nod
 | :--- | :--- | :--- |
 | A button, a label, a colour, a layout, help text, a website, a phone screen, or a gateway page | **No.** Publish it. | **No.** No node restarts. |
 | Credits Desktop, the wallet, and the CLI, when the change is what a person sees or does on their own machine | **No.** People install it when they choose. It is not a node release. | **No.** |
-| A new `xcr-node` binary, including a small fix inside that binary | **Yes.** The keys sign the manifest. | **Yes.** The shadow run always. The 85% vote and the grace period only once that node's window is wide enough (§11). |
+| A new `xcr-headless-node` binary, including a small fix inside that binary | **Yes.** The keys sign the manifest. | **Yes.** The shadow run always. The 85% vote and the grace period only once that node's window is wide enough (§11). |
 | What every node must compute the same way: a state root, a share, a contract, a proof, or the meaning of a stored record | **Yes,** because it ships in a node binary. | **Yes,** and it also waits for its epoch (§3 or §4). |
 | Who the keyholders are | **Yes.** The current keys sign the replacement. | No. This is not a software install. |
 
-A button does not go through the node path. The node cannot see that a new binary only changed a log line, so the way to avoid the keys, the shadow run, and the vote is to keep the change out of `xcr-node`. Credits Desktop still checks the pinned keys before it offers **Update now**; a screen change that should not wait on the custodians is published for people to download, and is not pushed out as a node release.
+A button does not go through the node path. The node cannot see that a new binary only changed a log line, so the way to avoid the keys, the shadow run, and the vote is to keep the change out of `xcr-headless-node`. Credits Desktop still checks the pinned keys before it offers **Update now**; a screen change that should not wait on the custodians is published for people to download, and is not pushed out as a node release.
 
 Credits is split into seven repositories ([RELEASE_AND_OPERATIONS.md](RELEASE_AND_OPERATIONS.md)), so most updates and security patches ship without a chain reset and without the 60-day signalling cycle:
 
@@ -548,16 +548,16 @@ The workspace is kept in three layers. A crate may use the layers above it in th
 
 | Layer | Crates | What a change here means |
 | :--- | :--- | :--- |
-| **Rules** | `xcr-types`, `xcr-codec`, `xcr-crypto` (with `xcr-os-rng`), `xcr-ponc`, `xcr-zk`, `xcr-stark`, `xcr-consensus`, `xcr-contracts`, `xcr-wire`, `xcr-kernel`, `xcr-state`, `xcr-ops` | What every node must compute identically, including how an epoch is sealed (`xcr-kernel`), the ledger state, its records and its root (`xcr-state`), what each contract request writes to the ledger (`xcr-ops`), and every message nodes and wallets exchange (`xcr-wire`). A change to what these compute, or to an existing message, is **Tier 3**; a new message is additive. `xcr-codec`, `xcr-contracts`, `xcr-wire`, `xcr-kernel`, `xcr-state` and `xcr-ops` are sealed: `crates/xcr-contracts/tests/firewall.rs` fails if one names a file, socket, clock, thread or random-number API outside its tests (`xcr-wire` may carry an IP address as a value, never open a socket). `xcr-ops` also uses `xcr-stark`, which is not sealed, to verify the shielded pool's proofs (`xcr-ops/src/pq_pool.rs`). The firewall lets `xcr-stark` name such an API only on the lines it lists: the scoped threads in `par.rs`, whose results do not depend on the number of threads, and the solvency prover's random seed, which verifying never reads. |
-| **Node** | `xcr-net`, `xcr-durable-fs`, `xcr-storage`, `xcr-node`, `xcr-release`, `xcr-secrets`, `xcr-gpu-sys` | How a node talks, stores and updates itself: sockets, the encrypted transport, the DHT and the RPC client (`xcr-net`), the ledger, and the daemon. Most changes are **Tier 2**. One thing in this layer is still Tier 3, because nodes must agree on it: the order in which the node applies the rules at a seal (`xcr-node`). |
-| **Client** | `xcr-sdk`, `xcr-wallet`, `xcr-cli`, `xcr-bench-fuzz` | Wallets and tools. No node links them (`xcr-node` uses `xcr-sdk` only in its tests), so they change with **no** release keys and **no** network coordination. |
+| **Rules** | `xcr-types`, `xcr-codec`, `xcr-crypto` (with `xcr-os-rng`), `xcr-ponc`, `xcr-zk`, `xcr-stark`, `xcr-consensus`, `xcr-contracts`, `xcr-net-protocol`, `xcr-net-operator`, `xcr-state`, `xcr-ops` | What every node must compute identically, including how an epoch is sealed (`xcr-net-operator`), the ledger state, its records and its root (`xcr-state`), what each contract request writes to the ledger (`xcr-ops`), and every message nodes and wallets exchange (`xcr-net-protocol`). A change to what these compute, or to an existing message, is **Tier 3**; a new message is additive. `xcr-codec`, `xcr-contracts`, `xcr-net-protocol`, `xcr-net-operator`, `xcr-state` and `xcr-ops` are sealed: `crates/xcr-contracts/tests/firewall.rs` fails if one names a file, socket, clock, thread or random-number API outside its tests (`xcr-net-protocol` may carry an IP address as a value, never open a socket). `xcr-ops` also uses `xcr-stark`, which is not sealed, to verify the shielded pool's proofs (`xcr-ops/src/pq_pool.rs`). The firewall lets `xcr-stark` name such an API only on the lines it lists: the scoped threads in `par.rs`, whose results do not depend on the number of threads, and the solvency prover's random seed, which verifying never reads. |
+| **Node** | `xcr-net-link`, `xcr-durable-fs`, `xcr-storage`, `xcr-node-engine`, `xcr-release`, `xcr-secrets`, `xcr-gpu-sys` | How a node talks, stores and updates itself: sockets, the encrypted transport, the DHT and the RPC client (`xcr-net-link`), the ledger, and the daemon. Most changes are **Tier 2**. One thing in this layer is still Tier 3, because nodes must agree on it: the order in which the node applies the rules at a seal (`xcr-node-engine`). |
+| **Client** | `xcr-sdk`, `xcr-wallet`, `xcr-cli`, `xcr-bench-fuzz` | Wallets and tools. No node links them (`xcr-node-engine` uses `xcr-sdk` only in its tests), so they change with **no** release keys and **no** network coordination. |
 
-Every byte that nodes exchange or store is written as one table line per message or record and pinned by a file of examples: signing digests (`crates/xcr-sdk/tests/vectors/signing_digests.txt`), node requests and replies (`crates/xcr-wire/tests/vectors/rpc_wire.txt`), peer messages (`p2p_wire.txt` beside it), log records (`crates/xcr-state/tests/vectors/wal_records.txt`) and the state leaves they produce (`wal_leaf_hashes.txt` beside it). A change that leaves these files untouched cannot have changed a format. A change that needs one re-written (`XCR_BLESS_VECTORS=1`) is a format change, and the diff of the file shows exactly which messages it touches: an added line is a new message or record, and a changed line alters one that nodes already exchange or store, which is always Tier 3.
+Every byte that nodes exchange or store is written as one table line per message or record and pinned by a file of examples: signing digests (`crates/xcr-sdk/tests/vectors/signing_digests.txt`), node requests and replies (`crates/xcr-net-protocol/tests/vectors/rpc_wire.txt`), peer messages (`p2p_wire.txt` beside it), log records (`crates/xcr-state/tests/vectors/wal_records.txt`) and the state leaves they produce (`wal_leaf_hashes.txt` beside it). A change that leaves these files untouched cannot have changed a format. A change that needs one re-written (`XCR_BLESS_VECTORS=1`) is a format change, and the diff of the file shows exactly which messages it touches: an added line is a new message or record, and a changed line alters one that nodes already exchange or store, which is always Tier 3.
 
 ### Four ways to ship a security fix between wider upgrades
 
 1. **A screen, a wallet, or the gateway (Tier 1).** Publish it. No release keys and no node release. Phone apps go out through their stores. A desktop build is there for people to install; it is not put through the node updater.
-2. **Node P2P, RPC or denial-of-service fixes (Tier 2).** Sign an `XCR_NODE_RELEASE_V1` manifest (`xcr-cli node-release-sign`) and hand the binary to any node with `xcr-cli node-release-seed`. Peers verify each `32 KiB` chunk's Merkle proof, run `<staged_bin> --self-check`, install in waves and restore `xcr-node.prev` if the new binary fails to start twice (§7). This path needs the release key to be pinned.
+2. **Node P2P, RPC or denial-of-service fixes (Tier 2).** Sign an `XCR_NODE_RELEASE_V1` manifest (`xcr-cli node-release-sign`) and hand the binary to any node with `xcr-cli node-release-seed`. Peers verify each `32 KiB` chunk's Merkle proof, run `<staged_bin> --self-check`, install in waves and restore `xcr-headless-node.prev` if the new binary fails to start twice (§7). This path needs the release key to be pinned.
 3. **Payment checks contained by the quorum.** Each validator checks a payment before it votes for it (`validate_fast_transfer_state`, `check_fast_transfer_signature`), and a payment is final only with votes from more than two thirds of the committee's weight. A patch that makes validators refuse a malformed payment therefore stops such payments from becoming final as soon as members holding more than one third of the weight run it. This does not extend to contract operations: every node runs the operations a seal lists ([CONSENSUS_PONC.md](CONSENSUS_PONC.md) §4.2.1), so a fix that changes what an operation does is a consensus change and takes lane 4.
 4. **Bugs that split consensus or create coins (§4, fixed epoch).** Gate the smallest rule repair at an epoch *N* in `RuleSchedule`, set `required_by_epoch = N` in the `XCR_NODE_RELEASE_V1` and `XCR_UPDATE_V1` manifests, and withhold the details of the exploit until after epoch *N*. All upgraded nodes switch at epoch *N*.
 
@@ -578,7 +578,7 @@ make half the compute, a node installs only when 85% have signalled for one rebu
 and the grace period has passed, and only after its shadow run has agreed (§12). A signal
 with no source tree or no toolchain is not counted. The ledger still records the epoch the
 old size thresholds were met (item 4, `crates/xcr-state/src/release_handover.rs`). That record
-does not change the install rule (`crates/xcr-node/src/self_update/handover.rs`). Mainnet and
+does not change the install rule (`crates/xcr-node-engine/src/self_update/handover.rs`). Mainnet and
 the local development network record it from genesis (`records_release_handover` in their rule
 tables); the practice network's table has no entry for it.
 
@@ -782,7 +782,7 @@ can neither change the money rules nor cripple the network: it is refused before
 or it rolls itself back after.
 
 **Where each stands.** Safeguards 1, 2, 4 and 5 run in every node's updater
-(`crates/xcr-node/src/self_update/`), and the money guard of item 1 in the sealed rules layer.
+(`crates/xcr-node-engine/src/self_update/`), and the money guard of item 1 in the sealed rules layer.
 Safeguard 3, holder consent, is the one still being built: its private proof
 (`xcr_stark::holder_signal`) and its refusal rule (`xcr_consensus::holder_consent`) exist, and
 carrying signals in seals and counting them in deployments comes next (see item 3). The claims ledger tracks
@@ -805,7 +805,7 @@ The **money rules** are these, and they are constitutional (§5):
 **What every node checks before it installs a release.** After the release's self-check
 (§7) the node runs the downloaded binary once more, in a separate process, with
 `--constitution-report` and a random challenge, and compares the answer line by line with its
-own report for the same challenge (`xcr_kernel::constitution`). It refuses the release, whoever
+own report for the same challenge (`xcr_net_operator::constitution`). It refuses the release, whoever
 signed it and however compute signalled, if:
 
 - the release computes a different emission, or a different total issued, for any of 4,096
@@ -832,7 +832,7 @@ applied, and on Mainnet a node whose ledger holds more than the schedule has iss
 latest epoch will not start (a test network grants new accounts a little money outside seals,
 so there only the per-epoch rules apply). This works the same way as the turnstile that already
 refuses a record that would create money in the shielded pool. The check is in the sealed rules
-layer (`xcr_kernel::money`), which every release carries, and item 1 makes sure no release
+layer (`xcr_net_operator::money`), which every release carries, and item 1 makes sure no release
 drops it.
 
 **Honest limits.** A node cannot prove what arbitrary code will do in the future. The check
@@ -852,7 +852,7 @@ follows it as live payments and seals arrive. It is never in charge. The node st
 the parent's secrets, and the only path it is given is the log. The node refuses the release
 if that process opens a socket, if on Linux it opens `node_identity.bin`, `node.wallet`, or an earlier `miner.wallet`,
 or if it prints anything other than a checkpoint, an alive line, or a failure
-(`crates/xcr-node/src/self_update/shadow.rs`, `trial.rs`).
+(`crates/xcr-node-engine/src/self_update/shadow.rs`, `trial.rs`).
 
 Just before every seal opens it reports the ledger's state root and its money totals: supply
 in circulation, everything burned, the shielded pool, Pockets, stealth outputs and archived
@@ -918,7 +918,7 @@ before the switch:
 
 If seals come more than 1.5 times slower and at least 30 seconds slower than before, if
 confirmations take more than twice as long and at least half a second longer, or if no seal
-arrives for ten minutes, the node goes back to its previous release (`xcr-node.prev`) by itself,
+arrives for ten minutes, the node goes back to its previous release (`xcr-headless-node.prev`) by itself,
 records the build in `releases/rolled_back.txt` so it never installs it again on its own, and
 logs `[upgrade] ROLLED BACK`. The watch ends after 1,440 seals or when the first rule the
 previous release doesn't know activates, whichever comes first.

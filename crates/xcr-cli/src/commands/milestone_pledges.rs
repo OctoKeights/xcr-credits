@@ -40,7 +40,7 @@ use xcr_cli::{
     cli_milestone_pledge_status, cli_veto_milestone_pledge, parse_tranches,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::{CliOpts, fail};

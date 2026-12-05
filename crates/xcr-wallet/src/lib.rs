@@ -35,7 +35,7 @@
 //! Wallet library (`xcr-wallet`) speaking `NodeRpcRequest` over UDP: what the desktop and
 //! mobile apps, the gateway and `xcr-cli` all use to hold a wallet and talk to a node.
 //!
-//! Manages local sovereign seed files, syncs account nonces from a running `xcr-node daemon`,
+//! Manages local sovereign seed files, syncs account nonces from a running `xcr-headless-node daemon`,
 //! generates compact **672-byte 64-bit Logarithmic Bulletproofs (`BulletproofRange64`)**, and
 //! submits 1-RTT `FastTransfer` payments.
 

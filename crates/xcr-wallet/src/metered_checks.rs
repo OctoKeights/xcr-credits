@@ -53,7 +53,7 @@ use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 
 use xcr_crypto::{os_random_16, os_random_32};
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::hex::{hex_decode_array, hex_encode};
 use xcr_sdk::history::EncryptedActivityLog;
 use xcr_sdk::metered_checks::{

@@ -341,7 +341,7 @@ impl FakeNode {
     fn start(answer: impl Fn(&NodeRpcRequest) -> Option<NodeRpcResponse> + Send + 'static) -> Self {
         use std::sync::atomic::{AtomicBool, Ordering};
         use std::sync::{Arc, Mutex};
-        use xcr_net::{ChannelTag, UdpQuicEndpoint};
+        use xcr_net_link::{ChannelTag, UdpQuicEndpoint};
         let mut ep = UdpQuicEndpoint::bind(
             "127.0.0.1:0".parse().unwrap(),
             0xfa4e_0001,
@@ -734,7 +734,7 @@ fn an_offline_payment_settles_by_its_claim_not_by_a_transaction() {
         claims_until_unix: 0,
         double_spent: false,
         closed: false,
-        claims: vec![xcr_net::OfflineClaimWire {
+        claims: vec![xcr_net_link::OfflineClaimWire {
             payment_id,
             recipient: Address::default(),
             counter: 1,

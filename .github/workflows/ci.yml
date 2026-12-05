@@ -110,10 +110,10 @@ jobs:
           cat launch-readiness.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run release-optimized build & smoke simulation
-        run: cargo run --release -p xcr-node --example genesis_simulation
+        run: cargo run --release -p xcr-node-engine --example genesis_simulation
 
   # Testing layers 3 and 4 (docs/TESTING.md): scenarios and attack tests on a private network
-  # of real xcr-node processes (crates/xcr-testnet). Run on every merge to main; the long ones
+  # of real xcr-headless-node processes (crates/xcr-testnet). Run on every merge to main; the long ones
   # run nightly (nightly.yml).
   network-tests:
     name: Network and attack tests (Linux)
@@ -132,7 +132,7 @@ jobs:
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Build the node the tests start
-        run: cargo build -p xcr-node --bin xcr-node
+        run: cargo build -p xcr-node-engine --bin xcr-headless-node
 
       - name: Network scenarios and attack tests
         run: cargo test -p xcr-testnet
@@ -201,7 +201,7 @@ jobs:
           command: check advisories bans licenses sources
           arguments: --locked
 
-  # Runs scripts/redeploy-testnet-node.sh the way a validator does, against an xcr-node packaged
+  # Runs scripts/redeploy-testnet-node.sh the way a validator does, against an xcr-headless-node packaged
   # exactly as a release packages it (scripts/package-node.sh). The node it starts is a local
   # devnet node on the loopback address (XCR_NODE_ARGS), never one that joins a public network.
   # Also runs scripts/install.sh against a release made here (scripts/test-install-scripts.sh).
@@ -225,10 +225,10 @@ jobs:
       - name: Cache Cargo
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
-      - name: Build xcr-node and package it like a release
+      - name: Build xcr-headless-node and package it like a release
         run: |
-          cargo build -p xcr-node -p xcr-cli -p xcr-release
-          sh scripts/package-node.sh target/debug/xcr-node x86_64 ../release
+          cargo build -p xcr-node-engine -p xcr-cli -p xcr-release
+          sh scripts/package-node.sh target/debug/xcr-headless-node x86_64 ../release
 
       - name: install.sh installs a signed release and refuses a forged one
         run: sh scripts/test-install-scripts.sh target/debug
@@ -243,13 +243,13 @@ jobs:
           grep -q "Node is running" out.txt
           pid="$(ss -Hulpn 'sport = :9501' | sed -n 's/.*pid=\([0-9]*\).*/\1/p')"
           [ -n "$pid" ]
-          [ "$(readlink "/proc/$pid/exe")" = "$(realpath ../installed/*/xcr-node)" ]
+          [ "$(readlink "/proc/$pid/exe")" = "$(realpath ../installed/*/xcr-headless-node)" ]
           tr '\0' ' ' < "/proc/$pid/cmdline" | grep -q -- "--bind 127.0.0.1:9501 --data-dir $node_dir/data"
           for i in $(seq 60); do
             if [ -f "$node_dir/data/node_identity.bin" ]; then exit 0; fi
             sleep 1
           done
-          cat ~/xcr-node.log
+          cat ~/xcr-headless-node.log
           exit 1
 
       - name: The same build again leaves the node alone
@@ -262,7 +262,7 @@ jobs:
       - name: A download that fails its checksum is refused and changes nothing
         run: |
           cp -r ../release ../bad-release
-          echo garbage >> ../bad-release/xcr-node-linux-x86_64.tar.gz
+          echo garbage >> ../bad-release/xcr-headless-node-linux-x86_64.tar.gz
           before="$(ss -Hulpn 'sport = :9501' | sed -n 's/.*pid=\([0-9]*\).*/\1/p')"
           if XCR_RELEASE_URL="file://$PWD/../bad-release" XCR_FORCE=1 sh scripts/redeploy-testnet-node.sh 2> err.txt; then
             echo "the script accepted a corrupt download"; exit 1
@@ -302,7 +302,7 @@ jobs:
           classical="$(sed -n 's/^Authentication key : //p' ../release-keys.txt)"
           authority="$(sed -n 's/^Keyholder authentication key : //p' ../release-keys.txt)"
           "$bin/xcr-cli" release-archives-sign --wallet ../release.wallet --tag v0.0.1-testnet \
-            --channel testnet --archive node-linux-x86_64 ../release/xcr-node-linux-x86_64.tar.gz \
+            --channel testnet --archive node-linux-x86_64 ../release/xcr-headless-node-linux-x86_64.tar.gz \
             --out ../release/credits-archives.manifest
           sed -e "s/^RELEASE_CLASSICAL_KEY=.*/RELEASE_CLASSICAL_KEY=\"$classical\"/" \
               -e "s/^RELEASE_AUTHORITY_KEY=.*/RELEASE_AUTHORITY_KEY=\"$authority\"/" \
@@ -314,8 +314,8 @@ jobs:
 
           # A changed archive with a matching .sha256 next to it is refused, and nothing changes.
           cp -r ../release ../tampered-release
-          echo garbage >> ../tampered-release/xcr-node-linux-x86_64.tar.gz
-          (cd ../tampered-release && sha256sum xcr-node-linux-x86_64.tar.gz > xcr-node-linux-x86_64.tar.gz.sha256)
+          echo garbage >> ../tampered-release/xcr-headless-node-linux-x86_64.tar.gz
+          (cd ../tampered-release && sha256sum xcr-headless-node-linux-x86_64.tar.gz > xcr-headless-node-linux-x86_64.tar.gz.sha256)
           before="$(ss -Hulpn 'sport = :9501' | sed -n 's/.*pid=\([0-9]*\).*/\1/p')"
           if XCR_RELEASE_URL="file://$PWD/../tampered-release" XCR_FORCE=1 sh ../redeploy-pinned.sh 2> err.txt; then
             echo "the pinned script accepted a changed archive"; exit 1

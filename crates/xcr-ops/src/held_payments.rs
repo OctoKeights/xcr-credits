@@ -47,7 +47,7 @@ use xcr_contracts::held_payments_and_drops::{
 };
 use xcr_state::{LedgerState, StoredHeldPayment, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

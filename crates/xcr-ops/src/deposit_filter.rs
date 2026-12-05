@@ -37,7 +37,7 @@
 use xcr_contracts::polls_and_deposit_filter::{deposit_filter_digest, verify_gov_or_shield_sig_in};
 use xcr_state::{LedgerState, StoredDepositFilter, WalRecord};
 use xcr_types::{Amount, ChainDomain};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Outcome, reject, unchanged};
 

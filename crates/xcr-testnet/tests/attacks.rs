@@ -32,7 +32,7 @@
 //                            :::::::::::                                                         //
 // ============================================================================================== //
 
-//! Attack tests (`docs/TESTING.md` §4): each known weakness, attempted against real `xcr-node`
+//! Attack tests (`docs/TESTING.md` §4): each known weakness, attempted against real `xcr-headless-node`
 //! processes in a test network. Each test passes only if the node refuses the attack, and each
 //! also checks that the honest form of the same request still works.
 //!
@@ -46,7 +46,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use xcr_crypto::{
     InitiatorHandshake, PeerIdentity, SessionCipher, handshake_network_id, os_random_32,
 };
-use xcr_net::{
+use xcr_net_link::{
     ChannelTag, NodeRpcRequest, NodeRpcResponse, P2pHandshakePacket, P2pMessage, SealReserves,
     SyncItem, UdpQuicEndpoint, hello_chain_id_hash, rpc_call,
 };
@@ -385,7 +385,7 @@ fn free_transfer(
             amount,
             sig65,
         },
-        xcr_net::CONTRACT_SEAL_PATIENCE,
+        xcr_net_link::CONTRACT_SEAL_PATIENCE,
     )
     .expect("the node answers a free transfer");
     matches!(
@@ -427,7 +427,7 @@ fn hopping_one_coin_through_new_pockets_earns_no_free_transfers() {
             daily_limit: DEFAULT_POCKET_DAILY_LIMIT,
             signature: other_signature,
         },
-        xcr_net::CONTRACT_SEAL_PATIENCE,
+        xcr_net_link::CONTRACT_SEAL_PATIENCE,
     );
     assert!(
         !matches!(forged, Ok(NodeRpcResponse::PocketInfo { found: true, .. })),

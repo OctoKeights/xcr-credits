@@ -38,7 +38,7 @@ use xcr_contracts::lanes_and_bundles::verify_bundle_or_lane_sig_in;
 use xcr_contracts::order_book::{LimitOrder, order_cancel_digest};
 use xcr_state::{LedgerState, StoredOrder, WalRecord};
 use xcr_types::{Amount, ChainDomain};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::staged_ledger::StagedLedger;
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};

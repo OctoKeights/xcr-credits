@@ -42,8 +42,8 @@ use xcr_contracts::keys::pocket_keypair;
 use xcr_contracts::limited_keys::{LimitedKeyGrant, sign_limited_key_adjust};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
-use xcr_wire::rpc_family_guardian::{GuardianRegistrationWire, LimitedKeyAdjustWire};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc_family_guardian::{GuardianRegistrationWire, LimitedKeyAdjustWire};
 
 use crate::guardian_and_family::MAX_LIMITED_KEY_LIFETIME_SECS;
 use crate::{Ctx, Outcome};

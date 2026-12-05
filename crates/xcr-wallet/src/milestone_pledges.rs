@@ -50,7 +50,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::milestone_pledges::{
     MAX_TRANCHES, MIN_TRANCHES, Tranche, UNLOCKS_WHEN_FUNDED, sign_group_pledge_veto,
     sign_milestone_pledge_create, validate_schedule,

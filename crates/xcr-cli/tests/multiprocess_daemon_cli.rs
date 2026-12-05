@@ -33,7 +33,7 @@
 // ============================================================================================== //
 
 //! Multi-Process End-to-End Integration Test:
-//! Spawns a real OS child daemon process (`xcr-node daemon`), executes `xcr-cli` UDP
+//! Spawns a real OS child daemon process (`xcr-headless-node daemon`), executes `xcr-cli` UDP
 //! operations (including a 672-byte 64-bit Logarithmic Bulletproof `FastTransfer`), shuts down
 //! the daemon process, spawns a SECOND OS daemon process over the same disk WAL directory, and
 //! verifies bit-identical crash-safe state persistence across OS process restarts.
@@ -52,7 +52,7 @@ use xcr_cli::{
     cli_stealth_address, save_wallet_seed,
 };
 use xcr_crypto::StealthKeypair;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 
 /// A real stealth address for a test merchant. Sends to arbitrary text are rejected now, so
 /// tests pay an address someone could actually spend from.
@@ -62,7 +62,7 @@ fn merchant(tag: &str) -> String {
         .meta_address()
         .to_uri()
 }
-use xcr_node::run_node_daemon;
+use xcr_node_engine::run_node_daemon;
 use xcr_types::Amount;
 
 const CHILD_DAEMON_ENV: &str = "XCR_TEST_CHILD_DAEMON_DATADIR";

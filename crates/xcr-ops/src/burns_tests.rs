@@ -41,7 +41,7 @@ use xcr_contracts::held_payments_and_drops::{burn_receipt_digest, sign_burn_rece
 use xcr_contracts::keys::{pocket_keypair, sign_self_contained};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, EpochId, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Ctx, Outcome, charge_split};
 

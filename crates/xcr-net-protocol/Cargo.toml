@@ -1,0 +1,23 @@
+[package]
+name = "xcr-net-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "The network protocol: the byte layout of every message nodes and wallets exchange."
+
+[dependencies]
+xcr-types = { path = "../xcr-types" }
+xcr-crypto = { path = "../xcr-crypto" }
+xcr-codec = { path = "../xcr-codec" }
+xcr-contracts = { path = "../xcr-contracts" }
+xcr-ponc = { path = "../xcr-ponc" }
+xcr-consensus = { path = "../xcr-consensus" }
+
+[features]
+# Compiles the pinned message checks into the library so `xcr-headless-node --release-suite` can run them.
+release-suite = []
+
+[lints]
+workspace = true

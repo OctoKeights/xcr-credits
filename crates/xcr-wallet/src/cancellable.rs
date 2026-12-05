@@ -52,7 +52,7 @@ use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{CancellableSendWireRecord, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{CancellableSendWireRecord, NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::cancellable_sends::{
     CancellableStatus, DEFAULT_NEW_RECIPIENT_THRESHOLD_BITS, SignedCancellableSend,
     cancellable_send_cancel_id, cancellable_send_settle_id, offer_window_by_default,

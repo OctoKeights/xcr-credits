@@ -53,7 +53,7 @@ use std::net::SocketAddr;
 use std::path::Path;
 
 use xcr_crypto::PublicKey;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::cancel_copilot::{
     CopilotChange, copilot_key_code, parse_copilot_key_code, sign_copilot_cancel,
     sign_copilot_register,

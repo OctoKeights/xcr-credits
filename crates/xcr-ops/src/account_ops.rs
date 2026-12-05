@@ -57,7 +57,7 @@ use xcr_contracts::key_rotation::may_act;
 use xcr_crypto::{domain_hash, verify_stealth_claim};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, DEFAULT_POCKET_DAILY_LIMIT, MIN_BASE_FEE_BITS, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, Reply, charge_split};
 

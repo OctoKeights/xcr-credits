@@ -38,7 +38,7 @@
 #   curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/xcr-org/xcr-core/<tag>/scripts/install.sh
 #   XCR_VERSION=<tag> sh install.sh
 #
-# Installs xcr-node and xcr-cli from an updated version of xcr-core: the newest updated version on a channel
+# Installs xcr-headless-node and xcr-cli from an updated version of xcr-core: the newest updated version on a channel
 # (XCR_CHANNEL, default testnet), or the updated version named in XCR_VERSION (a tag).
 #
 # What it checks. Each updated version has a signed archive manifest (XCR_ARCHIVES_V1): every archive's
@@ -229,11 +229,11 @@ STAGE="${ARCHIVE%.tar.gz}"
 
 mkdir -p "$INSTALL_DIR"
 tar -xzf "${TMP_DIR}/${ARCHIVE}" -C "$TMP_DIR"
-if [ ! -f "${TMP_DIR}/${STAGE}/xcr-node" ]; then
-  echo "error: ${ARCHIVE} has no ${STAGE}/xcr-node; nothing was installed" >&2
+if [ ! -f "${TMP_DIR}/${STAGE}/xcr-headless-node" ]; then
+  echo "error: ${ARCHIVE} has no ${STAGE}/xcr-headless-node; nothing was installed" >&2
   exit 1
 fi
-for bin in xcr-node xcr-cli; do
+for bin in xcr-headless-node xcr-cli; do
   if [ -f "${TMP_DIR}/${STAGE}/${bin}" ]; then
     install -m 0755 "${TMP_DIR}/${STAGE}/${bin}" "${INSTALL_DIR}/${bin}"
   fi
@@ -247,8 +247,8 @@ echo "  1. Ensure ${INSTALL_DIR} is on your PATH:"
 echo "     export PATH=\"${INSTALL_DIR}:\$PATH\""
 echo ""
 echo "  2. Join the Live Global Public Testnet (earns solo PoNC rewards every 60s):"
-echo "     xcr-node peer --testnet --bind 0.0.0.0:9501 --data-dir ./my-testnet-node"
+echo "     xcr-headless-node peer --testnet --bind 0.0.0.0:9501 --data-dir ./my-testnet-node"
 echo ""
 echo "  3. Pre-join the 2027-01-01T00:00:00Z Mainnet Live Standby Mesh:"
-echo "     xcr-node peer --mainnet --bind 0.0.0.0:9500 --data-dir ./my-mainnet-node"
+echo "     xcr-headless-node peer --mainnet --bind 0.0.0.0:9500 --data-dir ./my-mainnet-node"
 echo "=========================================================================="

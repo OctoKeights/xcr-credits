@@ -43,7 +43,7 @@ use std::{fs, io};
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::{PublicKey, StealthOutput, open_legacy_stealth_memo_v1, open_stealth_memo};
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, StealthOutputRecordV2};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, StealthOutputRecordV2};
 use xcr_sdk::{
     ColdClaim, ColdClaimReplyCollector, ColdClaimReplyProgress, ColdClaimRequest, MAX_COLD_CLAIMS,
     VerifiedColdClaim, hex_decode_array, hex_encode_into, view_key_from_uri, view_key_to_uri,

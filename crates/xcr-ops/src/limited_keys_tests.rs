@@ -40,7 +40,7 @@ use xcr_contracts::keys::pocket_keypair;
 use xcr_contracts::limited_keys::{LimitedKeyGrant, sign_covered_fee};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, EpochId, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Ctx, Outcome, Reply};
 

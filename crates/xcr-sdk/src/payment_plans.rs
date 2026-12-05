@@ -37,7 +37,7 @@
 //! You pay with token A; the recipient gets exact XCR, or at least an amount of token B.
 //! Both apps show the same figures on their review screens, so the maths lives here, once:
 //! [`quote_converting_payment`] reads the order book the way the node settles it
-//! (`xcr-node/src/exchange_and_polls.rs`) and says how much A to sign for, what the recipient
+//! (`xcr-node-engine/src/exchange_and_polls.rs`) and says how much A to sign for, what the recipient
 //! is guaranteed, and what comes back to you.
 //!
 //! The book walks ([`bid_proceeds`], [`ask_cost`] and the rest) are also used to plan bundles.

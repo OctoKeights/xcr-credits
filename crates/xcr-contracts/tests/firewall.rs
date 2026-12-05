@@ -36,7 +36,7 @@
 //!
 //! A rule that read a file, a socket, the clock or the random generator could give two honest
 //! nodes two different answers. This test reads every source file of the sealed crates
-//! (`xcr-codec`, `xcr-contracts`, `xcr-wire`, `xcr-kernel`, `xcr-state` and `xcr-ops`) and
+//! (`xcr-codec`, `xcr-contracts`, `xcr-net-protocol`, `xcr-net-operator`, `xcr-state` and `xcr-ops`) and
 //! fails if one names such an API outside its tests, and checks that none depends on a crate
 //! that could reach one on its behalf. The one rules-layer crate a sealed crate may use
 //! without it being sealed, `xcr-stark`, may name such an API only on the lines listed in
@@ -80,7 +80,7 @@ const ALLOWED_DEPS: &[(&str, &[&str])] = &[
     ("xcr-codec", &[]),
     ("xcr-contracts", &["xcr-types", "xcr-crypto", "xcr-codec"]),
     (
-        "xcr-wire",
+        "xcr-net-protocol",
         &[
             "xcr-types",
             "xcr-crypto",
@@ -91,13 +91,13 @@ const ALLOWED_DEPS: &[(&str, &[&str])] = &[
         ],
     ),
     (
-        "xcr-kernel",
+        "xcr-net-operator",
         &[
             "xcr-types",
             "xcr-crypto",
             "xcr-ponc",
             "xcr-consensus",
-            "xcr-wire",
+            "xcr-net-protocol",
         ],
     ),
     (
@@ -111,7 +111,7 @@ const ALLOWED_DEPS: &[(&str, &[&str])] = &[
             "xcr-crypto",
             "xcr-contracts",
             "xcr-consensus",
-            "xcr-wire",
+            "xcr-net-protocol",
             "xcr-state",
             // Not sealed (see `UNSEALED_RULE_DEPS`): the pool's STARK proofs are a consensus
             // rule, and `xcr-stark` verifies them.

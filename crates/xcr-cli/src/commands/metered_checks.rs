@@ -39,7 +39,7 @@ use xcr_cli::{
     cli_metered_check_cancel, cli_metered_check_cash, cli_metered_check_issue,
     cli_metered_check_reading,
 };
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_sdk::metered_checks::MeterReading;
 
 use crate::{CliOpts, fail};

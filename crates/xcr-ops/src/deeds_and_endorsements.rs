@@ -40,7 +40,7 @@ use xcr_contracts::deeds_and_endorsements::{
 };
 use xcr_state::{LedgerState, StoredDeed, StoredEndorsement, WalRecord};
 use xcr_types::{Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

@@ -22,10 +22,10 @@
 | The rule: `KeyRecord`, `authorised_spend_key`, `may_act`, `verify_account_sig_in`, `check_key_rotation`, `check_escape_root_registration`, `key_record_commitment` | `crates/xcr-contracts/src/key_rotation.rs`, specified in [FORMAL_SPECIFICATION.md](FORMAL_SPECIFICATION.md) §8.5 |
 | Ledger-aware forms of every helper in §2.1 (`verify_pocket_sig_in`, `DigitalCheck::from_bytes_in`, …); the stateless forms stay for wallets | `crates/xcr-contracts` |
 | The record in the ledger, `LedgerState::key_records`, and its write-ahead-log record `SetKeyRecord` (tag 57) | `crates/xcr-state/src/key_records.rs` |
-| The requests `RotateAccountKey` (213), `RegisterEscapeKey` (214), `GetKeyRecord` (215) and the reply `KeyRecordInfo` (126) | `crates/xcr-wire/src/rpc_key_rotation.rs`, `crates/xcr-ops/src/key_rotation.rs` |
-| The payment path, vote pruning, catch-up sync and reward crediting | `crates/xcr-node/src/mesh_node/` (`payment_verify.rs`, `payment_guards.rs`, `sync_handlers.rs`, `seal_apply.rs`) |
+| The requests `RotateAccountKey` (213), `RegisterEscapeKey` (214), `GetKeyRecord` (215) and the reply `KeyRecordInfo` (126) | `crates/xcr-net-protocol/src/rpc_key_rotation.rs`, `crates/xcr-ops/src/key_rotation.rs` |
+| The payment path, vote pruning, catch-up sync and reward crediting | `crates/xcr-node-engine/src/mesh_node/` (`payment_verify.rs`, `payment_guards.rs`, `sync_handlers.rs`, `seal_apply.rs`) |
 | Wallet and command line: `key-change`, `escape-key-register [--escape-only]`, `key-record` | `crates/xcr-sdk/src/key_rotation.rs`, `crates/xcr-wallet/src/key_change.rs`, `crates/xcr-cli/src/commands/key_change.rs` |
-| Tests: dormant on every network; an activated change hands every power to the new key in one seal; escape-signed only; multisig and archived accounts refused; the record travels through the log, a restart, a compaction, a snapshot, an archive and a revival; the command line against a devnet node; the inventory scan | `crates/xcr-node/src/key_rotation_tests.rs`, `crates/xcr-storage/src/state_tests/key_records.rs`, `crates/xcr-cli/tests/key_change_daemon.rs`, `crates/xcr-node/src/key_rotation_inventory_tests.rs` |
+| Tests: dormant on every network; an activated change hands every power to the new key in one seal; escape-signed only; multisig and archived accounts refused; the record travels through the log, a restart, a compaction, a snapshot, an archive and a revival; the command line against a devnet node; the inventory scan | `crates/xcr-node-engine/src/key_rotation_tests.rs`, `crates/xcr-storage/src/state_tests/key_records.rs`, `crates/xcr-cli/tests/key_change_daemon.rs`, `crates/xcr-node-engine/src/key_rotation_inventory_tests.rs` |
 
 ### Questions to settle before activation
 
@@ -39,7 +39,7 @@
 
 This document lists every place that decides "may this key act for this address", and the design problems found while listing them, with what was built for each. A missed place would be a back door: after an account rotates away from a stolen key, any handler that still accepted "the key hashes to the address" would still accept the stolen key. A test now keeps the list (§2).
 
-Places are given as a file and a function name. Paths under `xcr-contracts/`, `xcr-node/`, `xcr-ops/`, `xcr-storage/` and `xcr-sdk/` are relative to `crates/`.
+Places are given as a file and a function name. Paths under `xcr-contracts/`, `xcr-node-engine/`, `xcr-ops/`, `xcr-storage/` and `xcr-sdk/` are relative to `crates/`.
 
 ## 1. The rule in one paragraph
 
@@ -47,7 +47,7 @@ Under the rule, the ledger keeps `KeyRecord { generation, active_pubkey, escape_
 
 ## 2. Inventory: where a key was matched to an address
 
-**Done.** Every place below now asks the ledger: the helpers in §2.1 have `_in` forms that take the ledger's key records, and every handler calls them or `may_act`. `no_node_handler_matches_an_account_to_a_key_by_hashing_the_key` (`xcr-node/src/key_rotation_inventory_tests.rs`) scans the non-test sources of `xcr-ops`, `xcr-node`, `xcr-state` and `xcr-storage` and fails on any `to_address()`, any stateless helper from §2.1, or any raw signature check by an actor's key without `may_act` next to it, outside a listed exception with its reason. The exceptions are opening an account (an address is born from its first key; `account_ops::register` asks `may_act` too, which is the same thing for an account with no record), delegated keys (limited, restricted and trade keys, co-pilots, stored and looked up under their own hash), and node identities (share authors, validator key bundles, reward keys). The tables below are the inventory as it stood before the change.
+**Done.** Every place below now asks the ledger: the helpers in §2.1 have `_in` forms that take the ledger's key records, and every handler calls them or `may_act`. `no_node_handler_matches_an_account_to_a_key_by_hashing_the_key` (`xcr-node-engine/src/key_rotation_inventory_tests.rs`) scans the non-test sources of `xcr-ops`, `xcr-headless-node`, `xcr-state` and `xcr-storage` and fails on any `to_address()`, any stateless helper from §2.1, or any raw signature check by an actor's key without `may_act` next to it, outside a listed exception with its reason. The exceptions are opening an account (an address is born from its first key; `account_ops::register` asks `may_act` too, which is the same thing for an account with no record), delegated keys (limited, restricted and trade keys, co-pilots, stored and looked up under their own hash), and node identities (share authors, validator key bundles, reward keys). The tables below are the inventory as it stood before the change.
 
 ### 2.1 The helpers in `xcr-contracts` that hide the comparison
 
@@ -84,7 +84,7 @@ Each of these is `pubkey.to_address() == actor && pubkey.verify(digest, sig)`. T
 | `xcr-ops/src/paychan.rs` | `paychan::open` | `payer_pubkey.to_address() != *payer`; the key is then stored on the channel (§3) |
 | `xcr-ops/src/paychan.rs` | `paychan::close`, `paychan::close_sub_bit` | voucher signature against the stored `ch.payer_pubkey` (no hash comparison; §3) |
 | `xcr-ops/src/checks.rs` | `checks::cash_or_cancel` | `DigitalCheck::from_bytes` (drawer key hashes to drawer); cancel: `actor_pubkey.to_address() != chk.drawer`; cash: `actor_pubkey.to_address() != chk.payee` |
-| `xcr-node/src/contracts/checks_and_swaps.rs` | `handle_post_swap_offer` | `AtomicSwapOffer::from_bytes` (maker key hashes to maker) |
+| `xcr-node-engine/src/contracts/checks_and_swaps.rs` | `handle_post_swap_offer` | `AtomicSwapOffer::from_bytes` (maker key hashes to maker) |
 | `xcr-ops/src/metered_checks.rs` | `metered_checks::cash_or_cancel` | `check_metered_cash`, `check_metered_cancel` (§2.1) |
 | `xcr-ops/src/script_vaults.rs` | `script_vaults::lock` | `depositor_pubkey.to_address() != *depositor` |
 | `xcr-ops/src/limited_keys.rs` | `limited_keys::execute` | `LimitedKeyGrant::from_bytes` (owner key hashes to owner, and the owner key is inside the grant id); revoke: `actor_pubkey.to_address() != grant.owner`; fee sponsor: `sp_pk.to_address() != *sp_addr`. The spend itself compares `*actor_pubkey != grant.session_pubkey`, a delegated key that rotation does not affect |
@@ -125,7 +125,7 @@ No account key is checked by `htlc::claim`, `htlc::refund` (a preimage or the ex
 | `xcr-ops/src/restricted_keys.rs` | `restricted_keys::bind_or_use` | bind: `actor_pubkey.to_address() != *owner` with `verify_restricted_key_sig`. Use: the delegate is looked up by `actor_pubkey.to_address()` in `role_proxies` and compared with the bound key (a delegated key that rotation does not affect, but see §3) |
 | `xcr-ops/src/restricted_keys.rs` | `restricted_keys::bind_trade_key` | `verify_trade_key_bind` |
 
-### 2.5 Other `xcr-node` files
+### 2.5 Other `xcr-headless-node` files
 
 | File | Function | What is compared |
 | :--- | :--- | :--- |
@@ -142,11 +142,11 @@ No account key is checked by `htlc::claim`, `htlc::refund` (a preimage or the ex
 | `xcr-ops/src/pq_pool.rs` | `pq_pool::transact` | `verify_pocket_sig` on a deposit |
 | `xcr-ops/src/account_ops.rs` | `account_ops::register` | `public_key.to_address() != address` (opening a Pocket: stays as it is, an address is still born from its first key) |
 | `xcr-ops/src/account_ops.rs` | `account_ops::claim_stealth` | `claimant_pubkey.to_address() != claimant_pocket` |
-| `xcr-node/src/mesh_node/payment_verify.rs` | `SenderKey::of` | **The payment path.** A `FastTransfer` is checked against `ledger.pockets[from].public_key` and `ledger.key_bundles[from]`, copied for a worker thread. The comment says "An address is the hash of its key, so neither changes while the check runs", which rotation makes false |
-| `xcr-node/src/mesh_node/fast_pay.rs` | `check_fast_transfer_signature` | `verify_account_spend` with that copied key |
-| `xcr-node/src/mesh_node/sync_handlers.rs` | `on_sync_chunk_response` | **State sync.** Refuses a peer's whole state if any Pocket has `public_key.to_address() != addr`. A node catching up would refuse every honest peer once one account has rotated |
+| `xcr-node-engine/src/mesh_node/payment_verify.rs` | `SenderKey::of` | **The payment path.** A `FastTransfer` is checked against `ledger.pockets[from].public_key` and `ledger.key_bundles[from]`, copied for a worker thread. The comment says "An address is the hash of its key, so neither changes while the check runs", which rotation makes false |
+| `xcr-node-engine/src/mesh_node/fast_pay.rs` | `check_fast_transfer_signature` | `verify_account_spend` with that copied key |
+| `xcr-node-engine/src/mesh_node/sync_handlers.rs` | `on_sync_chunk_response` | **State sync.** Refuses a peer's whole state if any Pocket has `public_key.to_address() != addr`. A node catching up would refuse every honest peer once one account has rotated |
 
-Not account keys, and not affected: miner and validator identity (a share's author is the hash of the node key that signed it; `xcr-kernel/src/epoch.rs`, `xcr-kernel/src/seal.rs`) and reward keys (the reward address is the hash of the reward key, `share_reward_key_allowed` in `xcr-kernel/src/epoch.rs`; see problem 6).
+Not account keys, and not affected: miner and validator identity (a share's author is the hash of the node key that signed it; `xcr-net-operator/src/epoch.rs`, `xcr-net-operator/src/seal.rs`) and reward keys (the reward address is the hash of the reward key, `share_reward_key_allowed` in `xcr-net-operator/src/epoch.rs`; see problem 6).
 
 ### 2.6 `xcr-storage`
 

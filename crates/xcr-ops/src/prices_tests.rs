@@ -41,7 +41,7 @@ use xcr_contracts::keys::pocket_keypair;
 use xcr_contracts::price_feeds::{sign_local_currency_payment, sign_price_report};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Ctx, Outcome, Reply, charge_split};
 

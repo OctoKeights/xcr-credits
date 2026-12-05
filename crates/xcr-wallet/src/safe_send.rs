@@ -38,7 +38,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_types::{Amount, MIN_BASE_FEE_BITS};
 
 use crate::deposit_filter;

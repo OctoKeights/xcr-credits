@@ -40,7 +40,7 @@ use xcr_contracts::keys::pocket_keypair;
 use xcr_contracts::order_book::{LimitOrder, sign_token_fee_transfer};
 use xcr_state::{LedgerState, StoredToken, WalRecord};
 use xcr_types::{Amount, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, Reply};
 

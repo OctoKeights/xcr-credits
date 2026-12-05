@@ -70,7 +70,7 @@ const OUR_LICENCE: &str = "Apache-2.0";
 
 const WORKSPACE_ROOT_CRATES: &[&str] = &[
     "xcr-cli",
-    "xcr-node",
+    "xcr-headless-node",
     "xcr-sdk",
     "xcr-bench-fuzz",
     "xcr-claims",

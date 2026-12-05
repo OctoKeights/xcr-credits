@@ -12,7 +12,7 @@ xcr-types = { path = "../xcr-types" }
 xcr-crypto = { path = "../xcr-crypto" }
 xcr-contracts = { path = "../xcr-contracts" }
 xcr-consensus = { path = "../xcr-consensus" }
-xcr-wire = { path = "../xcr-wire" }
+xcr-net-protocol = { path = "../xcr-net-protocol" }
 xcr-state = { path = "../xcr-state" }
 xcr-stark = { path = "../xcr-stark" }
 

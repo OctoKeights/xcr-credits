@@ -40,7 +40,7 @@ use xcr_contracts::free_transfers::sign_free_transfer;
 use xcr_contracts::keys::pocket_keypair;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Ctx, Outcome};
 

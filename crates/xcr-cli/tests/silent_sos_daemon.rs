@@ -64,8 +64,8 @@ use xcr_cli::{
     cli_send_bulletproof_payment_with_memo_with_seed, cli_shutdown_daemon, cli_stealth_address,
     load_wallet_seed,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node::run_node_daemon;
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
+use xcr_node_engine::run_node_daemon;
 use xcr_sdk::silent_sos::{AlertState, SOS_FRESHNESS_SECS, SosMessage, SosReason};
 use xcr_sdk::{SOS_KIT_FILE_LEN, SOS_PACK_PREFIX};
 use xcr_types::{Address, Amount, MIN_BASE_FEE_BITS};
@@ -639,7 +639,7 @@ fn silent_sos_cancels_a_forced_withdrawal_and_leaves_no_trace() {
     // from an account that isn't the decoy, the same in every size as an ordinary one-chip
     // payment with a long note (sent here by a stranger to the thief).
     send_note(&mallory, &thief, &"x".repeat(80));
-    let outputs = xcr_net::fetch_all_stealth_outputs(node, Duration::from_secs(8)).unwrap();
+    let outputs = xcr_net_link::fetch_all_stealth_outputs(node, Duration::from_secs(8)).unwrap();
     let shapes: Vec<(Amount, usize, usize)> = outputs
         .iter()
         .map(|(_, amount, _, _, memo, kem)| (*amount, memo.len(), kem.len()))

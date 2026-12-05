@@ -43,7 +43,7 @@ use xcr_contracts::polls_and_deposit_filter::{
 };
 use xcr_state::{LedgerState, StoredPoll, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

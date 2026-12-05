@@ -43,7 +43,7 @@ use xcr_contracts::paychan::{
 use xcr_crypto::Signature;
 use xcr_state::{LedgerState, StoredPayChannel, WalRecord};
 use xcr_types::{Amount, ChainDomain};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, opened_marker, reject, unchanged};
 

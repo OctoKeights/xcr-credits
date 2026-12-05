@@ -81,7 +81,7 @@ use crate::node_rpc::rpc_call;
 use xcr_crypto::{
     StealthMetaAddress, StealthOutput, open_legacy_stealth_memo_v1, open_stealth_memo, os_random_32,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, VaultCancelWire};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, VaultCancelWire};
 use xcr_sdk::silent_sos::{
     AlertState, GuardianBook, GuardianPack, SosAlert, SosGuardian, SosKit, SosMessage, SosReason,
     SosVerdict, Ward, sos_courier_seed,
@@ -1029,7 +1029,7 @@ pub struct WatchReport {
 /// Every note of a payment to this wallet that the node still lists as unclaimed.
 fn unclaimed_notes(seed: &[u8; 32], node: SocketAddr) -> io::Result<Vec<String>> {
     let kp = xcr_sdk::stealth_keypair(seed);
-    let outputs = xcr_net::fetch_all_stealth_outputs(node, Duration::from_millis(2_500))?;
+    let outputs = xcr_net_link::fetch_all_stealth_outputs(node, Duration::from_millis(2_500))?;
     let candidates: Vec<StealthOutput> = outputs
         .iter()
         .map(|(addr, _, eph, tag, _, kem)| StealthOutput {
@@ -1550,8 +1550,8 @@ mod tests {
         let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
         // Split so that this test's own text doesn't match.
         let direct = [
-            ["xcr_net::", "rpc_call"].concat(),
-            ["xcr_net::", "PersistentRpcChannel"].concat(),
+            ["xcr_net_link::", "rpc_call"].concat(),
+            ["xcr_net_link::", "PersistentRpcChannel"].concat(),
             ["rpc_call", "_with"].concat(),
         ];
         for path in source_files(&src) {
@@ -1566,15 +1566,15 @@ mod tests {
                     assert!(!text.contains(d.as_str()), "{name} calls {d} directly");
                 }
             }
-            // Whatever a file imports from `xcr_net`, it isn't a way to send a request.
-            for import in text.split("use xcr_net::").skip(1) {
+            // Whatever a file imports from `xcr_net_link`, it isn't a way to send a request.
+            for import in text.split("use xcr_net_link::").skip(1) {
                 let list = import.split(';').next().unwrap();
                 for banned in ["rpc_call", "PersistentRpcChannel"] {
                     assert!(
                         !list
                             .split(|c: char| !c.is_alphanumeric() && c != '_')
                             .any(|word| word == banned),
-                        "{name} imports {banned} from xcr_net"
+                        "{name} imports {banned} from xcr_net_link"
                     );
                 }
             }
@@ -1604,7 +1604,7 @@ mod tests {
 
     fn queue(owner: Address, destination: Address, amount: Amount) -> NodeRpcRequest {
         let kp = xcr_sdk::pocket_keypair(&[9u8; 32]);
-        NodeRpcRequest::VaultQueueWithdrawal(xcr_net::VaultQueueWire {
+        NodeRpcRequest::VaultQueueWithdrawal(xcr_net_link::VaultQueueWire {
             tx_id: xcr_types::Hash32([1; 32]),
             owner,
             owner_pubkey: kp.public_key(),

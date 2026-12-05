@@ -51,8 +51,8 @@ use xcr_contracts::limited_keys::{
 };
 use xcr_state::{LedgerState, StoredGuardianKey, StoredLimitedKeyLimits, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
-use xcr_wire::rpc_family_guardian::{
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc_family_guardian::{
     FamilyPocketWire, GuardianKeyWire, GuardianRegistrationWire, LimitedKeyAdjustWire,
     MAX_FAMILY_POCKET_SPENDS,
 };

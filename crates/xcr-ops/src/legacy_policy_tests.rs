@@ -44,8 +44,8 @@ use xcr_contracts::legacy_and_vault::{
 };
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, LegacySplitPolicy, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
-use xcr_wire::rpc_vault_and_legacy::{HeartbeatPingWire, LegacySetPolicyWire};
+use xcr_net_protocol::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc_vault_and_legacy::{HeartbeatPingWire, LegacySetPolicyWire};
 
 use crate::legacy_policy::{begin_claim, execute_at_epoch};
 use crate::{Ctx, Outcome, charge_split};

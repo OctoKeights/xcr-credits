@@ -24,7 +24,7 @@ cd xcr-tui-linux
 sh install.sh
 ```
 
-`install.sh` builds `credits-wallet` and `credits-node` and copies them to `~/.local/bin`. Read the script before you run it. `sh install.sh --start` also starts the node.
+`install.sh` builds `xcr-tui-wallet` and `xcr-tui-node` and copies them to `~/.local/bin`. Read the script before you run it. `sh install.sh --start` also starts the node.
 
 On Windows, in PowerShell, from `xcr-tui-windows` after the same three clones:
 
@@ -32,9 +32,9 @@ On Windows, in PowerShell, from `xcr-tui-windows` after the same three clones:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Read `install.ps1` before you run it. It copies `credits-wallet.exe` and `credits-node.exe` to `%LOCALAPPDATA%\Credits\bin` and adds that directory to your user PATH. `-StartNode` starts the node after the copy.
+Read `install.ps1` before you run it. It copies `xcr-tui-wallet.exe` and `xcr-tui-node.exe` to `%LOCALAPPDATA%\Credits\bin` and adds that directory to your user PATH. `-StartNode` starts the node after the copy.
 
-The node pays its own wallet until you choose **Pay this wallet** in `credits-wallet`. Stop the node and start it again after that choice. Coins already in the node's own wallet stay there.
+The node pays its own wallet until you choose **Pay this wallet** in `xcr-tui-wallet`. Stop the node and start it again after that choice. Coins already in the node's own wallet stay there.
 
 The windowed desktop, Android, and Mac, iPhone and iPad come later. Each waits until the one before it has been out long enough to see how people use it. The rest of this guide describes that windowed desktop. It is not a download.
 
@@ -130,7 +130,7 @@ If your 24 words, your wallet file and its passphrase, or a device that held the
 
 - **Choose how much of your computer to use.** On the **Mining and proving** screen of Credits Desktop you can switch at any time between **Eco**, **Balanced** and **Max**; the screen shows how many processor threads each uses. Eco keeps the computer quiet, and Max earns most. Your graphics card stays idle when the network is quiet, and only helps with proofs when there are transactions to prove.
 - **Practice network, then mainnet.** Until launch, the app connects to the public practice network (`xcr-testnet-beta-2027`). The mainnet (`xcr-mainnet-2027`) genesis time is 00:00 UTC on 1 January 2027. Mainnet starts with the first Bitcoin block dated at or after that time, once six more blocks are built on it (about an hour later).
-- **Updates.** A button, a screen, or a new desktop build does not need the release keys and does not go through the node install rule ([UPGRADES.md](UPGRADES.md) §10). You install those when you choose. A new node program does need the keys. Nodes share that program in 32 KiB chunks. Credits Desktop on Windows and Linux (x86-64) can still offer a build that was signed with the pinned keys: it shows **A new update is available.** with **Update now** and **Later**, and it installs nothing until you choose **Update now** (also under **Settings → Updates**). **Later** reminds you again after 24 hours. Only a node started as `xcr-node` may update on its own. The node inside Credits Desktop does not: a new node program reaches the app when you install a new desktop build.
+- **Updates.** A button, a screen, or a new desktop build does not need the release keys and does not go through the node install rule ([UPGRADES.md](UPGRADES.md) §10). You install those when you choose. A new node program does need the keys. Nodes share that program in 32 KiB chunks. Credits Desktop on Windows and Linux (x86-64) can still offer a build that was signed with the pinned keys: it shows **A new update is available.** with **Update now** and **Later**, and it installs nothing until you choose **Update now** (also under **Settings → Updates**). **Later** reminds you again after 24 hours. Only a node started as `xcr-headless-node` may update on its own. The node inside Credits Desktop does not: a new node program reaches the app when you install a new desktop build.
 - **Mining stays on computers.** Credits Mobile is a wallet; see [section 14](#14-phones-dont-mine).
 
 ---
@@ -237,7 +237,7 @@ For a large payment, or the first one to someone new, you can give yourself a sh
 
 ## 14. Phones don't mine
 
-Credits Mobile is a wallet. It does not mine, and no phone can: mining is only for nodes, in Credits Desktop and `xcr-node`. The network counts only work done by a node, on mainnet and the practice network alike, and no node hands out mining work to a wallet or takes work from one.
+Credits Mobile is a wallet. It does not mine, and no phone can: mining is only for nodes, in Credits Desktop and `xcr-headless-node`. The network counts only work done by a node, on mainnet and the practice network alike, and no node hands out mining work to a wallet or takes work from one.
 
 **Use your own computer as your phone's node.** On the computer, open **Node → Use this computer from your phone**. It shows a code (`xcrhome1_…`, as a QR code and as text) with the network and the computer's addresses on your local network. On the phone, open **You → Settings → Your computer** and scan or paste it. While the computer answers on the same network, the phone asks it first and checks its answers against another node; away from home it uses other nodes. The phone talks to the computer unencrypted over the local network, so use this only on a network you trust. Neither device can control the other: you can't turn earning on or off from the phone.
 

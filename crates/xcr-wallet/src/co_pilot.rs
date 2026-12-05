@@ -64,7 +64,7 @@ use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use xcr_crypto::domain_hash;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::cancellable_sends::{CancellableStatus, SignedCancellableSend, window_label};
 use xcr_sdk::co_pilot::{
     ChangeOutcome, CoPilot, CoPilotBook, CoPilotMemo, ReceivedNote, ShieldDecision, ShieldPolicy,

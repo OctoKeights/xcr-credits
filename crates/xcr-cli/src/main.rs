@@ -936,7 +936,7 @@ fn main() {
     }
 
     // On a public network without --node, the wallet uses its own list of nodes, saved beside
-    // the wallet file: the built-in seeds only introduce it to others (`xcr_net::PeerBook`).
+    // the wallet file: the built-in seeds only introduce it to others (`xcr_net_link::PeerBook`).
     if !node_given && (use_testnet || args.iter().any(|a| a == "--mainnet")) {
         node_addr = xcr_cli::cli_wallet_node(&wallet_path);
     }

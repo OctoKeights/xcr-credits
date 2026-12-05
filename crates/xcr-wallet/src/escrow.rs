@@ -39,7 +39,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{HtlcWireRecord, NodeRpcRequest, NodeRpcResponse, PayChanWireRecord};
+use xcr_net_link::{HtlcWireRecord, NodeRpcRequest, NodeRpcResponse, PayChanWireRecord};
 use xcr_sdk::{
     AtomicSwapOffer, ChannelCloseProof, DigitalCheck, PayChanVoucher, SubBitPayChanVoucher,
     generate_htlc_secret, sign_check_cancel, sign_check_cash, sign_htlc_lock, sign_paychan_open,

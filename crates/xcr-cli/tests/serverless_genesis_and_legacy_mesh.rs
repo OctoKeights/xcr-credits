@@ -70,8 +70,8 @@ use xcr_consensus::{
     MAINNET_BTC_GENESIS_CHECKPOINT, MAINNET_GENESIS_UNIX, MAX_GENESIS_CHAIN_HEADERS,
     NetworkProfile, RuleSchedule, VerifiableGenesisBeacon,
 };
-use xcr_net::NodeRpcResponse;
-use xcr_node::{MeshPeerConfig, run_mesh_peer};
+use xcr_net_link::NodeRpcResponse;
+use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
 use xcr_sdk::new_master_seed;
 use xcr_types::{Amount, Hash32, MIN_BASE_FEE_BITS};
 

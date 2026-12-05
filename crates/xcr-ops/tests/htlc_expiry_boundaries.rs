@@ -49,7 +49,7 @@ use xcr_contracts::keys::pocket_keypair;
 use xcr_ops::{Ctx, Outcome};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 const LOCKED_AT: u64 = 1_800_000_000;
 const EXPIRY: u64 = LOCKED_AT + 3_600;

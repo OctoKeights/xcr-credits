@@ -77,7 +77,7 @@ These are the figures at the time of the review. Under load, each mesh node used
 ## 3. Bugs
 
 ### 3.1 The daemon could create money (fixed in `dddc0d1`)
-`RegisterPocket` in `xcr-node/src/daemon.rs` (since removed, §5.3) gave a new account whatever starting balance the wallet requested. `xcr-cli attack-audit` registered an account holding about 9.2 trillion XCR. The mesh node already capped the grant, but the daemon didn't.
+`RegisterPocket` in `xcr-node-engine/src/daemon.rs` (since removed, §5.3) gave a new account whatever starting balance the wallet requested. `xcr-cli attack-audit` registered an account holding about 9.2 trillion XCR. The mesh node already capped the grant, but the daemon didn't.
 
 **Fix:** one shared rule, `capped_starting_grant`, now used by every registration path (`xcr-ops/src/account_ops.rs`). Mainnet accounts start empty, and test networks are capped at 25 XCR. The attack audit passes all five checks.
 
@@ -216,10 +216,10 @@ Each message has a separate encoder, decoder and length function, and several ea
 CI runs the tests in debug mode, so it runs these checks too. The whole suite passed with the checks on, so no drift exists today.
 
 ### 5.3 Two node implementations (fixed)
-`daemon.rs` and `mesh_node.rs` (now `mesh_node.rs` and the `mesh_node/` folder) each handled the RPC requests in their own way, and had already diverged (§3.1). `xcr-node daemon` now runs a mesh node with no seed peers and a quorum of one, and `daemon.rs` (about 600 lines) is gone. It passes the attack audit and the daemon tests, and reports measured finality times.
+`daemon.rs` and `mesh_node.rs` (now `mesh_node.rs` and the `mesh_node/` folder) each handled the RPC requests in their own way, and had already diverged (§3.1). `xcr-headless-node daemon` now runs a mesh node with no seed peers and a quorum of one, and `daemon.rs` (about 600 lines) is gone. It passes the attack audit and the daemon tests, and reports measured finality times.
 
 ### 5.4 Thin unit tests where the risk is highest (improved)
-At the review, `xcr-node` had 13 unit tests and `xcr-storage` 7. The fixes above came with their own: `xcr-node` then had 25 (paged sync, snapshot pinning, gossip retries and duplicates, epoch-state files, tally imports, stealth paging, mining defaults, the starting-grant cap), and `xcr-storage` had 8 (catch-up import keeping every nullifier across a restart). Both have grown since: at `core-0.5.5` there are 138 `#[test]` functions under `crates/xcr-node/src` and 67 under `crates/xcr-storage/src`. `xcr-stark` gained tests for the parallel helpers, the incremental note tree and the fast RPO round. The debug codec checks (§5.2) also act as a round-trip test for every message the suite sends. Contract handlers are still mostly covered by their end-to-end tests.
+At the review, `xcr-headless-node` had 13 unit tests and `xcr-storage` 7. The fixes above came with their own: `xcr-headless-node` then had 25 (paged sync, snapshot pinning, gossip retries and duplicates, epoch-state files, tally imports, stealth paging, mining defaults, the starting-grant cap), and `xcr-storage` had 8 (catch-up import keeping every nullifier across a restart). Both have grown since: at `core-0.5.5` there are 138 `#[test]` functions under `crates/xcr-node-engine/src` and 67 under `crates/xcr-storage/src`. `xcr-stark` gained tests for the parallel helpers, the incremental note tree and the fast RPO round. The debug codec checks (§5.2) also act as a round-trip test for every message the suite sends. Contract handlers are still mostly covered by their end-to-end tests.
 
 ### 5.5 An unreliable test, which was finding two real bugs (fixed)
 `quantum_safe_pool_across_a_mesh` (`xcr-cli/tests/pq_pool_mesh.rs`) timed out at different steps, and eventually in every run. The test was right: it was catching two real faults.

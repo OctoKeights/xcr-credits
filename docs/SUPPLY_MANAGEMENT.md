@@ -17,7 +17,7 @@ The guard that came before was a fixed floor: no burning while supply was below 
 ## 2. The rule
 
 A seal settles the fees `U` of its epoch. Every node that applies it agrees on three values:
-- `S`, the supply the seal finds before its own operations run: everything issued less everything burned, with the pool and the unsettled fees included (`SupplyBeforeSeal`, `crates/xcr-kernel/src/seal.rs`);
+- `S`, the supply the seal finds before its own operations run: everything issued less everything burned, with the pool and the unsettled fees included (`SupplyBeforeSeal`, `crates/xcr-net-operator/src/seal.rs`);
 - `M`, the seal's own issuance;
 - `A`, the fee year, which the ledger keeps.
 

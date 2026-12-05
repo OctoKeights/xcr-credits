@@ -37,7 +37,7 @@
 //! retire an exposed key.
 
 use xcr_cli::key_change::{cli_change_account_key, cli_key_record, cli_register_escape_key};
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 
 use crate::{CliOpts, fail};
 

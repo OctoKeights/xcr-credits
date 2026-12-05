@@ -44,7 +44,7 @@ use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{
     Amount, ChainDomain, DEFAULT_POCKET_DAILY_LIMIT, EpochId, MIN_BASE_FEE_BITS, PocketState,
 };
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::account_ops::{MAX_TESTNET_STARTING_GRANT_XCR, claim_stealth, register};
 use crate::{Change, Ctx, Outcome, Reply, charge_split};

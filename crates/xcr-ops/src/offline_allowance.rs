@@ -70,7 +70,7 @@ use xcr_state::offline_allowances::{
 };
 use xcr_state::{LedgerState, StoredOfflineAllowance, StoredOfflineClaim, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, Hash32, PocketState};
-use xcr_wire::rpc::{
+use xcr_net_protocol::rpc::{
     MAX_OFFLINE_ALLOWANCE_QUERY, NodeRpcRequest, NodeRpcResponse, OfflineAllowanceWire,
     OfflineClaimWire,
 };

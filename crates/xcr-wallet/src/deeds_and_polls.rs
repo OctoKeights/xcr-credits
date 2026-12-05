@@ -39,7 +39,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{
+use xcr_net_link::{
     DeedWireRecord, EndorsementWireRecord, NodeRpcRequest, NodeRpcResponse, PollWireRecord,
 };
 use xcr_sdk::{sign_poll_create, sign_poll_delegate, sign_poll_vote};

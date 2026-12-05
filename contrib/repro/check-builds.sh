@@ -139,9 +139,9 @@ check() { # <file> <path in SHA256SUMS> <plain|strip>
     echo "    $(basename "$1") = $2"
 }
 for arch in x86_64 aarch64; do
-    f="$FILES/xcr-node-linux-$arch.tar.gz"
-    [ -f "$f" ] || die "the updated version has no xcr-node-linux-$arch.tar.gz"
-    check "$f" "xcr-node-linux-$arch.tar.gz" plain
+    f="$FILES/xcr-headless-node-linux-$arch.tar.gz"
+    [ -f "$f" ] || die "the updated version has no xcr-headless-node-linux-$arch.tar.gz"
+    check "$f" "xcr-headless-node-linux-$arch.tar.gz" plain
     f="$FILES/xcr-release-verify-linux-$arch"
     [ ! -f "$f" ] || check "$f" "linux-$arch/xcr-release-verify" plain
 done
@@ -152,7 +152,7 @@ f="$FILES/credits-$TAG-windows-x86_64.tar.gz"
 [ -f "$f" ] || die "the updated version has no credits-$TAG-windows-x86_64.tar.gz"
 mkdir -p "$WORK/win"
 tar -xzf "$f" -C "$WORK/win"
-for exe in xcr-node.exe xcr-cli.exe; do
+for exe in xcr-headless-node.exe xcr-cli.exe; do
     [ -f "$WORK/win/credits-$TAG-windows-x86_64/$exe" ] || die "the Windows archive has no $exe"
     check "$WORK/win/credits-$TAG-windows-x86_64/$exe" "windows-x86_64/$exe" strip
 done

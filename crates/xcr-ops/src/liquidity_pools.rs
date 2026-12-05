@@ -39,7 +39,7 @@
 use xcr_contracts::liquidity_pools::{isqrt_u128, pool_liquidity_digest, verify_pool_sig_in};
 use xcr_state::{LedgerState, StoredLiquidityPool, WalRecord};
 use xcr_types::{Amount, ChainDomain};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

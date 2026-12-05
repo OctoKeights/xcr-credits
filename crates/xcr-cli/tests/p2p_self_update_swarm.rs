@@ -60,8 +60,8 @@ use xcr_cli::{
     cli_shutdown_daemon, cli_stealth_address, set_cli_network,
 };
 use xcr_consensus::{NetworkProfile, RuleSchedule};
-use xcr_net::NodeRpcResponse;
-use xcr_node::{MeshPeerConfig, run_mesh_peer};
+use xcr_net_link::NodeRpcResponse;
+use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
 use xcr_sdk::new_master_seed;
 use xcr_types::{Amount, EpochId};
 
@@ -85,11 +85,11 @@ fn a_mock_release_answers_the_money_rule_check_with_the_node_code() {
     match args.first().map(String::as_str) {
         Some("--constitution-report") => {
             let challenge = args.get(1).map(String::as_str).unwrap_or("");
-            xcr_node::self_update::constitution::print_money_report(challenge).unwrap();
+            xcr_node_engine::self_update::constitution::print_money_report(challenge).unwrap();
             std::process::exit(0);
         }
         Some("--shadow-replay") => std::process::exit(
-            xcr_node::self_update::shadow::shadow_replay_command(&args[1..]),
+            xcr_node_engine::self_update::shadow::shadow_replay_command(&args[1..]),
         ),
         _ => std::process::exit(2),
     }
@@ -180,7 +180,7 @@ fn spawn_peer_with_exe(
         cmd.env(ENV_SWARM_SEED, s.to_string());
     }
     if let Some(authority) = release_authority {
-        cmd.env(xcr_node::RELEASE_AUTHORITY_ENV, authority);
+        cmd.env(xcr_node_engine::RELEASE_AUTHORITY_ENV, authority);
     }
     let mut child = cmd.spawn().unwrap();
     let stdout = child.stdout.take().unwrap();
@@ -232,7 +232,7 @@ fn compile_mock_upgraded_node_binary(
     };
     let out_path = work_dir.join(bin_name);
     let runner = env::current_exe().unwrap();
-    // `xcr_kernel::constitution::REPORT_MAGIC`, the first line of every report.
+    // `xcr_net_operator::constitution::REPORT_MAGIC`, the first line of every report.
     let magic = "XCR_MONEY_CONSTITUTION_V1";
     let src = format!(
         r#"use std::env;
@@ -509,9 +509,9 @@ fn p2p_merkle_swarm_distributes_multi_chunk_release_and_executes_live_binary_swa
     let peer_c_bin_dir = root.join("peer_c_bin");
     fs::create_dir_all(&peer_c_bin_dir).unwrap();
     let peer_c_exe_name = if cfg!(windows) {
-        "xcr-node-peerc.exe"
+        "xcr-headless-node-peerc.exe"
     } else {
-        "xcr-node-peerc"
+        "xcr-headless-node-peerc"
     };
     let peer_c_exe = peer_c_bin_dir.join(peer_c_exe_name);
     fs::copy(&cur_exe, &peer_c_exe).unwrap();

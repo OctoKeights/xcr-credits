@@ -40,7 +40,7 @@
 //! (`docs/SECURITY.md`, "Power loss or torn WAL writes"). If an intact frame follows, the log was
 //! damaged in the middle, by bit rot, a bad disk or another program. Cutting there would throw
 //! away every good record after the damage without a word, so the node stops instead, leaves the
-//! file as it is and says how to recover: restore a backup, or run `xcr-node repair-wal`, which
+//! file as it is and says how to recover: restore a backup, or run `xcr-headless-node repair-wal`, which
 //! keeps a copy of the damaged file and only then cuts the log at the damage
 //! ([`cut_wal_at_damage`]).
 
@@ -107,7 +107,7 @@ impl WalDamage {
                  byte offset {intact_offset}. A power cut only ever damages the end of the log, \
                  so this is damage to data already on the disk, and the {lost} bytes after it are \
                  not cut off. The file has been left untouched. Restore the data folder from a \
-                 backup, or run `xcr-node repair-wal --data-dir <folder>`: it keeps a copy of \
+                 backup, or run `xcr-headless-node repair-wal --data-dir <folder>`: it keeps a copy of \
                  the damaged file next to it, then cuts the log at byte offset {offset}, and the \
                  node catches up on the records after it from its peers",
                 path = wal_path.display(),

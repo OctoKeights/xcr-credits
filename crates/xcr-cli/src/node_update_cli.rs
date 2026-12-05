@@ -43,7 +43,7 @@ use std::path::Path;
 use std::time::Duration;
 use xcr_wallet::WalletFile;
 
-use xcr_net::{
+use xcr_net_link::{
     NodeRpcRequest, NodeRpcResponse, NodeUpdateStatusWire, SeedNodeReleaseChunkWire, rpc_call,
 };
 use xcr_sdk::{
@@ -100,7 +100,7 @@ pub fn build_release_artifacts(
             }
             let per_target_url = url_opt.as_ref().map(|base| {
                 if base.ends_with('/') {
-                    format!("{base}xcr-node-{}", target.as_str())
+                    format!("{base}xcr-headless-node-{}", target.as_str())
                 } else {
                     base.clone()
                 }

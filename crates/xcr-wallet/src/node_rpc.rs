@@ -40,7 +40,7 @@ use std::io;
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_types::{Address, Amount, Hash32};
 use xcr_zk::{StateInclusionProof, StateLeaf};
 
@@ -48,7 +48,7 @@ use crate::wallet_file::{cli_read_activity_history, load_wallet_seed};
 
 pub(crate) const DEFAULT_RPC_TIMEOUT: Duration = Duration::from_secs(8);
 
-/// Sends one request to a node and waits for its answer: [`xcr_net::rpc_call`], and the one
+/// Sends one request to a node and waits for its answer: [`xcr_net_link::rpc_call`], and the one
 /// place every request this crate makes goes through. A wallet opened with its duress PIN
 /// raises its silent SOS from here ([`crate::silent_sos::observe`]), whichever function sent
 /// the request, so no way of moving money can be added that forgets to.
@@ -57,24 +57,24 @@ pub(crate) fn rpc_call(
     request: &NodeRpcRequest,
     timeout: Duration,
 ) -> io::Result<NodeRpcResponse> {
-    let response = xcr_net::rpc_call(node_addr, request, timeout);
+    let response = xcr_net_link::rpc_call(node_addr, request, timeout);
     if let Ok(response) = &response {
         crate::silent_sos::observe(node_addr, request, response);
     }
     response
 }
 
-/// [`xcr_net::PersistentRpcChannel`], with every call passed through the same place as
+/// [`xcr_net_link::PersistentRpcChannel`], with every call passed through the same place as
 /// [`rpc_call`].
 pub(crate) struct PersistentRpcChannel {
-    inner: xcr_net::PersistentRpcChannel,
+    inner: xcr_net_link::PersistentRpcChannel,
     node_addr: SocketAddr,
 }
 
 impl PersistentRpcChannel {
     pub(crate) fn connect(node_addr: SocketAddr) -> io::Result<Self> {
         Ok(Self {
-            inner: xcr_net::PersistentRpcChannel::connect(node_addr)?,
+            inner: xcr_net_link::PersistentRpcChannel::connect(node_addr)?,
             node_addr,
         })
     }

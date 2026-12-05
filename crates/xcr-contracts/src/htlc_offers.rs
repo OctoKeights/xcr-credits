@@ -119,7 +119,7 @@ pub fn sign_htlc_lock(
 
 /// Whether `CreditAtomicSwap.sol` (the EVM swap contract in the `xcr-gateway` repository) has
 /// had its independent audit. It has not, so the project deploys it nowhere. Setting this does
-/// not open a coin: [`swap_offer_open_on_mainnet`] lists Bitcoin and Lightning
+/// not open a coin: [`swap_offer_open_on_mainnet`] lists Bitcoin, Litecoin and Lightning
 /// (`docs/BITCOIN_ETHEREUM_XRP.md` §5).
 pub const EVM_SWAP_CONTRACT_AUDITED: bool = false;
 
@@ -127,7 +127,7 @@ pub const EVM_SWAP_CONTRACT_AUDITED: bool = false;
 /// ours on the other chain. Bitcoin, Lightning and Litecoin are that kind of swap (`BTC`,
 /// `BTC-LN`, `LTC`). Every other asset (ETH, ERC-20 tokens, rollups, and any code not recognised)
 /// needs the EVM swap contract. The reading matches the gateway's (`CounterChain::of_asset`).
-/// Launch lists only Bitcoin and Lightning; see [`swap_offer_open_on_mainnet`].
+/// Launch lists Bitcoin, Litecoin and Lightning; see [`swap_offer_open_on_mainnet`].
 pub fn counter_asset_is_script_htlc(counter_asset: &str) -> bool {
     let code = counter_asset.trim().to_ascii_uppercase();
     let mut parts = code
@@ -138,7 +138,7 @@ pub fn counter_asset_is_script_htlc(counter_asset: &str) -> bool {
         && parts.all(|p| ["BTC", "LN", "LTC", "BITCOIN", "LIGHTNING"].contains(&p))
 }
 
-/// Whether `counter_asset` is Bitcoin or Lightning, the only swaps Mainnet lists at launch.
+/// Whether `counter_asset` is Bitcoin, Litecoin or Lightning, the swaps Mainnet lists at launch.
 fn launch_bitcoin_swap(counter_asset: &str) -> bool {
     let code = counter_asset.trim().to_ascii_uppercase();
     let mut parts = code
@@ -146,19 +146,19 @@ fn launch_bitcoin_swap(counter_asset: &str) -> bool {
         .filter(|p| !p.is_empty())
         .peekable();
     parts.peek().is_some()
-        && parts.all(|p| ["BTC", "LN", "BITCOIN", "LIGHTNING"].contains(&p))
+        && parts.all(|p| ["BTC", "LN", "LTC", "BITCOIN", "LITECOIN", "LIGHTNING"].contains(&p))
 }
 
-/// Whether Mainnet lists a swap offer against `counter_asset`. Launch lists Bitcoin and
-/// Lightning. Litecoin, Ethereum, tokens and every other coin stay closed until that coin has
-/// been reviewed and added here. [`EVM_SWAP_CONTRACT_AUDITED`] does not open them on its own.
+/// Whether Mainnet lists a swap offer against `counter_asset`. Launch lists Bitcoin, Litecoin
+/// and Lightning. Ethereum, tokens and every other coin stay closed until that coin has been
+/// reviewed and added here. [`EVM_SWAP_CONTRACT_AUDITED`] does not open them on its own.
 /// Practice networks list every offer, so the other coins keep being exercised there.
 pub fn swap_offer_open_on_mainnet(counter_asset: &str) -> bool {
     launch_bitcoin_swap(counter_asset)
 }
 
 /// Why Mainnet refuses an offer that [`swap_offer_open_on_mainnet`] rejects.
-pub const EVM_SWAPS_CLOSED_ON_MAINNET: &str = "At launch, Mainnet lists swaps with Bitcoin and Lightning. Other coins stay closed until they have been reviewed.";
+pub const EVM_SWAPS_CLOSED_ON_MAINNET: &str = "At launch, Mainnet lists swaps with Bitcoin, Litecoin and Lightning. Other coins stay closed until they have been reviewed.";
 
 /// Cryptographically signed, non-custodial P2P Atomic Swap Order Intent (`xcroffer1_`).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -425,17 +425,14 @@ mod tests {
         assert_eq!(parsed, offer);
     }
 
-    /// Launch lists Bitcoin and Lightning. Litecoin is still a script HTLC, and it is closed.
+    /// Launch lists Bitcoin, Litecoin and Lightning. Ethereum and the other coins stay closed.
     #[test]
-    fn mainnet_lists_bitcoin_and_lightning_only() {
-        for asset in ["BTC", "btc-ln", "BTC-LN", " Bitcoin ", "LIGHTNING"] {
+    fn mainnet_lists_bitcoin_litecoin_and_lightning() {
+        for asset in ["BTC", "btc-ln", "BTC-LN", " Bitcoin ", "LIGHTNING", "LTC", "LITECOIN"] {
             assert!(counter_asset_is_script_htlc(asset), "{asset}");
             assert!(swap_offer_open_on_mainnet(asset), "{asset}");
         }
-        assert!(counter_asset_is_script_htlc("LTC"));
-        assert!(!swap_offer_open_on_mainnet("LTC"));
         for asset in [
-            "LTC",
             "ETH",
             "USDC-ERC20",
             "USDT",

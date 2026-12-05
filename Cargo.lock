@@ -39,7 +39,7 @@ version = "0.5.6"
 dependencies = [
  "xcr-consensus",
  "xcr-crypto",
- "xcr-net",
+ "xcr-net-link",
  "xcr-ponc",
  "xcr-types",
  "xcr-zk",
@@ -55,8 +55,8 @@ version = "0.5.6"
 dependencies = [
  "xcr-consensus",
  "xcr-crypto",
- "xcr-net",
- "xcr-node",
+ "xcr-net-link",
+ "xcr-node-engine",
  "xcr-ponc",
  "xcr-sdk",
  "xcr-stark",
@@ -105,29 +105,41 @@ name = "xcr-gpu-sys"
 version = "0.5.6"
 
 [[package]]
-name = "xcr-kernel"
-version = "0.5.6"
-dependencies = [
- "xcr-consensus",
- "xcr-crypto",
- "xcr-ponc",
- "xcr-types",
- "xcr-wire",
-]
-
-[[package]]
-name = "xcr-net"
+name = "xcr-net-link"
 version = "0.5.6"
 dependencies = [
  "socket2",
  "xcr-crypto",
  "xcr-durable-fs",
+ "xcr-net-protocol",
  "xcr-types",
- "xcr-wire",
 ]
 
 [[package]]
-name = "xcr-node"
+name = "xcr-net-operator"
+version = "0.5.6"
+dependencies = [
+ "xcr-consensus",
+ "xcr-crypto",
+ "xcr-net-protocol",
+ "xcr-ponc",
+ "xcr-types",
+]
+
+[[package]]
+name = "xcr-net-protocol"
+version = "0.5.6"
+dependencies = [
+ "xcr-codec",
+ "xcr-consensus",
+ "xcr-contracts",
+ "xcr-crypto",
+ "xcr-ponc",
+ "xcr-types",
+]
+
+[[package]]
+name = "xcr-node-engine"
 version = "0.5.6"
 dependencies = [
  "xcr-codec",
@@ -136,8 +148,9 @@ dependencies = [
  "xcr-crypto",
  "xcr-durable-fs",
  "xcr-gpu-sys",
- "xcr-kernel",
- "xcr-net",
+ "xcr-net-link",
+ "xcr-net-operator",
+ "xcr-net-protocol",
  "xcr-ops",
  "xcr-os-rng",
  "xcr-ponc",
@@ -148,7 +161,6 @@ dependencies = [
  "xcr-state",
  "xcr-storage",
  "xcr-types",
- "xcr-wire",
  "xcr-zk",
 ]
 
@@ -159,10 +171,10 @@ dependencies = [
  "xcr-consensus",
  "xcr-contracts",
  "xcr-crypto",
+ "xcr-net-protocol",
  "xcr-stark",
  "xcr-state",
  "xcr-types",
- "xcr-wire",
 ]
 
 [[package]]
@@ -257,7 +269,7 @@ dependencies = [
  "xcr-consensus",
  "xcr-contracts",
  "xcr-crypto",
- "xcr-net",
+ "xcr-net-link",
  "xcr-types",
  "xcr-wallet",
 ]
@@ -273,23 +285,11 @@ dependencies = [
  "xcr-consensus",
  "xcr-crypto",
  "xcr-durable-fs",
- "xcr-net",
+ "xcr-net-link",
  "xcr-sdk",
  "xcr-stark",
  "xcr-types",
  "xcr-zk",
-]
-
-[[package]]
-name = "xcr-wire"
-version = "0.5.6"
-dependencies = [
- "xcr-codec",
- "xcr-consensus",
- "xcr-contracts",
- "xcr-crypto",
- "xcr-ponc",
- "xcr-types",
 ]
 
 [[package]]

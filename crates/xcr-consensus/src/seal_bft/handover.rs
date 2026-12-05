@@ -36,7 +36,7 @@
 //!
 //! Every seal is certified by the committee of its own epoch, and that committee was elected by
 //! the seal before it, so a node that checks a chain of seals must otherwise walk every one of
-//! them. At checkpoint epochs (every `checkpoint_interval` epochs, `xcr_kernel::seal_chain`) the
+//! them. At checkpoint epochs (every `checkpoint_interval` epochs, `xcr_net_operator::seal_chain`) the
 //! members of the committee that the previous checkpoint seal elected sign one more message:
 //! that the checkpoint seal `to_seal_id` follows the checkpoint seal `from_seal_id`. Signatures
 //! from members holding a quorum of that committee's weight form a [`HandoverCertificate`], and

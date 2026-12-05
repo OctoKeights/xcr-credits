@@ -43,7 +43,7 @@ use xcr_contracts::limited_keys::{
 use xcr_crypto::Signature;
 use xcr_state::{LedgerState, StoredLimitedKeySpend, StoredSessionState, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::{MAX_LIMITED_KEY_QUERY, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{MAX_LIMITED_KEY_QUERY, NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

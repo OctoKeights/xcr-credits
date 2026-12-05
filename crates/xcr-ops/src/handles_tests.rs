@@ -41,7 +41,7 @@ use xcr_contracts::keys::pocket_keypair;
 use xcr_contracts::onchain_names::{sign_handle_register, sign_handle_release};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, EpochId, FeeSplit, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Ctx, Outcome};
 

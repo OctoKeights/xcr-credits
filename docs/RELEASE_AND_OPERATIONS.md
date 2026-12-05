@@ -6,7 +6,7 @@
 
 This runbook describes how the seven `xcr-org` repositories fit together, which of them can be updated without network-wide coordination, the order in which a release is tagged, the invariants CI enforces, how security patches roll out between wider upgrades, and the steps that remain before Mainnet can launch.
 
-**Release order.** At launch, Credits publishes the node (`xcr-node` for Linux x86-64 and ARM64) and a small command-line wallet for Linux and Windows. That wallet is the desktop app cut down to what gets a person onto the network: make or restore a wallet, see the balance, send, receive, and talk to a node. The windowed desktop follows, Linux first and then Windows. Android follows those. Mac, iPhone and iPad are last, and they are looked at together. Each step waits until the one before it has been out long enough to see how people use it. The next release is not scheduled on top of the last. The later apps stay in the open repositories and are not released until their step. `ci.yml` in each repository still builds and tests every platform; a release workflow publishes only the step that is current.
+**Release order.** At launch, Credits publishes the node (`xcr-headless-node` for Linux x86-64 and ARM64) and a small command-line wallet for Linux and Windows. That wallet is the desktop app cut down to what gets a person onto the network: make or restore a wallet, see the balance, send, receive, and talk to a node. The windowed desktop follows, Linux first and then Windows. Android follows those. Mac, iPhone and iPad are last, and they are looked at together. Each step waits until the one before it has been out long enough to see how people use it. The next release is not scheduled on top of the last. The later apps stay in the open repositories and are not released until their step. `ci.yml` in each repository still builds and tests every platform; a release workflow publishes only the step that is current.
 
 Who decides what goes into a release, the `release/X.Y` branches, release candidates on the practice network and the private security route are in [GOVERNANCE.md](GOVERNANCE.md).
 
@@ -39,7 +39,7 @@ Follow these steps for a release `X.Y.Z` that crosses repositories.
    2. Confirm that `Cargo.lock` contains no `source =` line (no external crate).
    3. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`. Until the two values above are pinned, expect exactly those two tests to fail.
    4. Commit, push `main`, and push the tag `core-X.Y.Z`. Downstream repositories pin this tag.
-   5. To publish node and CLI binaries, also push a tag that starts with `v`. `.github/workflows/release.yml` runs only on `v*` tags. It publishes `credits-<tag>-<platform>.tar.gz` (with `xcr-node` and `xcr-cli`) and `xcr-node-linux-<arch>.tar.gz` to a GitHub Release, each with a `.sha256` file, and the verifier `xcr-release-verify-<platform>` the install scripts use. Its packaging job runs the workspace's library tests first, so it fails until both values are pinned.
+   5. To publish node and CLI binaries, also push a tag that starts with `v`. `.github/workflows/release.yml` runs only on `v*` tags. It publishes `credits-<tag>-<platform>.tar.gz` (with `xcr-headless-node` and `xcr-cli`) and `xcr-headless-node-linux-<arch>.tar.gz` to a GitHub Release, each with a `.sha256` file, and the verifier `xcr-release-verify-<platform>` the install scripts use. Its packaging job runs the workspace's library tests first, so it fails until both values are pinned.
    6. On the machine that holds the release keys, run `scripts/publish-node-release.sh <tag>` to sign the release's archive manifest and publish it on its channel (see *Signed release archives* below).
 2. **`xcr-gateway` and `xcr-ui`** (in parallel, once `core-X.Y.Z` is on GitHub)
    - **`xcr-gateway`:** set the version in `Cargo.toml` and the tags in `crates/xcr-gateway/Cargo.toml` to `core-X.Y.Z`. Run `cargo update`, confirm that `Cargo.lock` contains no `registry+` entry, run the tests, commit and push `main`.
@@ -71,7 +71,7 @@ Desktop binaries are built by CI and published as a GitHub Release. No signing k
 
 ### Windows code signing
 
-The Windows files of a release (`xcr-node.exe` and `xcr-cli.exe` in `xcr-core`, `xcr-desktop-windows-x86_64.exe` in `xcr-desktop`) are signed with the project's Authenticode certificate in [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/quickstart) (formerly Trusted Signing), so Windows SmartScreen and antivirus software show a named publisher. Each release workflow signs them in a separate `sign-windows` job, after the build and before the checksums, attestations and the release manifest are made, so every later check covers the signed file. The job logs in to Azure with OpenID Connect: GitHub holds no Azure password or key, and only a job running in the repository's `release-signing` environment can obtain a token.
+The Windows files of a release (`xcr-headless-node.exe` and `xcr-cli.exe` in `xcr-core`, `xcr-desktop-windows-x86_64.exe` in `xcr-desktop`) are signed with the project's Authenticode certificate in [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/quickstart) (formerly Trusted Signing), so Windows SmartScreen and antivirus software show a named publisher. Each release workflow signs them in a separate `sign-windows` job, after the build and before the checksums, attestations and the release manifest are made, so every later check covers the signed file. The job logs in to Azure with OpenID Connect: GitHub holds no Azure password or key, and only a job running in the repository's `release-signing` environment can obtain a token.
 
 This Authenticode signature tells Windows who published a file. It does not replace the release authority's signature: installed apps and nodes still accept an update only if its manifest is signed with the release keys.
 
@@ -86,7 +86,7 @@ The next release tag then signs its Windows files. The job checks each signature
 
 ### Installing and updating a node by script
 
-`scripts/install.sh` (Linux) and `scripts/install.ps1` (Windows) install `xcr-node` and `xcr-cli` from an updated version of `xcr-core` published on GitHub: the newest updated version on a channel (`XCR_CHANNEL`, `testnet` until Mainnet launches, then `mainnet`), or the tag named in `XCR_VERSION`. `scripts/redeploy-testnet-node.sh` updates a running practice-network validator: it finds the node, downloads the prebuilt `xcr-node` (or builds from source), backs up the data directory and restarts the node the way it was running. Its backups hold the node identity and node wallet, so they are written owner-only (`umask 077`, folder `0700`, files `0600`), and it reads `--data-dir` by walking the node's arguments one by one.
+`scripts/install.sh` (Linux) and `scripts/install.ps1` (Windows) install `xcr-headless-node` and `xcr-cli` from an updated version of `xcr-core` published on GitHub: the newest updated version on a channel (`XCR_CHANNEL`, `testnet` until Mainnet launches, then `mainnet`), or the tag named in `XCR_VERSION`. `scripts/redeploy-testnet-node.sh` updates a running practice-network validator: it finds the node, downloads the prebuilt `xcr-headless-node` (or builds from source), backs up the data directory and restarts the node the way it was running. Its backups hold the node identity and node wallet, so they are written owner-only (`umask 077`, folder `0700`, files `0600`), and it reads `--data-dir` by walking the node's arguments one by one.
 
 None of them asks GitHub which release is "latest" (GitHub's `latest` skips pre-releases, which every testnet release is). The newest release of a channel is whatever the signed manifest `<channel>.manifest` on the `release-channels` branch names.
 
@@ -156,7 +156,7 @@ Each release has an archive manifest, `credits-archives.manifest` (`XCR_ARCHIVES
    - A new `pub mod <name>;` in `crates/xcr-sdk/src/lib.rs` needs an entry in `SDK_MODULES`.
    - A new CLI subcommand or flag in `crates/xcr-cli/src/main.rs` needs an entry in `CLI_DOCS` and, for a flag that takes a value, in `value_hint`.
    - A new JSON-RPC method (`jsonrpc.rs`) or HTTP route (`live_wallet.rs`) in `xcr-gateway` needs an entry in `JSONRPC_DOCS` or `HTTP_DOCS`.
-   - A new `NodeRpcRequest` or `NodeRpcResponse` variant is picked up automatically, with its tag read from `crates/xcr-wire/src/rpc/request_table.rs` or `response_table.rs`.
+   - A new `NodeRpcRequest` or `NodeRpcResponse` variant is picked up automatically, with its tag read from `crates/xcr-net-protocol/src/rpc/request_table.rs` or `response_table.rs`.
    - Any "<number> crates" in `xcr-web`'s README, `docs/` or `web/` must equal the number of crates in this workspace, and the `xcr-credits.org` pages generated from these documents (`web/org/tools/build.rs`) must match a rebuild from `main`. So a new crate, or a change to `WHITEPAPER.md`, `CONSENSUS_PONC.md`, `QUANTUM_READINESS.md`, `ZK_COMPLIANCE.md`, `UPGRADES.md`, `SECURITY.md`, `LICENSING.md` or `TRADEMARK.md`, turns `xcr-web`'s CI red until the site is regenerated.
 5. **Layers and pinned formats (`xcr-core`).** `crates/xcr-contracts/tests/layers.rs` fails if a crate depends on a lower layer or has no layer, and the vector files under `crates/*/tests/vectors/` pin every wire and storage format ([UPGRADES.md](UPGRADES.md) §10).
 6. **Workflows run pinned code with the least rights.** Every GitHub Action in every repository is named by a full commit SHA, with the release it came from in a comment (`uses: actions/checkout@fbc6…09 # v5.1.0`), so a moved tag can't change what runs. To update one, look up the new release's commit (`git ls-remote https://github.com/<owner>/<action> refs/tags/<tag>`, using the `^{}` line for an annotated tag) and change the SHA and the comment together. A workflow's top-level `permissions` is `contents: read`; only the jobs that publish a release ask for `contents: write`. CodeQL scans each repository's Rust and workflow files. For Rust, `build-mode: none` is the only mode CodeQL supports; it still compiles and runs build scripts and expands macros through rust-analyzer.
@@ -180,10 +180,10 @@ Each release has an archive manifest, `credits-archives.manifest` (`XCR_ARCHIVES
 1. **Client, wallet or gateway vulnerability.**
    - Patch the affected repository (`xcr-desktop`, `xcr-ios`, `xcr-android`, `xcr-gateway`, or the `xcr-sdk` crate in `xcr-core`) and publish it. No release keys. A desktop build is there for people to install. It is not a node release.
 2. **Node denial-of-service, P2P, memory or RPC vulnerability.**
-   1. Build `xcr-node` for each platform.
+   1. Build `xcr-headless-node` for each platform.
    2. Sign an `XCR_NODE_RELEASE_V1` manifest with `xcr-cli node-release-sign`.
    3. Hand the chunks to a node on the same machine with `xcr-cli node-release-seed --admin-cookie <dir>/admin.cookie`.
-   - Nodes in `--auto-update=canary` mode (the default for `xcr-node peer`) fetch `32 KiB` chunks from each other, verify each chunk's Merkle proof, run `<staged_bin> --self-check` in a separate process, and install in waves (1%, then 9%, then the remaining 90%). If the new build fails to start twice before it reaches its normal running loop, the next start restores `xcr-node.prev` (`update_boot_guard.txt` keeps the count).
+   - Nodes in `--auto-update=canary` mode (the default for `xcr-headless-node peer`) fetch `32 KiB` chunks from each other, verify each chunk's Merkle proof, run `<staged_bin> --self-check` in a separate process, and install in waves (1%, then 9%, then the remaining 90%). If the new build fails to start twice before it reaches its normal running loop, the next start restores `xcr-headless-node.prev` (`update_boot_guard.txt` keeps the count).
    - This path works only once the release key is pinned (§5). Until then, update nodes with the scripts in §1.
    - The keys still sign the release ([UPGRADES.md](UPGRADES.md) §11). While the compute a node has seen is too small or too concentrated, the keys and the shadow run are enough and compute cannot veto. Once the window is full, every author holds at most 15%, and it takes at least 7 authors to make half the compute, a node installs only after 85% have signalled for one rebuilt source and the 30-day grace has passed. Seeding hands the release to a node that can still be running the old binary. That is how other nodes hear it. A node does not look a release up. Each miner who signals rebuilds the release from its published source and, if the binaries match, signs a build signal with its node's key (`xcr-cli node-release-signal --data-dir <node folder> --manifest <file> --source-tree-root <hex> --toolchain-digest <hex> --out <signal>`) and hands it to its node (`xcr-cli node-release-seed --manifest <signal>`).
 3. **Payments contained by the quorum.**
@@ -202,7 +202,7 @@ Each release has an archive manifest, `credits-archives.manifest` (`XCR_ARCHIVES
 
 ### Authenticated loopback IPC (`admin.cookie`)
 
-A running `xcr-node` keeps a 256-bit random token in `<data_dir>/admin.cookie` (`crates/xcr-secrets/src/admin_cookie.rs`). It creates the file at first start and replaces it if other users could read it. `ShutdownDaemon`, `UnlockMainnetGenesis`, `UnlockGenesisWithHeaders` and `SeedNodeReleaseChunk` are accepted only from `127.0.0.1` or `::1` and only inside `NodeRpcRequest::WithAdminToken` (tag 193) with that token.
+A running `xcr-headless-node` keeps a 256-bit random token in `<data_dir>/admin.cookie` (`crates/xcr-secrets/src/admin_cookie.rs`). It creates the file at first start and replaces it if other users could read it. `ShutdownDaemon`, `UnlockMainnetGenesis`, `UnlockGenesisWithHeaders` and `SeedNodeReleaseChunk` are accepted only from `127.0.0.1` or `::1` and only inside `NodeRpcRequest::WithAdminToken` (tag 193) with that token.
 
 The file is created owner-only: mode `0600` on Linux and macOS, a protected access-control list for the current user and `SYSTEM` on Windows. A cookie that is not owner-only, is a link or belongs to another user is never read; the node replaces it. The CLI never sends a cookie to a node on another port than the one in the `bound_port.txt` beside it ([SECURITY.md](SECURITY.md) §2).
 
@@ -233,19 +233,19 @@ Mainnet's Epoch 0 seed is the hash of the first Bitcoin block dated at or after 
 - each header at exactly the difficulty Bitcoin requires at its height;
 - reaching at least **six blocks past** the lowest-height block dated at or after *G*.
 
-A proof holds 7 to 576 headers (at most 46,080 bytes). The earlier two-header proof (`--headers <320 hex>`, `--parent-header`, `--child-header`) and the block-hash beacon (`xcr-node --genesis-beacon`, `xcr-cli unlock-genesis`) no longer unlock anything.
+A proof holds 7 to 576 headers (at most 46,080 bytes). The earlier two-header proof (`--headers <320 hex>`, `--parent-header`, `--child-header`) and the block-hash beacon (`xcr-headless-node --genesis-beacon`, `xcr-cli unlock-genesis`) no longer unlock anything.
 
 **What happens without operator action.** From *G* a standby node asks public Bitcoin peers (`:8333`) for the headers after the checkpoint. About an hour later, when the first block dated at or after *G* has six blocks on top of it, the node verifies the chain, starts Epoch 0, saves the proof as `<data_dir>/genesis_headers.bin` and sends it to its peers. Nodes still in standby also ask their peers for it. Most operators do nothing.
 
 **Launch-day steps for an operator.**
 
-1. Before *G*, install the launch release and run `xcr-node genesis-status`. It must print `Bitcoin Checkpoint : height <N> (<hash>)`. If it prints `NOT PINNED`, the build cannot unlock Mainnet.
+1. Before *G*, install the launch release and run `xcr-headless-node genesis-status`. It must print `Bitcoin Checkpoint : height <N> (<hash>)`. If it prints `NOT PINNED`, the build cannot unlock Mainnet.
 2. Keep the node's clock right (NTP). A node refuses headers dated more than two hours ahead of its own clock, and refuses every proof before *G*.
 3. After *G*, wait about an hour. When the proof verifies, the node logs `[GENESIS] Mainnet Epoch 0 unlocked: ...` with the Bitcoin block and the seed, writes `<data_dir>/genesis_headers.bin`, and `xcr-cli status` starts showing epochs. Every node logs the same block hash and seed.
 4. Only if the node has no route to Bitcoin peers and no peer that has unlocked: build the header file on any machine with a Bitcoin full node and submit it.
 
    ```bash
-   CHECKPOINT=<height printed by xcr-node genesis-status>
+   CHECKPOINT=<height printed by xcr-headless-node genesis-status>
    TIP=$(bitcoin-cli getblockcount)        # must be at least 6 above the first block dated at or after G
    LAST=$(( TIP < CHECKPOINT + 576 ? TIP : CHECKPOINT + 576 ))   # a proof holds at most 576 headers
    : > genesis_headers.hex
@@ -305,7 +305,7 @@ Before tagging:
 - [ ] `MAINNET_GENESIS_UNIX` and `MAINNET_GENESIS_ISO8601` hold the launch moment, in this same release.
 - [ ] Repeat the commands on a second, independent Bitcoin node and compare with two block explorers.
 - [ ] `cargo test --offline -p xcr-consensus btc_genesis` passes, including `mainnet_bitcoin_genesis_checkpoint_is_pinned`. It checks the header's own proof of work, so a mistyped header fails.
-- [ ] `xcr-node genesis-status` prints the height and hash you chose.
+- [ ] `xcr-headless-node genesis-status` prints the height and hash you chose.
 - [ ] Ship the release to every node. A node on an earlier build stays in standby.
 
 A wrong height or period start time cannot make nodes accept a wrong block: at worst every node refuses the real chain and stays in standby until a corrected release is installed.

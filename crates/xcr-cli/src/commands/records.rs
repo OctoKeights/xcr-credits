@@ -39,7 +39,7 @@ use std::thread;
 use std::time::Duration;
 
 use xcr_cli::{cli_inspect_query, cli_read_activity_history, cli_scan_and_claim_stealth_v2};
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 
 use crate::{CliOpts, fail};
 

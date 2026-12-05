@@ -37,7 +37,7 @@
 //! Protects local daemon lifecycle and genesis/release-seeding RPCs (`ShutdownDaemon`,
 //! `UnlockMainnetGenesis`, `UnlockGenesisWithHeaders`, `SeedNodeReleaseChunk`) so that another
 //! unprivileged OS user or sandboxed process sharing `127.0.0.1` cannot shut down or mutate a
-//! running `xcr-node` without filesystem read access to the node owner's `admin.cookie`.
+//! running `xcr-headless-node` without filesystem read access to the node owner's `admin.cookie`.
 //!
 //! The cookie is created owner-only in the call that creates the file (`0600` on Unix, a
 //! protected access-control list for this user and `SYSTEM` on Windows: see

@@ -53,7 +53,7 @@ use xcr_stark::pool::{MultiEraNoteForest, NoteFrontier, anchor_key, digest_bytes
 use xcr_stark::pool_tx::{PoolTx, note_bytes};
 use xcr_state::{LedgerState, StoredLegacyState, WalRecord, pq_nullifier_key};
 use xcr_types::{Address, Amount, ChainDomain, Hash32, LegacySplitPolicy};
-use xcr_wire::rpc::{
+use xcr_net_protocol::rpc::{
     MAX_PQ_NULLIFIER_QUERY, NodeRpcResponse, PQ_POOL_NOTES_PER_PAGE, PQ_POOL_PAGE_BYTES,
 };
 

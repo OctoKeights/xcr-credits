@@ -59,8 +59,8 @@ use xcr_cli::{
     cli_presigned_prepare_not_before, cli_presigned_sign_offline, cli_restricted_key_trade,
     cli_shutdown_daemon,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
-use xcr_node::run_node_daemon;
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
+use xcr_node_engine::run_node_daemon;
 use xcr_sdk::{
     KEY_ROLE_TRADE_ONLY, PresignedTransferV2, SubscriptionTerms, TokenIssue, TradeKeyBand,
     presign_subscription_schedule, sign_restricted_key_bind,
@@ -225,7 +225,7 @@ fn line_after<'a>(output: &'a str, label: &str) -> &'a str {
 
 /// The next sequence number the node holds for `owner`'s lane.
 fn lane_seq(owner: Address, lane_id: u32, node: SocketAddr) -> u64 {
-    match xcr_net::rpc_call(
+    match xcr_net_link::rpc_call(
         node,
         &NodeRpcRequest::GetDeedsAndEndorsements {
             owner_or_subject: Some(owner),
@@ -425,7 +425,7 @@ fn lanes_and_trade_keys_on_a_real_daemon() {
         salt(2),
     )
     .unwrap();
-    let why = refused(xcr_net::rpc_call(
+    let why = refused(xcr_net_link::rpc_call(
         node,
         &NodeRpcRequest::BindOrUseRestrictedKey {
             is_execute: false,

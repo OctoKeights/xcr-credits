@@ -47,7 +47,7 @@ use xcr_contracts::price_feeds::{
 };
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

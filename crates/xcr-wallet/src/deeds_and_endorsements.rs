@@ -45,7 +45,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{DeedWireRecord, EndorsementWireRecord, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{DeedWireRecord, EndorsementWireRecord, NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::{
     EndorsementProof, EndorsementVerdict, MAX_CLAIM_BYTES, check_endorsement_proof,
     compute_claim_commitment, deed_content_hash, sign_deed_issue, sign_deed_transfer,

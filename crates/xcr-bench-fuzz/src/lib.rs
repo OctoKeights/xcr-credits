@@ -54,7 +54,7 @@ use xcr_crypto::{
     EdwardsPoint, HandshakeAuth, HandshakeInit, HandshakeResp, Keypair, PeerIdentity, Scalar,
     SessionCipher, Signature, SignatureScheme, domain_hash,
 };
-use xcr_net::{
+use xcr_net_link::{
     NodeRpcRequest, NodeRpcResponse, P2pHandshakePacket, P2pMessage, QuicPacket, WireFrame,
 };
 use xcr_ponc::{ComputeShare, EpochShareDag, PoncVmConfig, WorkProof};
@@ -178,7 +178,7 @@ pub fn run_all_decoder_fuzz_campaigns(seed: u64, iterations: usize) -> usize {
         address: peer.address(),
     };
     let valid_wire = WireFrame {
-        channel: xcr_net::ChannelTag::ClientRpcRequest,
+        channel: xcr_net_link::ChannelTag::ClientRpcRequest,
         payload: valid_req.encode(),
     }
     .encode();

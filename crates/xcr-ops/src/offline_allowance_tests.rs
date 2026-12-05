@@ -43,7 +43,7 @@ use xcr_contracts::offline_allowance::{
 use xcr_state::offline_allowances::{CLAIM_HELD, CLAIM_PAID, CLAIM_SETTLED_AT_CLOSE};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::offline_allowance::{allowances_of, share_remaining, states};
 use crate::{Ctx, Outcome};

@@ -66,7 +66,7 @@ use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 
 use crate::node_rpc::rpc_call;
-use xcr_net::NodeRpcRequest;
+use xcr_net_link::NodeRpcRequest;
 use xcr_sdk::group_tabs::{
     Balance, Countersignature, Expense, ExpenseKind, GROUP_EXPENSE_PREFIX, GROUP_INVITE_PREFIX,
     GROUP_SIGNATURE_PREFIX, Group, GroupTab, GroupTabBook, Recorded, SettlementBundle,

@@ -54,8 +54,8 @@ use xcr_contracts::legacy_and_vault::{
 use xcr_crypto::{PublicKey, Signature, SignatureScheme, domain_hash};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, EpochId, Hash32, VaultState};
-use xcr_wire::rpc::NodeRpcResponse;
-use xcr_wire::rpc_vault_and_legacy::{
+use xcr_net_protocol::rpc::NodeRpcResponse;
+use xcr_net_protocol::rpc_vault_and_legacy::{
     MAX_VAULT_PENDING_WIRE, VaultCancelWire, VaultDepositWire, VaultInfoWire, VaultQueueWire,
 };
 

@@ -44,8 +44,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdout, Command, Stdio};
 use std::time::Duration;
 
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node::{MeshPeerConfig, run_mesh_peer};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
+use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
 use xcr_types::EpochId;
 
 const ENV_PEER_DATADIR: &str = "XCR_TEST_NO_WALLET_MINING_DATADIR";
@@ -115,7 +115,7 @@ fn a_node_refuses_to_hand_out_or_take_wallet_mining_work() {
     // Child process: run one node.
     if let Ok(dir) = env::var(ENV_PEER_DATADIR) {
         run_mesh_peer(MeshPeerConfig {
-            network: xcr_node::NetworkProfile::TestnetBeta,
+            network: xcr_node_engine::NetworkProfile::TestnetBeta,
             bind_addr: "127.0.0.1:0".parse().unwrap(),
             data_dir: PathBuf::from(dir),
             seed_peers: Vec::new(),

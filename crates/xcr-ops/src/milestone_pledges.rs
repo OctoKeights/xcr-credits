@@ -71,7 +71,7 @@ use xcr_state::{
     MILESTONE_VETOED, StoredMilestonePledge, WalRecord,
 };
 use xcr_types::{Address, Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::{MAX_MILESTONE_PLEDGE_LIST, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{MAX_MILESTONE_PLEDGE_LIST, NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

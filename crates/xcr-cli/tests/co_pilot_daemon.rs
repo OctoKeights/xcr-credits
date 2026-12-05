@@ -61,8 +61,8 @@ use xcr_cli::{
     cli_send_bulletproof_payment_with_memo, cli_send_multi_payout, cli_shutdown_daemon,
     load_wallet_seed,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node::run_node_daemon;
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
+use xcr_node_engine::run_node_daemon;
 use xcr_sdk::Recipient;
 use xcr_sdk::cancellable_sends::CancellableStatus;
 use xcr_sdk::co_pilot::{

@@ -43,7 +43,7 @@ use xcr_contracts::free_transfers::{
 };
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome, reject, unchanged};
 

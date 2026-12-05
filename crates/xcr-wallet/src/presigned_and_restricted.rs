@@ -40,7 +40,7 @@ use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::{Keypair, PublicKey, SignatureScheme};
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::{
     KEY_ROLE_POLL_ONLY, KEY_ROLE_REVOKE, KEY_ROLE_TRADE_ONLY, PresignedTransfer,
     PresignedTransferV2, TradeKeyBand, hex_decode, hex_encode, sign_restricted_key_bind,

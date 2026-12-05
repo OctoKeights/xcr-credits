@@ -158,10 +158,10 @@ for label in $TARGETS; do
     say "Building for $label ($triple)"
     # shellcheck disable=SC2086 # $jobs is empty or "--jobs N"
     (cd "$BUILD" && cargo build --release --locked $jobs --target "$triple" \
-        -p xcr-node -p xcr-cli -p xcr-release \
-        --bin xcr-node --bin xcr-cli --bin xcr-release-verify)
+        -p xcr-node-engine -p xcr-cli -p xcr-release \
+        --bin xcr-headless-node --bin xcr-cli --bin xcr-release-verify)
     mkdir -p "$DIST/$label"
-    for bin in xcr-node xcr-cli xcr-release-verify; do
+    for bin in xcr-headless-node xcr-cli xcr-release-verify; do
         install -m 0755 "$CARGO_TARGET_DIR/$triple/release/$bin$ext" "$DIST/$label/$bin$ext"
         if [ -n "$ext" ]; then
             pe_canonical "$DIST/$label/$bin$ext"
@@ -178,9 +178,9 @@ for label in $TARGETS; do
     arch="${label#linux-}"
     # The node-only download (scripts/package-node.sh makes the same archive in CI).
     mkdir -p "$stage/node-$arch"
-    install -m 0755 "$DIST/$label/xcr-node" "$stage/node-$arch/xcr-node"
+    install -m 0755 "$DIST/$label/xcr-headless-node" "$stage/node-$arch/xcr-headless-node"
     install -m 0644 "$BUILD/LICENSE" "$stage/node-$arch/LICENSE"
-    det_tar "$DIST/xcr-node-linux-$arch.tar.gz" "$stage/node-$arch" LICENSE xcr-node
+    det_tar "$DIST/xcr-headless-node-linux-$arch.tar.gz" "$stage/node-$arch" LICENSE xcr-headless-node
 done
 # The full download, named after the tag, when a tag was built.
 tag=""
@@ -191,7 +191,7 @@ case " $TARGETS " in *" linux-x86_64 "*) full=1 ;; *) full="" ;; esac
 if [ -n "$tag" ] && [ -n "$full" ]; then
     name="credits-$tag-linux-x86_64"
     mkdir -p "$stage/$name"
-    install -m 0755 "$DIST/linux-x86_64/xcr-node" "$DIST/linux-x86_64/xcr-cli" "$stage/$name/"
+    install -m 0755 "$DIST/linux-x86_64/xcr-headless-node" "$DIST/linux-x86_64/xcr-cli" "$stage/$name/"
     for f in README.md TRADEMARK.md BUILD_NUMBER LICENSE; do install -m 0644 "$BUILD/$f" "$stage/$name/"; done
     git -C "$BUILD" archive --format=tar HEAD docs | tar -xf - -C "$stage/$name"
     det_tar "$DIST/$name.tar.gz" "$stage" "$name"

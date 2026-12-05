@@ -249,7 +249,7 @@ The secret generator (initiator) always locks first with the **longer** timeout;
 
 Extending the formal counsel checklist in [Financial Regulation §4](FINANCIAL_REGULATION.md), the following questions require jurisdiction-specific legal review prior to enabling P2P cross-chain offer gossip or Mainnet EVM swap contracts:
 
-1. **Unranked P2P Offer Relay:** Does gossiping peer-signed `xcroffer1_` payloads across `xcr-node` peers—with zero matching, ranking, or fee extraction—risk classification as *"operating a trading platform"* under EU MiCA or *"arranging deals in investments"* under the UK FCA perimeter?
+1. **Unranked P2P Offer Relay:** Does gossiping peer-signed `xcroffer1_` payloads across `xcr-headless-node` peers—with zero matching, ranking, or fee extraction—risk classification as *"operating a trading platform"* under EU MiCA or *"arranging deals in investments"* under the UK FCA perimeter?
 2. **Immutable Contract Publication:** Does authoring and publishing verified source code or deterministic deployment addresses for an ownerless, immutable `CreditAtomicSwap.sol` contract create ongoing statutory duties for contributors?
 3. **Multi-Chain Client Distribution:** Does distributing open-source client binaries (`xcr-desktop`, `xcr-ios`, `xcr-android`) that combine local multi-chain key derivation with decoded cross-chain swap offers trigger registration requirements in the EU, the UK, or relevant US states?
 4. **Evidentiary Documentation of Non-Control:** What formal governance and release artefacts best substantiate the absence of *"control or sufficient influence"* under FATF's 2026 DeFi guidance (e.g., reproducible builds, absence of admin keys, zero fee switches, and zero project-operated RPC servers)?

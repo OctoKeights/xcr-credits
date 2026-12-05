@@ -41,7 +41,7 @@ use xcr_cli::{
     cli_get_telemetry, cli_shutdown_daemon, cli_supply_check, cli_unlock_mainnet_genesis,
     cli_verify_light_balance,
 };
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 
 use crate::{CliOpts, fail};
 

@@ -101,12 +101,12 @@ trap 'rm -rf "$WORK"' EXIT
 say "Downloading the archives of $TAG"
 gh release download "$TAG" --repo "$REPO" --dir "$WORK" \
     --pattern "credits-$TAG-*.tar.gz" --pattern "credits-$TAG-*.tar.gz.sha256" \
-    --pattern "xcr-node-linux-*.tar.gz" --pattern "xcr-node-linux-*.tar.gz.sha256" \
+    --pattern "xcr-headless-node-linux-*.tar.gz" --pattern "xcr-headless-node-linux-*.tar.gz.sha256" \
     --pattern "xcr-release-verify-*"
 set --
 for target in linux-x86_64 windows-x86_64 node-linux-x86_64 node-linux-aarch64; do
     case "$target" in
-        node-*) name="xcr-node-${target#node-}.tar.gz" ;;
+        node-*) name="xcr-headless-node-${target#node-}.tar.gz" ;;
         *) name="credits-$TAG-$target.tar.gz" ;;
     esac
     [ -f "$WORK/$name" ] || { echo "error: the updated version has no $name" >&2; exit 1; }

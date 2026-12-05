@@ -46,7 +46,7 @@ use xcr_crypto::{
     Keypair, Scalar, SignatureScheme, StealthKeypair, StealthMetaAddress,
     derive_stealth_output_with_memo_key, domain_hash,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, PersistentRpcChannel, rpc_call};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, PersistentRpcChannel, rpc_call};
 use xcr_types::{Address, Amount, Transaction, TransactionKind};
 use xcr_zk::BulletproofRange64;
 

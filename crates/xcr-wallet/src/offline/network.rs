@@ -36,9 +36,9 @@
 
 use super::*;
 
-/// A claim's status in [`xcr_net::OfflineClaimWire`]: held until the allowance closes.
+/// A claim's status in [`xcr_net_link::OfflineClaimWire`]: held until the allowance closes.
 pub(super) const CLAIM_HELD: u8 = 0;
-/// A claim's status in [`xcr_net::OfflineClaimWire`]: settled when the allowance closed.
+/// A claim's status in [`xcr_net_link::OfflineClaimWire`]: settled when the allowance closed.
 pub(super) const CLAIM_SETTLED_AT_CLOSE: u8 = 2;
 
 /// Talks to the network for everything waiting. Returns whether it was reachable.

@@ -38,7 +38,7 @@
 use xcr_contracts::held_payments_and_drops::{burn_receipt_digest, verify_gift_or_burn_sig_in};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

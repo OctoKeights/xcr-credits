@@ -41,7 +41,7 @@ use xcr_cli::{
     cli_claim_bearer_voucher, cli_create_bearer_voucher, cli_create_invoice_qr, cli_get_balance,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::{CliOpts, fail};

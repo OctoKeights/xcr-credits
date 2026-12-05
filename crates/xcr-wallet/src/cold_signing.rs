@@ -49,7 +49,7 @@ use std::{fs, io};
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::{PublicKey, SignatureScheme, seal_stealth_memo};
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::{
     ColdReplyCollector, ColdReplyProgress, ColdRequestCollector, ColdRequestProgress, ColdReview,
     ColdReviewRecipient, ColdSignError, ColdSignRequest, ColdTransferRequest, LocalHandleBook,

@@ -41,7 +41,7 @@ use xcr_cli::{
     cli_spend_inheritance_vault,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::{CliOpts, fail};

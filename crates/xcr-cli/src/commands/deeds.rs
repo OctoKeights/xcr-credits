@@ -41,7 +41,7 @@ use xcr_cli::{
     cli_transfer_deed,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 
 use crate::{CliOpts, fail};
 

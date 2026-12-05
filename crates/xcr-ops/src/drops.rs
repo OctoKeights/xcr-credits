@@ -46,7 +46,7 @@ use xcr_contracts::key_rotation::may_act;
 use xcr_crypto::domain_hash;
 use xcr_state::{LedgerState, StoredDrop, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, Hash32, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

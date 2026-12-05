@@ -42,7 +42,7 @@ use xcr_contracts::key_rotation::may_act;
 use xcr_crypto::Signature;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, DEFAULT_POCKET_DAILY_LIMIT, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, reject};
 

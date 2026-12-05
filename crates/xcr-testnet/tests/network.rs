@@ -32,14 +32,14 @@
 //                            :::::::::::                                                         //
 // ============================================================================================== //
 
-//! Network scenarios (`docs/TESTING.md` §3): a private network of real `xcr-node` processes,
+//! Network scenarios (`docs/TESTING.md` §3): a private network of real `xcr-headless-node` processes,
 //! driven from start to finish through the wallet requests and peer traffic of the real
 //! network. Each test proves how the network behaves as a whole (`docs/CLAIMS.md`, proof
 //! `network`).
 
 use std::time::Duration;
 
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_testnet::{Config, LinkConditions, Testnet, recipient, wait_for};
 use xcr_types::Amount;
 use xcr_wallet::pq_wallet::{
@@ -329,7 +329,7 @@ fn an_ordinary_payment_is_private_by_default_and_final_in_one_round_trip() {
     assert!(
         matches!(
             status.state,
-            xcr_net::POOL_SPEND_FINAL | xcr_net::POOL_SPEND_SETTLED
+            xcr_net_link::POOL_SPEND_FINAL | xcr_net_link::POOL_SPEND_SETTLED
         ),
         "{status:?}"
     );

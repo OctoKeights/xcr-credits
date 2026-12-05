@@ -42,7 +42,7 @@ use xcr_contracts::liquidity_pools::{isqrt_u128, sign_pool_liquidity};
 use xcr_contracts::tokens::TokenIssue;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Ctx, Outcome, charge_split};
 

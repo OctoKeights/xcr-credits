@@ -39,7 +39,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, OrderWireRecord};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, OrderWireRecord};
 use xcr_sdk::{LimitOrder, sign_converting_payment, sign_order_cancel, sign_token_fee_transfer};
 use xcr_types::{Amount, Hash32, MIN_BASE_FEE_BITS};
 

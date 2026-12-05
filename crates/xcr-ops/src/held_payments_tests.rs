@@ -41,7 +41,7 @@ use xcr_contracts::held_payments_and_drops::{sign_held_payment_claim, sign_held_
 use xcr_contracts::keys::pocket_keypair;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, DEFAULT_POCKET_DAILY_LIMIT, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::held_payments::refund_expired;
 use crate::{Ctx, Outcome};

@@ -44,7 +44,7 @@ use crate::node_rpc::rpc_call;
 use xcr_crypto::{
     Scalar, StealthMetaAddress, derive_stealth_output_with_memo_key, domain_hash, seal_stealth_memo,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::{EncryptedActivityLog, HandleLookup, LocalHandleBook, resolve_stealth_target};
 use xcr_types::{Address, Amount, Hash32, Transaction, TransactionKind};
 use xcr_zk::BulletproofRange64;

@@ -41,7 +41,7 @@ use xcr_contracts::credscript::{CredOp, CredScript, encode_witness_stack, sign_s
 use xcr_contracts::keys::pocket_keypair;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, PocketState};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome};
 

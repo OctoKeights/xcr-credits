@@ -37,12 +37,12 @@
 //! - **Zero external `crates.io` dependencies.**
 //! - **Strict `unsafe` boundary:** Encapsulates dynamic runtime loading (`dlopen` / `dlsym` of
 //!   `libOpenCL.so.1` across NVIDIA CUDA, AMD ROCm, and Intel headless Linux servers) inside this
-//!   single platform crate, exposing a 100% safe Rust `HeadlessLinuxGpu` API to `xcr-node`.
+//!   single platform crate, exposing a 100% safe Rust `HeadlessLinuxGpu` API to `xcr-headless-node`.
 //! - **Zero X11 / Wayland / OpenGL requirement:** Talks directly to headless Linux compute ICDs.
 //! - **Zero link-time GPU requirement:** CPU-only Linux droplets without `libOpenCL.so.1` return
 //!   `HeadlessLinuxGpu::probe() == None` in `< 0.1 ms` and run pure CPU `PoNC` cleanly.
-//! - **Out of the node's process:** `xcr-node` never calls [`HeadlessLinuxGpu`] itself. It runs
-//!   it in a separate `xcr-node gpu-worker` process ([`worker`]), so a fault in a vendor OpenCL
+//! - **Out of the node's process:** `xcr-headless-node` never calls [`HeadlessLinuxGpu`] itself. It runs
+//!   it in a separate `xcr-headless-node gpu-worker` process ([`worker`]), so a fault in a vendor OpenCL
 //!   compiler or driver can crash only that worker, which holds no keys or node state.
 
 pub mod worker;

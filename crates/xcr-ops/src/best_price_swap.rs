@@ -43,7 +43,7 @@ use xcr_contracts::liquidity_pools::{best_price_swap_digest, pool_swap_out, veri
 use xcr_contracts::order_book::LimitOrder;
 use xcr_state::{LedgerState, StoredOrder, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

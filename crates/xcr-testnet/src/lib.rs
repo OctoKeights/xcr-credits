@@ -32,10 +32,10 @@
 //                            :::::::::::                                                         //
 // ============================================================================================== //
 
-//! Network tests (`docs/TESTING.md` §3): a small private network of real `xcr-node` processes on
+//! Network tests (`docs/TESTING.md` §3): a small private network of real `xcr-headless-node` processes on
 //! one machine, driven through the same interfaces a wallet and a peer use.
 //!
-//! [`Testnet::start`] builds the `xcr-node` binary if needed and starts 7 nodes (up to 20) on
+//! [`Testnet::start`] builds the `xcr-headless-node` binary if needed and starts 7 nodes (up to 20) on
 //! the loopback address, each with its own data folder and port, on the development network's
 //! profile with short epochs. The nodes reach each other only through a [`Relay`], so a test can
 //! add latency, jitter and packet loss ([`Testnet::set_conditions`]) and split the network into
@@ -70,7 +70,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use xcr_consensus::NetworkProfile;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, rpc_call};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
 use xcr_types::{Address, Amount, DEFAULT_POCKET_DAILY_LIMIT, EpochId, Hash32};
 use xcr_wallet::WalletFile;
 
@@ -195,9 +195,9 @@ pub fn recipient(tag: &str) -> String {
         .to_uri()
 }
 
-/// The `xcr-node` binary of this build, built first if it is missing or out of date.
+/// The `xcr-headless-node` binary of this build, built first if it is missing or out of date.
 ///
-/// `XCR_TESTNET_NODE_BIN` names a binary to use instead. Otherwise Cargo builds `xcr-node` in
+/// `XCR_TESTNET_NODE_BIN` names a binary to use instead. Otherwise Cargo builds `xcr-headless-node` in
 /// the profile this test was built in (release when debug assertions are off), and says where it put the binary; when it is up to date
 /// that takes a moment. The path is taken from Cargo's own report rather than worked out from
 /// where this test runs, because newer Cargo versions run tests from a separate build folder.
@@ -215,23 +215,23 @@ pub fn node_binary() -> &'static Path {
             "--quiet",
             "--message-format=json",
             "-p",
-            "xcr-node",
+            "xcr-headless-node",
             "--bin",
-            "xcr-node",
+            "xcr-headless-node",
         ]);
         if !cfg!(debug_assertions) {
             build.arg("--release");
         }
         build.stderr(Stdio::inherit());
-        let out = build.output().expect("run cargo to build xcr-node");
-        assert!(out.status.success(), "building xcr-node failed");
+        let out = build.output().expect("run cargo to build xcr-headless-node");
+        assert!(out.status.success(), "building xcr-headless-node failed");
         let report = String::from_utf8_lossy(&out.stdout);
         report
             .lines()
             .filter(|line| line.contains("\"reason\":\"compiler-artifact\""))
             .filter_map(executable_in)
-            .find(|path| path.file_stem().is_some_and(|stem| stem == "xcr-node"))
-            .expect("cargo reported where it built xcr-node")
+            .find(|path| path.file_stem().is_some_and(|stem| stem == "xcr-headless-node"))
+            .expect("cargo reported where it built xcr-headless-node")
     })
 }
 
@@ -585,7 +585,7 @@ impl Testnet {
                 daily_limit: DEFAULT_POCKET_DAILY_LIMIT,
                 signature,
             },
-            xcr_net::CONTRACT_SEAL_PATIENCE,
+            xcr_net_link::CONTRACT_SEAL_PATIENCE,
         )
         .expect("the node answers a registration");
         assert!(
@@ -699,7 +699,7 @@ impl Drop for LoneNode {
     }
 }
 
-/// Starts `xcr-node peer` on the development network with `config`'s settings, on `port`,
+/// Starts `xcr-headless-node peer` on the development network with `config`'s settings, on `port`,
 /// with data folder `dir` and seeds `seeds`, appending what it prints to `log`.
 fn start_node(
     binary: &Path,
@@ -737,7 +737,7 @@ fn start_node(
         .stdin(Stdio::null())
         .stdout(Stdio::from(out))
         .stderr(Stdio::from(err));
-    cmd.spawn().expect("start xcr-node")
+    cmd.spawn().expect("start xcr-headless-node")
 }
 
 impl Drop for Testnet {

@@ -40,7 +40,7 @@ use std::io;
 use std::net::SocketAddr;
 
 use crate::node_rpc::rpc_call;
-use xcr_net::{LiquidityPoolWireRecord, NodeRpcRequest, NodeRpcResponse, PriceFeedWireRecord};
+use xcr_net_link::{LiquidityPoolWireRecord, NodeRpcRequest, NodeRpcResponse, PriceFeedWireRecord};
 use xcr_sdk::{
     FREE_TRANSFERS_PER_DAY, sign_best_price_swap, sign_free_transfer, sign_local_currency_payment,
     sign_pool_liquidity, sign_price_report,

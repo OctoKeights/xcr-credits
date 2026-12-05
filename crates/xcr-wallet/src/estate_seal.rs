@@ -56,7 +56,7 @@ use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 
 use xcr_crypto::{domain_hash, os_random_32};
-use xcr_net::{LegacyOwnerStatusWire, NodeRpcResponse};
+use xcr_net_link::{LegacyOwnerStatusWire, NodeRpcResponse};
 use xcr_sdk::estate_seal::{
     EstateCard, EstateKit, combine_estate_cards, read_estate_cards, split_estate_kit,
 };

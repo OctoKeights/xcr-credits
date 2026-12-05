@@ -59,8 +59,8 @@ use xcr_contracts::keys::ACCOUNT_SCHEME;
 use xcr_crypto::{KeyRotationCert, SignatureScheme};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
-use xcr_wire::rpc_key_rotation::{EscapeKeyRegistrationWire, KeyRotationWire};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc_key_rotation::{EscapeKeyRegistrationWire, KeyRotationWire};
 
 use crate::legacy_policy::touch_owner_liveness;
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};

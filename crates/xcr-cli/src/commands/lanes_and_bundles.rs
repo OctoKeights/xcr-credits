@@ -36,7 +36,7 @@
 
 use xcr_cli::{cli_execute_bundle, cli_lane_advance, cli_parallel_lane_pay};
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::commands::polls_and_deposit_filter::explain_deposit_filter_refusal;

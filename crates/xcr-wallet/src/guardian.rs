@@ -51,7 +51,7 @@ use std::time::Duration;
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::Signature;
-use xcr_net::{GuardianRegistrationWire, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{GuardianRegistrationWire, NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::FileLeafStore;
 use xcr_sdk::guardian_keys::{DeviceGuardianKey, GuardianRecord, sign_guardian_registration};
 use xcr_types::Address;

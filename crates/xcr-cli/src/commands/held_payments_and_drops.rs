@@ -39,7 +39,7 @@ use xcr_cli::{
     cli_held_payment_claim, cli_held_payment_create,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::{CliOpts, fail};

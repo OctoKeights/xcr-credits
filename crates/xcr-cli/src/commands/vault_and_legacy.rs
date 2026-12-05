@@ -34,7 +34,7 @@
 
 //! Safety vault and legacy (inheritance) commands.
 
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::{CliOpts, fail};

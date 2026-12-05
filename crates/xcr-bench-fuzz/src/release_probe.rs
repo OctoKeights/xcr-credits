@@ -7,7 +7,7 @@ use xcr_crypto::{
     EdwardsPoint, HandshakeAuth, HandshakeInit, HandshakeResp, InitiatorHandshake, Keypair,
     PeerIdentity, Scalar, SessionCipher, Signature, SignatureScheme, HANDSHAKE_VERSION,
 };
-use xcr_net::{
+use xcr_net_link::{
     ChannelTag, NodeRpcRequest, NodeRpcResponse, P2pHandshakePacket, P2pMessage, QuicPacket,
     WireFrame,
 };

@@ -39,7 +39,7 @@
 use std::net::SocketAddr;
 use std::path::Path;
 
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::{Address, Amount, Hash32};
 
 use crate::deposit_filter::{

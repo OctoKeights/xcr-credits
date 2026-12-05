@@ -55,7 +55,7 @@ use std::time::{Duration, Instant};
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::domain_hash;
-use xcr_net::{MAX_PQ_NULLIFIER_QUERY, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{MAX_PQ_NULLIFIER_QUERY, NodeRpcRequest, NodeRpcResponse};
 use xcr_stark::pool::{
     EncryptedNote, FullViewingKey, IncomingViewingKey, LegacySweepKey, Note, NoteTree, SpendingKey,
     create_note, digest_bytes, digest_from_bytes, nullifier,
@@ -480,7 +480,7 @@ pub(crate) fn submit(node_addr: SocketAddr, tx: &PoolTx) -> io::Result<NodeRpcRe
 /// Where a pool spend stands, as a node reports it (`GetPoolSpendStatus`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PoolSpendState {
-    /// One of the `xcr_net::POOL_SPEND_*` values.
+    /// One of the `xcr_net_link::POOL_SPEND_*` values.
     pub state: u8,
     /// The epoch the spend was certified or settled in.
     pub epoch: u64,
@@ -492,11 +492,11 @@ impl PoolSpendState {
     /// The state's name, for people.
     pub fn label(&self) -> &'static str {
         match self.state {
-            xcr_net::POOL_SPEND_VOTING => "voting",
-            xcr_net::POOL_SPEND_FINAL => "final",
-            xcr_net::POOL_SPEND_SETTLED => "settled",
-            xcr_net::POOL_SPEND_FROZEN => "frozen",
-            xcr_net::POOL_SPEND_REFUSED => "refused",
+            xcr_net_link::POOL_SPEND_VOTING => "voting",
+            xcr_net_link::POOL_SPEND_FINAL => "final",
+            xcr_net_link::POOL_SPEND_SETTLED => "settled",
+            xcr_net_link::POOL_SPEND_FROZEN => "frozen",
+            xcr_net_link::POOL_SPEND_REFUSED => "refused",
             _ => "unknown",
         }
     }
@@ -540,8 +540,8 @@ pub fn wait_pool_spend_settled(
     loop {
         let status = cli_pool_spend_status(tx_id, node_addr)?;
         match status.state {
-            xcr_net::POOL_SPEND_SETTLED => return Ok(status),
-            xcr_net::POOL_SPEND_FROZEN | xcr_net::POOL_SPEND_REFUSED => {
+            xcr_net_link::POOL_SPEND_SETTLED => return Ok(status),
+            xcr_net_link::POOL_SPEND_FROZEN | xcr_net_link::POOL_SPEND_REFUSED => {
                 return Err(bad(format!("pool spend {tx_id} was {}", status.label())));
             }
             _ if started.elapsed() >= timeout => {
@@ -595,7 +595,7 @@ pub fn cli_pool_received(
     let status = cli_pool_spend_status(tx_id, node_addr)?;
     let paid = matches!(
         status.state,
-        xcr_net::POOL_SPEND_FINAL | xcr_net::POOL_SPEND_SETTLED
+        xcr_net_link::POOL_SPEND_FINAL | xcr_net_link::POOL_SPEND_SETTLED
     )
     .then(|| {
         notes_received(&key.incoming_viewing_key(), &status.notes)

@@ -35,7 +35,7 @@
 //! The OpenCL worker process and the protocol the node speaks to it.
 //!
 //! Vendor OpenCL drivers compile and run kernels in native code that this project cannot check.
-//! So `xcr-node` never loads them: it starts a copy of itself as `xcr-node gpu-worker` and talks
+//! So `xcr-headless-node` never loads them: it starts a copy of itself as `xcr-headless-node gpu-worker` and talks
 //! to it over the worker's standard input and output. The worker is given only what one search
 //! needs (a 32-byte context hash, a nonce range and a difficulty) and answers with at most one
 //! nonce. It never sees a key, a wallet, the node's data folder or its environment, and whatever
@@ -56,7 +56,7 @@
 
 use std::io::{self, Read, Write};
 
-/// The `xcr-node` command that runs this worker.
+/// The `xcr-headless-node` command that runs this worker.
 pub const WORKER_COMMAND: &str = "gpu-worker";
 
 /// The protocol version. The node refuses a worker that announces another one.
@@ -291,7 +291,7 @@ pub fn serve(
     Ok(())
 }
 
-/// `xcr-node gpu-worker`: lowers what this process may do, loads OpenCL, and serves the node on
+/// `xcr-headless-node gpu-worker`: lowers what this process may do, loads OpenCL, and serves the node on
 /// standard input and output. Returns the exit code.
 ///
 /// On Linux the worker first sets `PR_SET_NO_NEW_PRIVS` (nothing it runs can gain privileges),

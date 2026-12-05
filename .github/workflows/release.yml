@@ -58,7 +58,7 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_ARCH" = ARM64 ]; then
-            cargo test -p xcr-node
+            cargo test -p xcr-node-engine
           else
             cargo test --workspace --lib
           fi
@@ -82,8 +82,8 @@ jobs:
         run: |
           set -eu
           cd "$RUNNER_TEMP/repro/dist"
-          for f in credits-$GITHUB_REF_NAME-linux-x86_64.tar.gz xcr-node-linux-x86_64.tar.gz \
-              xcr-node-linux-aarch64.tar.gz windows-x86_64/xcr-node.exe windows-x86_64/xcr-cli.exe \
+          for f in credits-$GITHUB_REF_NAME-linux-x86_64.tar.gz xcr-headless-node-linux-x86_64.tar.gz \
+              xcr-headless-node-linux-aarch64.tar.gz windows-x86_64/xcr-headless-node.exe windows-x86_64/xcr-cli.exe \
               windows-x86_64/xcr-release-verify.exe linux-x86_64/xcr-release-verify \
               linux-aarch64/xcr-release-verify; do
             [ -s "$f" ] || { echo "::error::the build has no $f"; exit 1; }
@@ -133,7 +133,7 @@ jobs:
           set -eu
           d="dist/${{ matrix.dir }}"
           chmod +x "$d"/* 2>/dev/null || true
-          "$d/xcr-node${{ matrix.ext }}" --version
+          "$d/xcr-headless-node${{ matrix.ext }}" --version
           "$d/xcr-cli${{ matrix.ext }}" --version
           "$d/xcr-release-verify${{ matrix.ext }}" --print-authority
 
@@ -200,7 +200,7 @@ jobs:
           signing-account-name: ${{ vars.ARTIFACT_SIGNING_ACCOUNT }}
           certificate-profile-name: ${{ vars.ARTIFACT_SIGNING_PROFILE }}
           files: |
-            ${{ github.workspace }}\bin\xcr-node.exe
+            ${{ github.workspace }}\bin\xcr-headless-node.exe
             ${{ github.workspace }}\bin\xcr-cli.exe
             ${{ github.workspace }}\bin\xcr-release-verify.exe
           file-digest: SHA256
@@ -216,7 +216,7 @@ jobs:
         if: steps.config.outputs.sign == 'true'
         shell: pwsh
         run: |
-          foreach ($f in 'bin\xcr-node.exe', 'bin\xcr-cli.exe', 'bin\xcr-release-verify.exe') {
+          foreach ($f in 'bin\xcr-headless-node.exe', 'bin\xcr-cli.exe', 'bin\xcr-release-verify.exe') {
             $sig = Get-AuthenticodeSignature $f
             if ($sig.Status -ne 'Valid') { throw "$f is not validly signed: $($sig.Status) $($sig.StatusMessage)" }
             if (-not $sig.TimeStamperCertificate) { throw "$f has no timestamp" }
@@ -228,7 +228,7 @@ jobs:
         shell: bash
         run: |
           set -eu
-          for exe in xcr-node.exe xcr-cli.exe xcr-release-verify.exe; do
+          for exe in xcr-headless-node.exe xcr-cli.exe xcr-release-verify.exe; do
             got="$(python contrib/repro/strip-authenticode.py "bin/$exe" | cut -d' ' -f1)"
             want="$(awk -v p="windows-x86_64/$exe" '$2 == p { print $1 }' dist/SHA256SUMS)"
             [ -n "$want" ] && [ "$got" = "$want" ] ||
@@ -273,13 +273,13 @@ jobs:
           set -euo pipefail
           mkdir -p release
           # The Linux archives exactly as the reproducible build made them.
-          cp "dist/credits-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" dist/xcr-node-linux-x86_64.tar.gz \
-            dist/xcr-node-linux-aarch64.tar.gz release/
+          cp "dist/credits-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" dist/xcr-headless-node-linux-x86_64.tar.gz \
+            dist/xcr-headless-node-linux-aarch64.tar.gz release/
           # The Windows archive holds the signed executables, packed the same deterministic way
           # (contrib/repro/build-inside.sh), so only the signatures differ from a builder's.
           STAGE="credits-${GITHUB_REF_NAME}-windows-x86_64"
           mkdir -p "pack/$STAGE"
-          install -m 0755 signed/xcr-node.exe signed/xcr-cli.exe "pack/$STAGE/"
+          install -m 0755 signed/xcr-headless-node.exe signed/xcr-cli.exe "pack/$STAGE/"
           install -m 0644 README.md TRADEMARK.md BUILD_NUMBER LICENSE "pack/$STAGE/"
           git archive --format=tar HEAD docs | tar -xf - -C "pack/$STAGE"
           tar --sort=name --mtime="@$(git log -1 --format=%ct)" --owner=0 --group=0 --numeric-owner \

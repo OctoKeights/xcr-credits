@@ -37,7 +37,7 @@ You may use the Credits Marks without prior written approval in any of the follo
 To protect users against impersonation, tampered installers, and altered monetary rules, you **must remove all Credits Marks and rebrand completely** if you do any of the following:
 
 1. **Launch an Alternative Network or Ledger Fork:** Any network operating with a different genesis state, chain ID, issuance schedule, premine, fee split, or consensus rule set must adopt a distinct project name, ticker, handle suffix, and visual logo.
-2. **Distribute Modified Binaries:** Any modified build of `xcr-node`, `xcr-desktop`, `xcr-cli`, `xcr-gateway`, or mobile clients—including builds with altered update-signing keys, modified default RPC/peer endpoints, or added fees—must ship under a distinct application name and icon.
+2. **Distribute Modified Binaries:** Any modified build of `xcr-headless-node`, `xcr-desktop`, `xcr-cli`, `xcr-gateway`, or mobile clients—including builds with altered update-signing keys, modified default RPC/peer endpoints, or added fees—must ship under a distinct application name and icon.
 3. **Impersonate Official Channels:** Third-party websites, repositories, social accounts, app-store listings, or binary installers may never present themselves as official Credits release channels.
 
 ---

@@ -446,7 +446,7 @@ pub fn cli_release_verify_manifest(
 }
 
 /// Verifies a signed `NodeReleaseManifest` (`XCR_NODE_RELEASE_V1`, requiring BOTH Curve25519 Schnorr
-/// AND FIPS 204 ML-DSA-65 hybrid signatures) and optionally verifies a local `xcr-node` binary.
+/// AND FIPS 204 ML-DSA-65 hybrid signatures) and optionally verifies a local `xcr-headless-node` binary.
 pub fn cli_node_release_verify_manifest(
     manifest_path: &Path,
     binary_path: Option<&Path>,

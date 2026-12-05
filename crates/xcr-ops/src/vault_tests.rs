@@ -44,8 +44,8 @@ use xcr_contracts::legacy_and_vault::{
 };
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
-use xcr_wire::rpc_vault_and_legacy::{VaultCancelWire, VaultDepositWire, VaultQueueWire};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc_vault_and_legacy::{VaultCancelWire, VaultDepositWire, VaultQueueWire};
 
 use crate::legacy_policy::execute_at_epoch;
 use crate::vault::settle_matured;

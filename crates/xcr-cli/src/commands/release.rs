@@ -325,7 +325,7 @@ fn binaries_to_sign(target: &str, default_binary: &Path) -> Vec<PathBuf> {
 /// The release suite must pass on a binary before its bytes are signed.
 fn release_suite_must_pass(binary: &Path) -> Result<(), String> {
     let mut command = Command::new(binary);
-    // The same short list the node's trial uses (`xcr-node` `self_update::trial`). The signing
+    // The same short list the node's trial uses (`xcr-headless-node` `self_update::trial`). The signing
     // tool does not link the node.
     command.env_clear();
     for key in [
@@ -459,7 +459,7 @@ pub(crate) fn cmd_node_release_seed(opts: &CliOpts) {
     } = opts.clone();
     let Some(mpath) = manifest_path else {
         fail(
-            "pass `--manifest <XCR_NODE_RELEASE_V1 file>` and `--bundle <xcr-node binary>`, or `--manifest` with a build signal or a replacement release policy alone",
+            "pass `--manifest <XCR_NODE_RELEASE_V1 file>` and `--bundle <xcr-headless-node binary>`, or `--manifest` with a build signal or a replacement release policy alone",
         );
     };
     let targets: Vec<SocketAddr> = if node_list.is_empty() {

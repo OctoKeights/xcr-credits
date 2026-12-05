@@ -52,8 +52,8 @@ use xcr_cli::{
     cli_generate_htlc_secret, cli_get_balance, cli_get_status, cli_htlc_list, cli_htlc_lock,
     cli_init_wallet, cli_shutdown_daemon,
 };
-use xcr_net::NodeRpcResponse;
-use xcr_node::{MeshPeerConfig, run_mesh_peer};
+use xcr_net_link::NodeRpcResponse;
+use xcr_node_engine::{MeshPeerConfig, run_mesh_peer};
 use xcr_types::{Amount, Hash32};
 
 const ENV_DIR: &str = "XCR_TEST_ORDER_MESH_DATADIR";
@@ -162,10 +162,10 @@ fn is_accepted(resp: &NodeRpcResponse) -> bool {
 #[test]
 fn two_conflicting_operations_sent_to_two_nodes_end_the_same_way_everywhere() {
     // The wallet signs for the network the peers run: a node refuses anything signed for another.
-    xcr_cli::set_cli_network(xcr_node::NetworkProfile::TestnetBeta);
+    xcr_cli::set_cli_network(xcr_node_engine::NetworkProfile::TestnetBeta);
     if let Ok(dir) = env::var(ENV_DIR) {
         run_mesh_peer(MeshPeerConfig {
-            network: xcr_node::NetworkProfile::TestnetBeta,
+            network: xcr_node_engine::NetworkProfile::TestnetBeta,
             bind_addr: "127.0.0.1:0".parse().unwrap(),
             data_dir: PathBuf::from(dir),
             seed_peers: env::var(ENV_SEED)

@@ -56,7 +56,7 @@ use xcr_consensus::{MAX_GENESIS_CHAIN_HEADERS, MIN_GENESIS_CHAIN_HEADERS};
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::{StealthMetaAddress, os_random_16, os_random_32};
-use xcr_net::{
+use xcr_net_link::{
     FinalizedLegacyEntryWire, HeartbeatPingWire, LegacyCancelClaimWire, LegacyOwnerStatusWire,
     LegacySetPolicyWire, LegacyStatusQueryWire, NodeRpcRequest, NodeRpcResponse, VaultCancelWire,
     VaultDepositWire, VaultInfoWire, VaultQueueWire,

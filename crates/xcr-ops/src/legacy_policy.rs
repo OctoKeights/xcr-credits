@@ -38,7 +38,7 @@
 //! owner's, and a free check-in ([`heartbeat`]), marks them alive. Once the plan's inactivity
 //! window passes, the seal starts a grace countdown ([`begin_claim`]) that the owner or their
 //! guardian may veto ([`cancel_claim`]); when it ends the node pays the estate out
-//! (`xcr_node::vault_and_legacy`, which also writes the heirs' stealth announcements). Nobody
+//! (`xcr_node_engine::vault_and_legacy`, which also writes the heirs' stealth announcements). Nobody
 //! but the owner learns whether a living account has a plan ([`own_status`]); finalized plans
 //! are public ([`finalized_legacies`]).
 //!
@@ -53,8 +53,8 @@ use xcr_contracts::legacy_and_vault::{
 use xcr_crypto::domain_hash;
 use xcr_state::{LedgerState, StoredLegacyState, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, EpochId, Hash32};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
-use xcr_wire::rpc_vault_and_legacy::{
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc_vault_and_legacy::{
     FinalizedLegacyEntryWire, HeartbeatPingWire, LegacyCancelClaimWire, LegacyOwnerStatusWire,
     LegacySetPolicyWire, LegacyStatusQueryWire, MAX_FINALIZED_LEGACY_PAGE,
     MAX_FINALIZED_LEGACY_PAGE_BYTES,

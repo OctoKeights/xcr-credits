@@ -56,8 +56,8 @@ use std::time::{Duration, Instant};
 
 use xcr_cli::WalletFile;
 use xcr_cli::{cli_init_wallet, cli_shutdown_daemon};
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, rpc_call};
-use xcr_node::run_node_daemon;
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, rpc_call};
+use xcr_node_engine::run_node_daemon;
 use xcr_types::{Address, MIN_BASE_FEE_BITS};
 
 const CHILD_DAEMON_ENV: &str = "XCR_TEST_MILESTONE_PLEDGES_DAEMON_DATADIR";

@@ -44,7 +44,7 @@ use xcr_contracts::restricted_keys::{
 };
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::restricted_keys::TRADE_KEY_NEEDS_LIMITS;
 use crate::{Ctx, Outcome, charge_split};

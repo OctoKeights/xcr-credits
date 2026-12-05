@@ -1,0 +1,18 @@
+[package]
+name = "xcr-net-operator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "The network's rate regulator: epoch difficulty, seal judgment, the emission schedule, and the check that a new binary still follows it."
+
+[dependencies]
+xcr-types = { path = "../xcr-types" }
+xcr-crypto = { path = "../xcr-crypto" }
+xcr-ponc = { path = "../xcr-ponc" }
+xcr-consensus = { path = "../xcr-consensus" }
+xcr-net-protocol = { path = "../xcr-net-protocol" }
+
+[lints]
+workspace = true

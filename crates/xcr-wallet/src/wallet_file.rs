@@ -44,7 +44,7 @@ use std::{fs, io};
 
 use crate::node_rpc::rpc_call;
 use xcr_consensus::NetworkProfile;
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::{
     ActivityEntry, EncryptedActivityLog, OpenedWallet, SlotRole, ZeroizingPassphrase,
     ZeroizingSeed, is_encrypted_wallet_bytes, is_paired_wallet_bytes, keystore_needs_upgrade,
@@ -352,7 +352,7 @@ pub fn cli_chain() -> xcr_types::ChainDomain {
 }
 
 /// The node a wallet at `wallet_path` talks to on this run's network, from its own list of nodes
-/// saved beside the wallet (`peers-<network>.txt`, [`xcr_net::PeerBook`]). The network's
+/// saved beside the wallet (`peers-<network>.txt`, [`xcr_net_link::PeerBook`]). The network's
 /// built-in seeds only introduce the wallet to other nodes; they answer requests only while the
 /// wallet knows nothing else.
 pub fn cli_wallet_node(wallet_path: &Path) -> SocketAddr {
@@ -367,7 +367,7 @@ pub fn cli_wallet_node(wallet_path: &Path) -> SocketAddr {
         .filter(|d| !d.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
     let file = dir.join(format!("peers-{}.txt", network_file_name(network)));
-    let mut book = xcr_net::PeerBook::open(Some(file), &seeds);
+    let mut book = xcr_net_link::PeerBook::open(Some(file), &seeds);
     if book.needs_introductions() {
         book.introduce_over_rpc(Duration::from_secs(2));
     }

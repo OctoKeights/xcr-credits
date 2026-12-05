@@ -79,7 +79,7 @@ first place.
 | **Outside reviewer** | Someone with no commit access, chosen per release | Reviews rules-layer changes before a release that contains them ships (§7). |
 | **Builder** | At least three people on separate machines | Rebuild each node and desktop release from source and publish the hashes they get (§7). |
 | **Contributor** | Anyone | Opens issues, proposals and pull requests from their own fork. |
-| **Node operator** | Anyone running `xcr-node` | Decides whether to run an updated version, and signals for or against a rule change with compute. |
+| **Node operator** | Anyone running `xcr-headless-node` | Decides whether to run an updated version, and signals for or against a rule change with compute. |
 
 The founder, the core maintainers, and the trusted community representatives steer the project together. No one has all the answers. Every contribution counts, however small.
 
@@ -160,9 +160,9 @@ The pull request template in `.github/` asks for each of these.
 ### Extra rules for the rules layer
 
 A change to a rules-layer crate (`xcr-types`, `xcr-codec`, `xcr-crypto`, `xcr-os-rng`,
-`xcr-ponc`, `xcr-zk`, `xcr-stark`, `xcr-consensus`, `xcr-contracts`, `xcr-wire`, `xcr-kernel`),
+`xcr-ponc`, `xcr-zk`, `xcr-stark`, `xcr-consensus`, `xcr-contracts`, `xcr-net-protocol`, `xcr-net-operator`),
 to a vector file, to the state root (`xcr-state`) or to how a node applies a seal
-(`xcr-node`) also needs:
+(`xcr-headless-node`) also needs:
 
 - an accepted proposal, if it changes what nodes compute (§3);
 - a new `RuleSchedule` entry rather than an edit to an existing rule ([UPGRADES.md](UPGRADES.md)

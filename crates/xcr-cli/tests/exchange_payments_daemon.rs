@@ -53,8 +53,8 @@ use xcr_cli::{
     cli_list_tokens, cli_order_book, cli_place_order_with_seed, cli_run_bundle_steps_with_seed,
     cli_send_token_with_seed, cli_shutdown_daemon,
 };
-use xcr_net::NodeRpcResponse;
-use xcr_node::run_node_daemon;
+use xcr_net_link::NodeRpcResponse;
+use xcr_node_engine::run_node_daemon;
 use xcr_sdk::{BookLevel, BundleStep, DraftToken, StepKind, TokenIssue, check_bundle, draft_step};
 use xcr_types::{Amount, Hash32, MIN_BASE_FEE_BITS};
 

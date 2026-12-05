@@ -43,7 +43,7 @@ use xcr_cli::{
     cli_split_shamir_backup,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 
 use crate::{CliOpts, fail};
 

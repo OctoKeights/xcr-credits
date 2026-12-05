@@ -12,14 +12,14 @@ xcr-types = { path = "../xcr-types" }
 xcr-crypto = { path = "../xcr-crypto" }
 xcr-zk = { path = "../xcr-zk" }
 xcr-consensus = { path = "../xcr-consensus" }
-xcr-net = { path = "../xcr-net" }
+xcr-net-link = { path = "../xcr-net-link" }
 xcr-ponc = { path = "../xcr-ponc" }
 xcr-sdk = { path = "../xcr-sdk" }
 xcr-wallet = { path = "../xcr-wallet" }
 xcr-stark = { path = "../xcr-stark" }
 
 [dev-dependencies]
-xcr-node = { path = "../xcr-node" }
+xcr-node-engine = { path = "../xcr-node-engine" }
 xcr-storage = { path = "../xcr-storage" }
 
 [lints]

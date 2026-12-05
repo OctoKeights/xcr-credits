@@ -39,7 +39,7 @@ use xcr_cli::{
     cli_pool_liquidity, cli_submit_price_report,
 };
 use xcr_crypto::domain_hash;
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::commands::polls_and_deposit_filter::explain_deposit_filter_refusal;

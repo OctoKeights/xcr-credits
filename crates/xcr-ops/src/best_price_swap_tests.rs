@@ -41,7 +41,7 @@ use xcr_contracts::liquidity_pools::{pool_swap_out, sign_best_price_swap, sign_p
 use xcr_contracts::tokens::TokenIssue;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Ctx, Outcome, charge_split};
 

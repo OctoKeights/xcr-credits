@@ -49,8 +49,8 @@ use xcr_cli::pq_wallet::{
     cli_pool_shield, cli_pool_submit, cli_pool_unshield, wait_receipt_settled,
 };
 use xcr_cli::{cli_get_balance, cli_init_wallet, cli_shutdown_daemon};
-use xcr_net::NodeRpcResponse;
-use xcr_node::run_node_daemon;
+use xcr_net_link::NodeRpcResponse;
+use xcr_node_engine::run_node_daemon;
 use xcr_types::Amount;
 
 const CHILD_DAEMON_ENV: &str = "XCR_TEST_PQ_POOL_DAEMON_DATADIR";
@@ -186,7 +186,7 @@ fn quantum_safe_pool_on_a_real_daemon() {
         assert!(
             matches!(
                 status.state,
-                xcr_net::POOL_SPEND_FINAL | xcr_net::POOL_SPEND_SETTLED
+                xcr_net_link::POOL_SPEND_FINAL | xcr_net_link::POOL_SPEND_SETTLED
             ),
             "{status:?}"
         );

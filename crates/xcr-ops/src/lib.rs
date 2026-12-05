@@ -93,7 +93,7 @@ use xcr_consensus::{
 };
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, FeeSplit, Hash32};
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
 
 /// What an operation may know besides the request and the ledger, computed once per request.
 #[derive(Clone, Copy, Debug)]

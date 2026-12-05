@@ -53,7 +53,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use xcr_consensus::{NetworkProfile, RuleSchedule};
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_stark::pool_tx::SHIELDED_ADDRESS_PREFIX;
 use xcr_types::{Amount, EpochId, Hash32};
 

@@ -37,7 +37,7 @@
 #   Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/xcr-org/xcr-core/<tag>/scripts/install.ps1 -OutFile install.ps1
 #   $env:XCR_VERSION = "<tag>"; powershell -ExecutionPolicy Bypass -File .\install.ps1
 #
-# Installs xcr-node and xcr-cli from an updated version of xcr-core: the newest updated version on a channel
+# Installs xcr-headless-node and xcr-cli from an updated version of xcr-core: the newest updated version on a channel
 # ($env:XCR_CHANNEL, default testnet), or the updated version named in $env:XCR_VERSION (a tag).
 #
 # What it checks. Each updated version has a signed archive manifest (XCR_ARCHIVES_V1): every archive's
@@ -181,10 +181,10 @@ try {
 
     New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
     & tar.exe -xzf $ArchivePath -C $TmpDir
-    if (-not (Test-Path (Join-Path (Join-Path $TmpDir $Stage) "xcr-node.exe"))) {
-        throw "$Archive has no $Stage\xcr-node.exe; nothing was installed."
+    if (-not (Test-Path (Join-Path (Join-Path $TmpDir $Stage) "xcr-headless-node.exe"))) {
+        throw "$Archive has no $Stage\xcr-headless-node.exe; nothing was installed."
     }
-    foreach ($bin in @("xcr-node.exe", "xcr-cli.exe")) {
+    foreach ($bin in @("xcr-headless-node.exe", "xcr-cli.exe")) {
         $SrcBin = Join-Path (Join-Path $TmpDir $Stage) $bin
         if (Test-Path $SrcBin) {
             Copy-Item -Force $SrcBin (Join-Path $InstallDir $bin)
@@ -205,10 +205,10 @@ try {
     Write-Host "     xcr-cli release-verify --manifest credits-archives.manifest"
     Write-Host ""
     Write-Host "  2. Join the Live Global Public Testnet (solo PoNC rewards every 60s):"
-    Write-Host "     xcr-node peer --testnet --bind 0.0.0.0:9501 --data-dir .\my-testnet-node"
+    Write-Host "     xcr-headless-node peer --testnet --bind 0.0.0.0:9501 --data-dir .\my-testnet-node"
     Write-Host ""
     Write-Host "  3. Pre-join the 2027-01-01T00:00:00Z Mainnet Live Standby Mesh:"
-    Write-Host "     xcr-node peer --mainnet --bind 0.0.0.0:9500 --data-dir .\my-mainnet-node"
+    Write-Host "     xcr-headless-node peer --mainnet --bind 0.0.0.0:9500 --data-dir .\my-mainnet-node"
     Write-Host "=========================================================================="
 } finally {
     Remove-Item -Recurse -Force $TmpDir -ErrorAction SilentlyContinue

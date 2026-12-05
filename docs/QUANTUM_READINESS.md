@@ -43,7 +43,7 @@ which transaction.
 | Component | Location | Primitive | Quantum status |
 |---|---|---|---|
 | Account signatures | `xcr-crypto/src/hybrid.rs` | Hybrid Schnorr + ML-DSA-65 (`HybridSchnorr25519MlDsa65`, enforcing `EdwardsPoint::is_prime_order()` on key bundles); mainnet accepts only hybrid and hybrid-multisig accounts | Quantum-resistant (item 6). The classical `PocketSchnorr25519` and `Ed25519` schemes remain for legacy testnet keys only |
-| Vault guardian keys (`WotsPlusMerkle`) | `xcr-crypto`, `xcr-contracts`, `xcr-sdk`, `xcr-node` | WOTS+ / Merkle (hash-based), 1,024 signatures per key; registered on the network by the hybrid account key | Quantum-resistant. Key reuse **fixed** (§3.1); fresh keys for restored wallets (item 12) |
+| Vault guardian keys (`WotsPlusMerkle`) | `xcr-crypto`, `xcr-contracts`, `xcr-sdk`, `xcr-headless-node` | WOTS+ / Merkle (hash-based), 1,024 signatures per key; registered on the network by the hybrid account key | Quantum-resistant. Key reuse **fixed** (§3.1); fresh keys for restored wallets (item 12) |
 | P2P transport handshake | `xcr-crypto/src/aead.rs` | 4x X25519 plus ML-KEM-768; both peers prove a hybrid (Schnorr + ML-DSA-65) identity over the whole transcript (handshake version 2, §6.4) | Quantum-resistant (item 8) |
 | Session encryption | `xcr-crypto/src/chacha20poly1305.rs` | ChaCha20-Poly1305 (RFC 8439) with 256-bit keys | Safe (Grover only: 128-bit post-quantum security) |
 | Stealth addresses | `xcr-crypto` | X25519 plus ML-KEM-768, hybrid claim signature (`address/private:`) | Quantum-resistant (item 9). Outputs become linkable once claimed |
@@ -55,7 +55,7 @@ which transaction.
 | SHA-3 / SHAKE (building block for ML-DSA and ML-KEM) | `xcr-crypto/src/keccak.rs` | FIPS 202 Keccak-f[1600] | Safe (Grover only). Passes every NIST CAVP vector (§9, item 4) |
 | ML-DSA-65 signatures (for hybrid accounts) | `xcr-crypto/src/ml_dsa.rs` | FIPS 204 module lattices | Quantum-safe. Passes every applicable NIST ACVP vector (§9, item 5). Used by every hybrid account, validator vote and multisig member |
 | ML-KEM-768 key exchange | `xcr-crypto/src/ml_kem.rs` | FIPS 203 module lattices | Quantum-safe. Passes every NIST ACVP vector (item 8). Used by the transport, stealth addresses, pool notes and Heartbeat Legacy Split personal notes |
-| Desktop & P2P node release signing (`XCR_UPDATE_V1` V3 & `XCR_NODE_RELEASE_V1`) | `xcr-release`, `xcr-node/src/self_update.rs`, `xcr-desktop/src/updater.rs` | V3 Hybrid Schnorr + ML-DSA-65 (and optional `k`-of-`n` `HybridMultisig`) alongside Curve25519 Schnorr + `32 KiB` chunk Merkle trees | Implemented across `xcr-release`, `xcr-node` and `xcr-desktop` (item 15); the hybrid release key (`OFFICIAL_RELEASE_AUTHORITY_KEY_HEX`) is not yet pinned |
+| Desktop & P2P node release signing (`XCR_UPDATE_V1` V3 & `XCR_NODE_RELEASE_V1`) | `xcr-release`, `xcr-node-engine/src/self_update.rs`, `xcr-desktop/src/updater.rs` | V3 Hybrid Schnorr + ML-DSA-65 (and optional `k`-of-`n` `HybridMultisig`) alongside Curve25519 Schnorr + `32 KiB` chunk Merkle trees | Implemented across `xcr-release`, `xcr-headless-node` and `xcr-desktop` (item 15); the hybrid release key (`OFFICIAL_RELEASE_AUTHORITY_KEY_HEX`) is not yet pinned |
 
 ---
 
@@ -426,7 +426,7 @@ advance, and still favours those doing more work. Rewards stay with every miner.
     result, and still can't finish a handshake as another node (no ML-DSA signature) or read
     a session (no ML-KEM secret).
   - **A session only after proof.** The responder keeps a new handshake in a small table
-    (`xcr-net/src/handshake.rs`: one per source address, 8 per IP address, 1,024 in all,
+    (`xcr-net-link/src/handshake.rs`: one per source address, 8 per IP address, 1,024 in all,
     3 seconds each) and gives the peer a session, and a place among authenticated peers,
     only once flight 3 has verified. Flight 3 is accepted once.
   - **Cheap until then.** Flight 1 costs the responder one ML-KEM encapsulation and two X25519
@@ -1067,7 +1067,7 @@ verifier, the base of the quantum-safe shielded pool (§6.7).
     pool's notes and balance are part of the state root and the locked-supply total. Replay
     and compaction rebuild the pool exactly; the compaction test fails if the pool's
     compaction block is switched off.
-  - **Node** (the rules in `xcr-ops/src/pq_pool.rs`, run by `xcr-node/src/pq_pool.rs`): it checks the fee, the anchor, the nullifiers (new
+  - **Node** (the rules in `xcr-ops/src/pq_pool.rs`, run by `xcr-node-engine/src/pq_pool.rs`): it checks the fee, the anchor, the nullifiers (new
     and distinct), the deposit signature and balance, that the withdrawal Pocket exists, and
     the turnstile. Then it verifies the proof and writes the record.
   - **Pool conservation in every build (E18, 2026-12-04):** the node's check that the new pool

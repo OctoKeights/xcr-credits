@@ -1,0 +1,44 @@
+[package]
+name = "xcr-node-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "The node engine: ledger, payments, contracts, epoch seals, the node's own wallet, and the headless server program."
+autobins = false
+
+[dependencies]
+xcr-types = { path = "../xcr-types" }
+xcr-codec = { path = "../xcr-codec" }
+xcr-os-rng = { path = "../xcr-os-rng" }
+xcr-crypto = { path = "../xcr-crypto" }
+xcr-ponc = { path = "../xcr-ponc" }
+xcr-zk = { path = "../xcr-zk" }
+xcr-consensus = { path = "../xcr-consensus" }
+xcr-net-link = { path = "../xcr-net-link" }
+xcr-net-protocol = { path = "../xcr-net-protocol", features = ["release-suite"] }
+xcr-state = { path = "../xcr-state", features = ["release-suite"] }
+xcr-storage = { path = "../xcr-storage" }
+xcr-contracts = { path = "../xcr-contracts" }
+xcr-release = { path = "../xcr-release" }
+xcr-secrets = { path = "../xcr-secrets" }
+xcr-stark = { path = "../xcr-stark" }
+xcr-gpu-sys = { path = "../xcr-gpu-sys" }
+xcr-net-operator = { path = "../xcr-net-operator" }
+xcr-ops = { path = "../xcr-ops" }
+xcr-durable-fs = { path = "../xcr-durable-fs" }
+
+[dev-dependencies]
+xcr-sdk = { path = "../xcr-sdk" }
+
+[[bin]]
+name = "xcr-headless-node"
+path = "src/main.rs"
+
+[[example]]
+name = "genesis_simulation"
+test = true
+
+[lints]
+workspace = true

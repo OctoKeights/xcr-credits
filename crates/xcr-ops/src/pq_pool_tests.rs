@@ -43,7 +43,7 @@ use xcr_stark::pool::{NoteTree, SpendingKey, create_note, digest_bytes};
 use xcr_stark::pool_tx::{Deposit, PoolTx, build_pool_tx};
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Amount, ChainDomain, EpochId, Hash32, PocketState};
-use xcr_wire::rpc::NodeRpcResponse;
+use xcr_net_protocol::rpc::NodeRpcResponse;
 
 use crate::pq_pool::{notes, nullifier_status, transact};
 use crate::{Ctx, Outcome, charge_split};

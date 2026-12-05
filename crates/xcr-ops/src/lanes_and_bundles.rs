@@ -43,7 +43,7 @@ use xcr_contracts::lanes_and_bundles::{
 use xcr_contracts::order_book::LimitOrder;
 use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{Address, Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::NodeRpcRequest;
+use xcr_net_protocol::rpc::NodeRpcRequest;
 
 use crate::staged_ledger::StagedLedger;
 use crate::{Change, Ctx, Outcome, already_done, charge_split, reject};

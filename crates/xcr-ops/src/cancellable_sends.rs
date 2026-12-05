@@ -77,7 +77,7 @@ use xcr_state::{
     StoredCancellableSend, WalRecord,
 };
 use xcr_types::{Address, Amount, ChainDomain, Hash32};
-use xcr_wire::rpc::{MAX_CANCELLABLE_SENDS_REPLY, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc::{MAX_CANCELLABLE_SENDS_REPLY, NodeRpcRequest, NodeRpcResponse};
 
 use crate::{Change, Ctx, Outcome, charge_split, reject, unchanged};
 

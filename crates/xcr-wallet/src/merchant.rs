@@ -60,7 +60,7 @@ use xcr_crypto::{
     Scalar, StealthMetaAddress, StealthOutput, derive_stealth_output_with_memo_key, domain_hash,
     seal_stealth_memo,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::checkout::{http_request, http_request_limited, json_bool_field, json_string_field};
 use xcr_sdk::payment_receipts::{
     PaymentEvidence, PaymentReceipt, ReturnAddress, TravelRuleData, TravelRuleParty,

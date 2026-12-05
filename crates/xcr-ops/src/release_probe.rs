@@ -51,10 +51,10 @@ use xcr_state::{LedgerState, WalRecord};
 use xcr_types::{
     Address, Amount, ChainDomain, EpochId, Hash32, LegacySplitPolicy, PocketState,
 };
-use xcr_wire::rpc::{NodeRpcRequest, NodeRpcResponse};
-use xcr_wire::rpc_family_guardian::GuardianRegistrationWire;
-use xcr_wire::rpc_key_rotation::{EscapeKeyRegistrationWire, KeyRotationWire};
-use xcr_wire::rpc_vault_and_legacy::{
+use xcr_net_protocol::rpc::{NodeRpcRequest, NodeRpcResponse};
+use xcr_net_protocol::rpc_family_guardian::GuardianRegistrationWire;
+use xcr_net_protocol::rpc_key_rotation::{EscapeKeyRegistrationWire, KeyRotationWire};
+use xcr_net_protocol::rpc_vault_and_legacy::{
     HeartbeatPingWire, LegacySetPolicyWire, VaultCancelWire, VaultDepositWire, VaultQueueWire,
 };
 

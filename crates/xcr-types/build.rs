@@ -36,7 +36,7 @@
 //!
 //! Reads the sequential `BUILD_NUMBER` from the workspace root and resolves the 7-character
 //! lowercase Git commit SHA directly from `.git/` (or `XCR_GIT_SHA` / `GITHUB_SHA`), so every
-//! compiled artifact (`xcr-desktop`, `xcr-node`, `xcr-cli`, `xcr-gateway`) maps
+//! compiled artifact (`xcr-desktop`, `xcr-headless-node`, `xcr-cli`, `xcr-gateway`) maps
 //! deterministically to its exact source commit without external shell dependencies.
 
 use std::env;

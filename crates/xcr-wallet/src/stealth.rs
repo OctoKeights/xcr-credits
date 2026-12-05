@@ -46,7 +46,7 @@ use crate::node_rpc::rpc_call;
 use xcr_crypto::{
     Keypair, StealthKeypair, StealthOutput, open_legacy_stealth_memo_v1, open_stealth_memo,
 };
-use xcr_net::{NodeRpcRequest, NodeRpcResponse, StealthOutputRecordV2};
+use xcr_net_link::{NodeRpcRequest, NodeRpcResponse, StealthOutputRecordV2};
 use xcr_sdk::EncryptedActivityLog;
 use xcr_types::{Address, Amount};
 
@@ -130,7 +130,7 @@ pub(crate) fn scan_stealth_slice(
 pub(crate) fn fetch_stealth_outputs(
     node_addr: SocketAddr,
 ) -> io::Result<Vec<StealthOutputRecordV2>> {
-    match xcr_net::fetch_all_stealth_outputs(node_addr, Duration::from_millis(2_500)) {
+    match xcr_net_link::fetch_all_stealth_outputs(node_addr, Duration::from_millis(2_500)) {
         Ok(outputs) => Ok(outputs),
         Err(_) => {
             let NodeRpcResponse::StealthOutputs { outputs } = rpc_call(

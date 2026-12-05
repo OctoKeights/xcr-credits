@@ -34,7 +34,7 @@
 
 //! Quantum-safe shielded pool commands.
 
-use xcr_net::NodeRpcResponse;
+use xcr_net_link::NodeRpcResponse;
 use xcr_types::Amount;
 
 use crate::{CliOpts, fail};
@@ -196,7 +196,7 @@ pub(crate) fn cmd_pool_status(opts: &CliOpts) {
                 Some(bits) if bits > 0 => println!(
                     "Paid to this wallet: {}{}",
                     Amount::from_bits(bits).format_symbolic(),
-                    if status.state == xcr_net::POOL_SPEND_SETTLED {
+                    if status.state == xcr_net_link::POOL_SPEND_SETTLED {
                         ""
                     } else {
                         " (spendable after the next seal)"

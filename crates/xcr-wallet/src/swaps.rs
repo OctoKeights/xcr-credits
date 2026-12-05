@@ -58,7 +58,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use crate::node_rpc::rpc_call;
 use xcr_crypto::{Keypair, PublicKey, Signature, SignatureScheme, domain_hash};
-use xcr_net::{HtlcWireRecord, NodeRpcRequest, NodeRpcResponse};
+use xcr_net_link::{HtlcWireRecord, NodeRpcRequest, NodeRpcResponse};
 use xcr_sdk::{
     AtomicSwapOffer, CredScript, CredWitnessItem, compute_claim_commitment, decode_hex_32,
     encode_witness_stack, generate_htlc_secret, hex_decode_array, hex_encode, random_salt16,
@@ -78,10 +78,11 @@ pub const FIAT_OFFER_PREFIX: &str = "FIAT:";
 /// Endorsement schema recorded for a buyer after each completed fiat trade.
 pub const P2P_REPUTATION_SCHEMA: &str = "P2P-TRADE-OK-V1";
 
-/// Coins you can swap XCR with at launch: `(code, plain name)`. Bitcoin and Lightning.
+/// Coins you can swap XCR with at launch: `(code, plain name)`. Bitcoin, Litecoin and Lightning.
 pub const EXTERNAL_RAILS: &[(&str, &str)] = &[
     ("BTC", "Bitcoin"),
     ("LN-BTC", "Bitcoin Lightning"),
+    ("LTC", "Litecoin"),
 ];
 
 /// Ways to pay cash in a fiat trade: `(code, plain name)`.

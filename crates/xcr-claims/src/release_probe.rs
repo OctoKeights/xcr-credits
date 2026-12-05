@@ -211,7 +211,7 @@ fn check_lines() -> Result<String, String> {
     for (proof, good, bad) in [
         (
             "wiring",
-            "crates/xcr-node/src/lib.rs",
+            "crates/xcr-node-engine/src/lib.rs",
             "crates/a/src/lib.rs",
         ),
         (

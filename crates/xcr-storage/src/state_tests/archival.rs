@@ -413,7 +413,7 @@ fn the_spare_commitment_is_in_the_pocket_leaf() {
 }
 
 /// Catch-up sync carries contract records of at most 96 KiB
-/// (`xcr_net::p2p::MAX_SYNC_CONTRACT_RECORD_BYTES`); a large archive is split to fit.
+/// (`xcr_net_link::p2p::MAX_SYNC_CONTRACT_RECORD_BYTES`); a large archive is split to fit.
 #[test]
 fn a_large_archive_is_snapshotted_in_records_that_fit_a_sync_item() {
     let dir = temp_dir("large");
