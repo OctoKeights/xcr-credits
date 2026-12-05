@@ -60,6 +60,7 @@ pub use mesh_node::{
     is_gpu_zk_boost_enabled, local_gpu_zk_evals_per_sec, local_ponc_epoch_weight,
     local_ponc_hashrate_hps, register_gpu_zk_prover, run_mesh_peer,
     run_mesh_peer_with_reward_pubkey, set_aside_refused_data_folder, set_gpu_zk_boost_enabled,
+    PAY_TO_FILE, pay_to_bytes, pay_to_pubkey,
     set_ponc_miner_threads, start_gpu_worker,
 };
 pub use xcr_consensus::{NetworkProfile, ProtocolRules, RuleSchedule};

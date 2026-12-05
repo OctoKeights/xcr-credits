@@ -248,7 +248,7 @@ fn wait_for_agreement(nodes: &[SocketAddr], expected_txs: u64) -> Hash32 {
 #[test]
 fn four_process_encrypted_p2p_mesh_quorum_and_late_joiner_sync() {
     // The peers here run the practice network's profile, so the CLI uses the wallets' keys
-    // for it (as each peer does for its miner.wallet).
+    // for it (as each peer does for its node.wallet).
     xcr_cli::set_cli_network(xcr_consensus::NetworkProfile::TestnetBeta);
     // Child OS process entry point when spawned as an isolated P2P mesh peer:
     if let Ok(dir_str) = env::var(ENV_PEER_DATADIR) {
@@ -413,7 +413,7 @@ fn scheduled_rule_change_activates_at_its_epoch_across_the_mesh() {
     }
     let _cluster_guard = CLUSTER_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // The peers here run the devnet profile (`spawn_mesh_peer_full`), so the CLI uses the
-    // wallets' keys for it (as each peer does for its miner.wallet).
+    // wallets' keys for it (as each peer does for its node.wallet).
     xcr_cli::set_cli_network(xcr_consensus::NetworkProfile::LocalDevnet);
     const ACTIVATE_AT: u64 = 18;
 
@@ -507,13 +507,13 @@ fn scheduled_rule_change_activates_at_its_epoch_across_the_mesh() {
 }
 
 #[test]
-fn continuous_multi_epoch_mining_miner_wallet_spend_and_1200b_mtu_wan_sync() {
+fn continuous_multi_epoch_node_wallet_spend_and_1200b_mtu_wan_sync() {
     if env::var(ENV_PEER_DATADIR).is_ok() {
         return;
     }
     let _cluster_guard = CLUSTER_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // The peers here run the practice network's profile, so the CLI uses the wallets' keys
-    // for it (as each peer does for its miner.wallet).
+    // for it (as each peer does for its node.wallet).
     xcr_cli::set_cli_network(xcr_consensus::NetworkProfile::TestnetBeta);
 
     let mut base_dir = env::temp_dir();
@@ -558,11 +558,11 @@ fn continuous_multi_epoch_mining_miner_wallet_spend_and_1200b_mtu_wan_sync() {
         thread::sleep(Duration::from_millis(50));
     }
 
-    // 2. Verify Peer 1..3 auto-generated `miner.wallet`s earned exact conserved PoNC rewards
+    // 2. Verify Peer 1..3 auto-generated `node.wallet`s earned exact conserved PoNC rewards
     //    (scaling with share difficulty) and Peer 1 can spend them directly via 1-RTT FastTransfer:
-    let miner1_wallet = p1_dir.join("miner.wallet");
-    let miner2_wallet = p2_dir.join("miner.wallet");
-    let miner3_wallet = p3_dir.join("miner.wallet");
+    let miner1_wallet = p1_dir.join("node.wallet");
+    let miner2_wallet = p2_dir.join("node.wallet");
+    let miner3_wallet = p3_dir.join("node.wallet");
     assert!(miner1_wallet.exists());
     let (
         _,
@@ -736,7 +736,7 @@ fn late_joiner_syncs_correctly_while_payments_keep_finalising() {
     }
     let _cluster_guard = CLUSTER_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // The peers here run the practice network's profile, so the CLI uses the wallets' keys
-    // for it (as each peer does for its miner.wallet).
+    // for it (as each peer does for its node.wallet).
     xcr_cli::set_cli_network(xcr_consensus::NetworkProfile::TestnetBeta);
     use std::sync::Arc;
     use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};

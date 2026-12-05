@@ -32,7 +32,7 @@
 //                            :::::::::::                                                         //
 // ============================================================================================== //
 
-//! The node's own identity key and its miner wallet: created on first run, loaded afterwards.
+//! The node's own identity key and its node wallet: created on first run, loaded afterwards.
 
 use super::*;
 use xcr_secrets::key_file::{NODE_IDENTITY, PLAIN_WALLET, SEALED_WALLET};
@@ -95,18 +95,33 @@ pub(super) fn load_or_create_node_identity(data_dir: &Path) -> io::Result<PeerId
     Ok(PeerIdentity::from_seed(seed))
 }
 
-/// Loads or creates `<data_dir>/miner.wallet` in standard `XCRSEED1` format so solo laptop miners
-/// can spend their continuous 60-second epoch rewards directly with `xcr-cli`.
+/// The node's own wallet file. An earlier build called it `miner.wallet`.
+pub(super) const NODE_WALLET_FILE: &str = "node.wallet";
+const EARLIER_NODE_WALLET_FILE: &str = "miner.wallet";
+
+/// Loads or creates `<data_dir>/node.wallet` in standard `XCRSEED1` format so the node can
+/// spend the epoch rewards it earned before a person's wallet was named.
 ///
-/// A miner wallet made by an earlier build is guessable. It may hold rewards, so it is never
-/// replaced silently: on mainnet the node refuses to mine into it, and elsewhere it warns. One a
-/// newer version wrote is refused with an upgrade message and left as it is. A new one is
-/// written owner-only and atomically ([`xcr_secrets::write_owner_only_file`]).
-pub(super) fn load_or_create_miner_wallet_pubkey(
+/// A file left as `miner.wallet` is renamed to `node.wallet` when that name is free. The seed
+/// is the same, so the coins stay. A node wallet made by an earlier build is guessable. It may
+/// hold rewards, so it is never replaced silently: on mainnet the node refuses to earn into it,
+/// and elsewhere it warns. One a newer version wrote is refused with an upgrade message and left
+/// as it is. A new one is written owner-only and atomically
+/// ([`xcr_secrets::write_owner_only_file`]).
+pub(super) fn load_or_create_node_wallet_pubkey(
     data_dir: &Path,
     network: NetworkProfile,
 ) -> io::Result<PublicKey> {
-    let wallet_path = data_dir.join("miner.wallet");
+    let current = data_dir.join(NODE_WALLET_FILE);
+    let earlier = data_dir.join(EARLIER_NODE_WALLET_FILE);
+    let wallet_path = if !current.exists() && earlier.exists() {
+        match fs::rename(&earlier, &current) {
+            Ok(()) => current,
+            Err(_) => earlier,
+        }
+    } else {
+        current
+    };
     let master = if wallet_path.exists() {
         let raw = fs::read(&wallet_path)?;
         PLAIN_WALLET.refuse_newer(&wallet_path, &raw)?;
@@ -129,7 +144,7 @@ pub(super) fn load_or_create_miner_wallet_pubkey(
         } else {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
-                "corrupted miner.wallet header",
+                "corrupted node.wallet header",
             ));
         }
     } else {
@@ -145,4 +160,52 @@ pub(super) fn load_or_create_miner_wallet_pubkey(
     let pocket_seed =
         xcr_contracts::keys::pocket_secret(&xcr_secrets::network_seed(&master, network));
     Ok(Keypair::from_seed(xcr_contracts::keys::ACCOUNT_SCHEME, pocket_seed).public_key())
+}
+
+/// File in the node data folder that names the wallet new rewards should reach.
+///
+/// It holds a public key only. The wallet seed and the PIN never go in it. A node that is
+/// already running reads it on its next maintenance pass and pays there from then on. Coins
+/// already earned stay in `node.wallet`.
+pub const PAY_TO_FILE: &str = "pay_to.pub";
+
+/// 1 scheme byte and 32 merkle-root bytes.
+pub fn pay_to_bytes(pk: &PublicKey) -> [u8; 33] {
+    let mut out = [0u8; 33];
+    out[0] = pk.scheme as u8;
+    out[1..].copy_from_slice(pk.merkle_root.as_bytes());
+    out
+}
+
+/// The public key in a [`PAY_TO_FILE`], or `None` when the bytes are not that format.
+pub fn pay_to_pubkey(bytes: &[u8]) -> Option<PublicKey> {
+    if bytes.len() != 33 {
+        return None;
+    }
+    let scheme = SignatureScheme::from_u8(bytes[0])?;
+    let mut root = [0u8; 32];
+    root.copy_from_slice(&bytes[1..]);
+    Some(PublicKey {
+        scheme,
+        merkle_root: Hash32(root),
+    })
+}
+
+#[cfg(test)]
+mod pay_to_tests {
+    use super::*;
+
+    #[test]
+    fn a_pay_to_file_roundtrips_and_a_damaged_one_is_refused() {
+        let pk = Keypair::from_seed(xcr_contracts::keys::ACCOUNT_SCHEME, [0x41; 32]).public_key();
+        let bytes = pay_to_bytes(&pk);
+        assert_eq!(pay_to_pubkey(&bytes), Some(pk));
+        assert_eq!(bytes.len(), 33);
+        assert!(pay_to_pubkey(&[]).is_none());
+        assert!(pay_to_pubkey(&[0u8; 33]).is_none());
+        assert!(pay_to_pubkey(&[0u8; 32]).is_none());
+        let mut flipped = bytes;
+        flipped[1] ^= 1;
+        assert_ne!(pay_to_pubkey(&flipped), Some(pk));
+    }
 }

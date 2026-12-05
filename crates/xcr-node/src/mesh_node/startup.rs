@@ -67,7 +67,7 @@ pub fn run_mesh_peer_with_reward_pubkey(
     let local_val_pk = identity.validator_public_key();
     let local_reward_pk = match reward_pubkey_override {
         Some(pk) => pk,
-        None => load_or_create_miner_wallet_pubkey(&cfg.data_dir, cfg.network)?,
+        None => load_or_create_node_wallet_pubkey(&cfg.data_dir, cfg.network)?,
     };
 
     let wal_path = cfg.data_dir.join("credit.wal");

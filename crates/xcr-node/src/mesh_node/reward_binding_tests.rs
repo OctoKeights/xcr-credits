@@ -209,7 +209,7 @@ fn a_seal_that_pays_someone_else_is_refused() {
     for (name, sealed) in [
         ("bound.wal", vec![bound(thief), unbound(solo)]),
         ("unbound.wal", vec![bound(wallet), unbound(thief)]),
-        // The wallet's work paid to the node key is still not where the miner chose.
+        // The wallet's work paid to the node key is still not the reward key the share named.
         ("node.wal", vec![bound(node), unbound(solo)]),
     ] {
         let (result, ledger) = seal(&mut m, &dir, name, &sealed);

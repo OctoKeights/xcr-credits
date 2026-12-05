@@ -70,7 +70,7 @@ pub fn is_current_seed(seed: &[u8; 32]) -> bool {
 }
 
 /// A fresh 32-byte master seed from the operating system's generator, carrying the version mark.
-/// Use this for every wallet, node identity, miner wallet and release-signing key.
+/// Use this for every wallet, node identity, node wallet and release-signing key.
 ///
 /// # Panics
 /// Panics if the operating system's generator fails (see `xcr_crypto::os_random_fill`): there is

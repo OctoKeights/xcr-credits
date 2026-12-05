@@ -35,7 +35,7 @@
 //! **True Distributed Multi-Peer P2P Node Engine (`xcr-node peer`)**.
 //!
 //! Each `MeshPeerConfig` instance holds **only its own persistent node identity** (`node_identity.bin`)
-//! and auto-generated spendable **`miner.wallet`** (`XCRSEED1`), discovers peers via Kademlia XOR DHT
+//! and auto-generated spendable **`node.wallet`** (`XCRSEED1`), discovers peers via Kademlia XOR DHT
 //! and STUN reflection + UDP hole-punching, encrypts all mesh traffic with quadruple-DH Noise
 //! `SessionCipher`s, continuously mines & seals PoNC epochs (`Epoch 0 -> 1 -> 2 -> ...`) with
 //! automatic solo-miner `Pocket` payouts and `70/15/15` `SecurityEndurancePool` smoothing, settles
@@ -113,6 +113,7 @@ mod gossip_outbox;
 mod gpu_prover;
 mod handovers;
 mod identity;
+pub use identity::{PAY_TO_FILE, pay_to_bytes, pay_to_pubkey};
 mod mine_and_vote;
 mod payment_guards;
 mod payment_handlers;

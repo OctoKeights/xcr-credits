@@ -415,7 +415,7 @@ impl ShadowRun {
             return Some("the shadow run opened a network connection".to_owned());
         }
         if super::trial::process_opened_secret(pid) {
-            return Some("the shadow run opened the node identity or the miner wallet".to_owned());
+            return Some("the shadow run opened the node identity or the node wallet".to_owned());
         }
         None
     }

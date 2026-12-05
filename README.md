@@ -156,12 +156,12 @@ Public validators in North America, Europe and Asia run the practice network, an
 A wallet has different keys and addresses on each network, all from the same 24 recovery words, and every signature names the network and the run it was made for, so a payment or any other signed operation made on the practice network can never be replayed on mainnet, nor on a later run of the practice network. Give `xcr-cli` the network with `--testnet` (or `--devnet` for a local test network); without one it uses mainnet's keys and signs for mainnet. Use the same network as the node you talk to: a node refuses what a wallet signed for another network.
 
 ```bash
-# Join the practice network and earn rewards into ./testnet-peer/miner.wallet
+# Join the practice network and earn rewards into ./testnet-peer/node.wallet
 cargo run --release -p xcr-node -- peer --testnet --bind 0.0.0.0:9501 --data-dir ./testnet-peer
 
 # Register a @name.xcr handle, then send a free transfer to it
-cargo run --release -p xcr-cli -- handle-register --testnet --wallet ./testnet-peer/miner.wallet --handle @alice.xcr
-cargo run --release -p xcr-cli -- pay-free --testnet --wallet ./testnet-peer/miner.wallet --to @alice.xcr --amount 1.00
+cargo run --release -p xcr-cli -- handle-register --testnet --wallet ./testnet-peer/node.wallet --handle @alice.xcr
+cargo run --release -p xcr-cli -- pay-free --testnet --wallet ./testnet-peer/node.wallet --to @alice.xcr --amount 1.00
 ```
 
 To run or update a practice-network validator on a Linux server (x86-64 or ARM64):
@@ -172,7 +172,7 @@ less redeploy-testnet-node.sh        # read it
 XCR_RELEASE=<tag> sh redeploy-testnet-node.sh
 ```
 
-Run it as the user that owns the node; run it as root only to have it install the systemd service, and only after reading it. The script starts a validator if none is running and, run as root on a machine with systemd, installs it as the service `xcr-node`. It checks a download the same way as the installers above, and refuses to install or update a Mainnet node without a verified signature; `XCR_RELEASE=<tag>` installs one named release, and `XCR_INSTALL=source` builds from source instead of downloading. Its backups of the data directory hold the node's identity and miner wallet, so only their owner can read them.
+Run it as the user that owns the node; run it as root only to have it install the systemd service, and only after reading it. The script starts a validator if none is running and, run as root on a machine with systemd, installs it as the service `xcr-node`. It checks a download the same way as the installers above, and refuses to install or update a Mainnet node without a verified signature; `XCR_RELEASE=<tag>` installs one named release, and `XCR_INSTALL=source` builds from source instead of downloading. Its backups of the data directory hold the node's identity and node wallet, so only their owner can read them.
 
 ---
 

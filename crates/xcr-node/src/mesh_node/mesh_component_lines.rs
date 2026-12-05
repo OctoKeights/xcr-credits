@@ -240,10 +240,10 @@ fn identity_line(dir: &Path) -> Result<String, String> {
     if first.address() != again.address() || first.address() == other.address() {
         return Err("mesh.identity did not keep one key per folder".to_owned());
     }
-    fs::write(dir.join("miner.wallet"), b"nope").map_err(|e| e.to_string())?;
-    let corrupt = load_or_create_miner_wallet_pubkey(dir, NetworkProfile::LocalDevnet);
+    fs::write(dir.join("node.wallet"), b"nope").map_err(|e| e.to_string())?;
+    let corrupt = load_or_create_node_wallet_pubkey(dir, NetworkProfile::LocalDevnet);
     if corrupt.is_ok() {
-        return Err("mesh.identity accepted a damaged miner wallet".to_owned());
+        return Err("mesh.identity accepted a damaged node wallet".to_owned());
     }
     Ok("mesh.identity reload=same other_folder=different damaged_wallet=refused".to_owned())
 }

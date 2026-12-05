@@ -149,8 +149,8 @@ pub fn verified_staged_binary(
 
 /// Atomically swaps `staged_bin` over the current `xcr-node` executable (preserving `<exe>.prev`
 /// and arming `update_boot_guard.txt`) and, strictly on `TestnetBeta` when `practice_network_run`
-/// increments, backs up `<data_dir>` while preserving `node_identity.bin`, `miner.wallet`,
-/// `peers.txt`, and `releases/`.
+/// increments, backs up `<data_dir>` while preserving `node_identity.bin`, `node.wallet`,
+/// an earlier `miner.wallet`, `peers.txt`, and `releases/`.
 pub fn stage_atomic_binary_swap(
     network: NetworkProfile,
     data_dir: &Path,
@@ -188,7 +188,7 @@ pub fn stage_atomic_binary_swap(
                 let name_s = fname.to_string_lossy();
                 if matches!(
                     name_s.as_ref(),
-                    "node_identity.bin" | "miner.wallet" | "peers.txt" | "releases"
+                    "node_identity.bin" | "node.wallet" | "miner.wallet" | "peers.txt" | "releases"
                 ) {
                     if p.is_file() {
                         let _ = fs::copy(&p, backup_dir.join(&fname));

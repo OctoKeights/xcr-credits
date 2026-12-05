@@ -50,7 +50,7 @@
 #      leaves a node alone that already runs that build. If there's no prebuilt node for this
 #      machine, or it won't run here, it builds from source in $XCR_SRC (default ~/credits).
 #   3. Backs up the node's data directory to ~/xcr-backups/ before touching anything. The
-#      backups hold the node's identity and miner wallet, so only their owner can read them.
+#      backups hold the node's identity and node wallet, so only their owner can read them.
 #   4. Restarts the node: `systemctl restart <unit>` if it has one, otherwise the same command
 #      line in the same directory, in the background, logging to ~/xcr-node.log.
 #
@@ -459,15 +459,16 @@ args_lines() {
 }
 
 # With XCR_RESET=1: the data directory goes aside and a fresh one starts the new run. The
-# node's identity and miner.wallet carry over, so the validator keeps its name and the operator
-# their wallet file; the chain stays behind. The node must not be running.
+# node's identity and node.wallet carry over, so the validator keeps its name and the operator
+# their wallet file. An earlier miner.wallet is copied too; the node renames it to node.wallet
+# on startup. The chain stays behind. The node must not be running.
 reset_data() {
     [ "$RESET" = 1 ] || return 0
     aside="$DATA-earlier-run-$(date +%Y%m%d-%H%M%S)"
     say "Moving $DATA aside to $aside; the node starts the new run from epoch 0"
     mv "$DATA" "$aside"
     (umask 077 && mkdir -p "$DATA")
-    for f in node_identity.bin miner.wallet; do
+    for f in node_identity.bin node.wallet miner.wallet; do
         if [ -f "$aside/$f" ]; then
             cp -p "$aside/$f" "$DATA/$f"
         fi
@@ -545,7 +546,7 @@ DATA="$(printf '%s\n' "$ARGV" | data_dir_of "$CWD")"
 if [ -n "$DATA" ]; then
     BACKUP="$HOME/xcr-backups/$(basename "$DATA")-$(date +%Y%m%d-%H%M%S).tar.gz"
     say "Backing up $DATA to $BACKUP"
-    # The backup holds the node's identity and miner wallet: only its owner may read it, and the
+    # The backup holds the node's identity and node wallet: only its owner may read it, and the
     # folder of backups too (also one an earlier version of this script left readable).
     (
         umask 077

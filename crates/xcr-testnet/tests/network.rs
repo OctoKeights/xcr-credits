@@ -119,7 +119,7 @@ fn payments_confirm_across_the_network() {
 }
 
 /// Proves CLAIM-NET-02: seven nodes seal epoch after epoch, each seal reaches every node, and
-/// every node's miner wallet is paid on every node. What the seals mint goes to the miners and
+/// every node's own wallet is paid on every node. What the seals mint goes to those wallets and
 /// to nobody else: their wallets hold the whole supply.
 #[test]
 fn epochs_seal_and_every_miner_is_paid() {
@@ -138,7 +138,7 @@ fn epochs_seal_and_every_miner_is_paid() {
             .iter()
             .map(|&miner| {
                 all.iter()
-                    .map(|&via| net.miner_balance(miner, via))
+                    .map(|&via| net.node_balance(miner, via))
                     .collect()
             })
             .collect();

@@ -376,7 +376,7 @@ restarts. Its place in the rollout waves is the wait that remains.
    ([RELEASE_AND_OPERATIONS.md](RELEASE_AND_OPERATIONS.md) §1).
 4. **Keep your data directory.** Upgrading never needs a fresh sync. On the practice network, a
    node that receives a signed updated version with a newer `PRACTICE_NETWORK_RUN` sets the old run's
-   ledger aside and keeps `node_identity.bin` and `miner.wallet`.
+   ledger aside and keeps `node_identity.bin`, `node.wallet`, and an earlier `miner.wallet`.
 5. **Install during the grace period, not on the last day.** Thirty days is there so that nobody
    has to rush.
 
@@ -408,7 +408,7 @@ which contract operations run only in the order a seal lists them, on Pockets th
   directory from another network or an earlier run, before reading or changing anything in it.
 - **Validators** run `XCR_RESET=1 scripts/redeploy-testnet-node.sh`. It backs up the data
   directory, stops the node, moves the directory aside, and starts the new build in a fresh one
-  that keeps the node's identity (`node_identity.bin`) and `miner.wallet`. All validators do this
+  that keeps the node's identity (`node_identity.bin`), `node.wallet`, and an earlier `miner.wallet`. All validators do this
   within a few minutes of each other, so the new run's first epochs have a quorum.
 - **Credits Desktop** moves its own practice-network node folder aside by itself.
 - **Wallets** keep their recovery words. Practice balances start from zero; wallets
@@ -850,7 +850,7 @@ new binary runs beside the old one, in its own low-priority process with
 `--shadow-replay`, and replays this node's own write-ahead log read-only from the start, then
 follows it as live payments and seals arrive. It is never in charge. The node starts it with a cleared environment, so it does not inherit
 the parent's secrets, and the only path it is given is the log. The node refuses the release
-if that process opens a socket, if on Linux it opens `node_identity.bin` or `miner.wallet`,
+if that process opens a socket, if on Linux it opens `node_identity.bin`, `node.wallet`, or an earlier `miner.wallet`,
 or if it prints anything other than a checkpoint, an alive line, or a failure
 (`crates/xcr-node/src/self_update/shadow.rs`, `trial.rs`).
 

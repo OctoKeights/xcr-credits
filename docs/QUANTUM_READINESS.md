@@ -182,7 +182,7 @@ only replaced, so the software now recognises them and moves people off them:
   `5e ed`, and `is_current_seed` checks it. The mark is part of the 32 seed bytes, so it
   survives the 24 recovery words, Shamir shares and every file format. A seed without it came
   from an earlier build (an old seed passes by chance once in 65,536). Fixing 16 bits leaves 240
-  bits of secret. Every wallet, node identity, miner wallet, gateway wallet and release key is
+  bits of secret. Every wallet, node identity, node wallet, gateway wallet and release key is
   now made this way.
 - **Wallets.** Credits Desktop and Credits Mobile flag an unmarked wallet, including one
   restored from old words, with a "Move to a new wallet" card: make the new wallet (saved
@@ -197,8 +197,8 @@ only replaced, so the software now recognises them and moves people off them:
   the node can start while the wallet is locked).
 - **Node identities** made by earlier builds are replaced automatically at startup, and the old
   file is kept as `node_identity.earlier-build.bin`. They hold no money, and committees are
-  elected afresh each epoch. **Miner wallets** may hold rewards, so a mainnet node refuses to
-  mine into an unmarked `miner.wallet` and says how to move it; other networks warn.
+  elected afresh each epoch. **Node wallets** may hold rewards, so a mainnet node refuses to
+  earn into an unmarked `node.wallet` and says how to move it; other networks warn.
 - **Release key.** `xcr-cli release-keygen` refuses an existing unmarked key and makes a marked
   one for a new file.
 
@@ -212,8 +212,8 @@ only replaced, so the software now recognises them and moves people off them:
    key. Every later release is signed with the new key. An app that missed build 117 can't update
    itself again; it needs a fresh download.
 2. **Validators: replaced 2026-11-30.** All three seed validators run build 119
-   (`0.4.119.00c561c`, the release workflow's Linux build). Each mainnet node mines into a fresh,
-   version-marked `miner.wallet` backed up offline with a 24-word recovery phrase (the earlier
+   (`0.4.119.00c561c`, the release workflow's Linux build). Each mainnet node earns into a fresh,
+   version-marked `node.wallet` backed up offline with a 24-word recovery phrase (the earlier
    standby wallet held nothing, as mainnet hasn't launched), and every node replaced its own
    transport/validator identity. Practice-network nodes only warn on unmarked wallets, and test
    coins can be moved with `xcr-cli move-wallet`.
@@ -702,7 +702,7 @@ add test coverage at no extra risk.
   4. **Wallets (done 2026-11-29):** `pocket_keypair` (`xcr-contracts/src/keys.rs`, re-exported
      as `xcr_sdk::wallet_keys`) now derives a
      `HybridSchnorr25519MlDsa65` key (`ACCOUNT_SCHEME`), so the CLI, desktop, gateway, mobile
-     wallet and node `miner.wallet` all create hybrid accounts. Mainnet refuses to register or
+     wallet and node `node.wallet` all create hybrid accounts. Mainnet refuses to register or
      accept gossip for accounts of any other scheme. The end-to-end daemon test now sends a
      hybrid first spend, restarts the node from its WAL, and sends a second spend that is
      checked against the replayed bundle.

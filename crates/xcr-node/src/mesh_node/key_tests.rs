@@ -127,22 +127,39 @@ fn a_data_folder_from_another_network_or_run_is_refused() {
 }
 
 #[test]
-fn an_old_miner_wallet_is_refused_on_mainnet_only() {
+fn an_old_node_wallet_is_refused_on_mainnet_only() {
     let dir = temp("miner");
     fs::write(
-        dir.join("miner.wallet"),
+        dir.join("node.wallet"),
         file(WALLET_FILE_MAGIC, [42u8; 32]),
     )
     .unwrap();
-    let err = load_or_create_miner_wallet_pubkey(&dir, NetworkProfile::Mainnet).unwrap_err();
+    let err = load_or_create_node_wallet_pubkey(&dir, NetworkProfile::Mainnet).unwrap_err();
     assert!(err.to_string().contains("earlier build"), "{err}");
-    assert!(load_or_create_miner_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).is_ok());
+    assert!(load_or_create_node_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).is_ok());
 
     // A missing one is made fresh, with this version's mark.
-    fs::remove_file(dir.join("miner.wallet")).unwrap();
-    assert!(load_or_create_miner_wallet_pubkey(&dir, NetworkProfile::Mainnet).is_ok());
-    let raw = fs::read(dir.join("miner.wallet")).unwrap();
+    fs::remove_file(dir.join("node.wallet")).unwrap();
+    assert!(load_or_create_node_wallet_pubkey(&dir, NetworkProfile::Mainnet).is_ok());
+    let raw = fs::read(dir.join("node.wallet")).unwrap();
     assert!(xcr_sdk::is_current_seed(raw[8..40].try_into().unwrap()));
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_earlier_miner_wallet_file_becomes_node_wallet() {
+    let dir = temp("adopt-wallet");
+    let bytes = file(WALLET_FILE_MAGIC, xcr_secrets::new_master_seed());
+    fs::write(dir.join("miner.wallet"), &bytes).unwrap();
+    load_or_create_node_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).unwrap();
+    assert!(!dir.join("miner.wallet").exists());
+    assert_eq!(fs::read(dir.join("node.wallet")).unwrap(), bytes);
+
+    // A node.wallet that is already there stays. The earlier file is left beside it.
+    fs::write(dir.join("miner.wallet"), b"earlier").unwrap();
+    load_or_create_node_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).unwrap();
+    assert_eq!(fs::read(dir.join("node.wallet")).unwrap(), bytes);
+    assert_eq!(fs::read(dir.join("miner.wallet")).unwrap(), b"earlier");
     let _ = fs::remove_dir_all(&dir);
 }
 
@@ -166,21 +183,21 @@ fn key_files_from_a_newer_version_are_refused_and_left_as_they_are() {
     );
     let _ = fs::remove_dir_all(&dir);
 
-    // Likewise a miner wallet from a newer version, plain or sealed.
+    // Likewise a node wallet from a newer version, plain or sealed.
     let dir = temp("newer-miner");
     for magic in [*b"XCRSEED2", *b"XCRENC07"] {
         let newer = file(magic, [42u8; 32]);
-        fs::write(dir.join("miner.wallet"), &newer).unwrap();
+        fs::write(dir.join("node.wallet"), &newer).unwrap();
         let err =
-            load_or_create_miner_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).unwrap_err();
+            load_or_create_node_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).unwrap_err();
         assert_eq!(err.kind(), io::ErrorKind::Unsupported, "{err}");
         assert!(err.to_string().contains("upgrade"), "{err}");
-        assert_eq!(fs::read(dir.join("miner.wallet")).unwrap(), newer);
+        assert_eq!(fs::read(dir.join("node.wallet")).unwrap(), newer);
     }
     // A new one is private to the node's user.
-    fs::remove_file(dir.join("miner.wallet")).unwrap();
-    load_or_create_miner_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).unwrap();
+    fs::remove_file(dir.join("node.wallet")).unwrap();
+    load_or_create_node_wallet_pubkey(&dir, NetworkProfile::TestnetBeta).unwrap();
     #[cfg(any(unix, windows))]
-    assert!(xcr_secrets::is_owner_only(&dir.join("miner.wallet")));
+    assert!(xcr_secrets::is_owner_only(&dir.join("node.wallet")));
     let _ = fs::remove_dir_all(&dir);
 }

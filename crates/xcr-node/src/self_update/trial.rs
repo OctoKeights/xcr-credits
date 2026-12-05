@@ -1,7 +1,7 @@
 //! How a node runs a release it has not installed yet.
 //!
 //! The trial process gets a cleared environment, plus the few variables the operating system
-//! needs to start a program. It is not given the node identity or the miner wallet. The shadow
+//! needs to start a program. It is not given the node identity or the node wallet. The shadow
 //! run then refuses the release if that process opens a socket, opens either of those files,
 //! or prints anything other than a checkpoint.
 
@@ -64,7 +64,8 @@ pub(super) fn process_has_socket(pid: u32) -> bool {
     }
 }
 
-/// `true` when this process has the node identity or the miner wallet open.
+/// `true` when this process has the node identity or the node wallet open.
+/// An earlier build stored that wallet as `miner.wallet`, and opening that name counts too.
 pub(super) fn process_opened_secret(pid: u32) -> bool {
     #[cfg(unix)]
     {
@@ -97,7 +98,9 @@ fn unix_opened_secret(pid: u32) -> bool {
     dir.flatten().any(|entry| {
         std::fs::read_link(entry.path()).ok().is_some_and(|target| {
             let name = target.to_string_lossy();
-            name.ends_with("node_identity.bin") || name.ends_with("miner.wallet")
+            name.ends_with("node_identity.bin")
+                || name.ends_with("node.wallet")
+                || name.ends_with("miner.wallet")
         })
     })
 }

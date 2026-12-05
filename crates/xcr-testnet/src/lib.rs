@@ -656,14 +656,14 @@ impl Testnet {
         xcr_wallet::cli_send_bulletproof_payment(wallet, to.as_bytes(), amount, fee, self.addr(via))
     }
 
-    /// The wallet node `i` mines into (`miner.wallet` in its data folder).
-    pub fn miner_wallet(&self, i: usize) -> WalletFile {
-        WalletFile::new(self.data_dir(i).join("miner.wallet"))
+    /// The node's own wallet (`node.wallet` in its data folder).
+    pub fn node_wallet(&self, i: usize) -> WalletFile {
+        WalletFile::new(self.data_dir(i).join("node.wallet"))
     }
 
-    /// The balance of node `i`'s miner wallet, as node `via` holds it.
-    pub fn miner_balance(&self, i: usize, via: usize) -> Option<Amount> {
-        match xcr_wallet::cli_get_balance(&self.miner_wallet(i), self.addr(via)) {
+    /// The balance of node `i`'s own wallet, as node `via` holds it.
+    pub fn node_balance(&self, i: usize, via: usize) -> Option<Amount> {
+        match xcr_wallet::cli_get_balance(&self.node_wallet(i), self.addr(via)) {
             Ok((
                 _,
                 NodeRpcResponse::PocketInfo {

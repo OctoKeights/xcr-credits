@@ -289,7 +289,7 @@ jobs:
           if grep -q "Restarting .*\.service" out.txt; then echo "it restarted a systemd service"; exit 1; fi
           grep -q "Node is running again" out.txt
           ls ~/xcr-backups/data-*.tar.gz
-          # The backup holds the node identity and miner wallet: owner-only.
+          # The backup holds the node identity and node wallet: owner-only.
           [ "$(stat -c %a ~/xcr-backups)" = 700 ]
           for b in ~/xcr-backups/data-*.tar.gz; do [ "$(stat -c %a "$b")" = 600 ]; done
           after="$(ss -Hulpn 'sport = :9501' | sed -n 's/.*pid=\([0-9]*\).*/\1/p')"
@@ -328,7 +328,7 @@ jobs:
           grep -q "signature verified" out.txt
           grep -q "Node is running again" out.txt
 
-      - name: XCR_RESET=1 sets the chain aside and keeps the node's identity and miner wallet
+      - name: XCR_RESET=1 sets the chain aside and keeps the node's identity and node wallet
         run: |
           cd ../node
           identity="$(sha256sum data/node_identity.bin | cut -d' ' -f1)"
@@ -339,6 +339,6 @@ jobs:
           cd ../node
           ls -d data-earlier-run-*/credit.wal
           [ "$(sha256sum data/node_identity.bin | cut -d' ' -f1)" = "$identity" ]
-          [ -f data/miner.wallet ]
+          [ -f data/node.wallet ]
           for i in $(seq 30); do [ -f data/network.txt ] && break; sleep 1; done
           grep -q "xcr-devnet-local run 1" data/network.txt
