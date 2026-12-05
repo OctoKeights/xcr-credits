@@ -538,7 +538,7 @@ Credits is split into seven repositories ([RELEASE_AND_OPERATIONS.md](RELEASE_AN
 
 | Tier | Repositories and scope | Network coordination needed |
 | :--- | :--- | :--- |
-| **Tier 1: screens and a person's own tools** | `xcr-web`, `xcr-ios`, `xcr-android`, `xcr-ui`, `xcr-gateway`, `xcr-desktop`, and the CLI, wallet, and SDK when the change does not alter what a node computes | **None.** No release keys. Publish or redeploy at any time. No node restarts. |
+| **Tier 1: screens and a person's own tools** | `xcr-websites`, `xcr-ios`, `xcr-android`, `xcr-ui`, `xcr-gateway`, `xcr-desktop`, and the CLI, wallet, and SDK when the change does not alter what a node computes | **None.** No release keys. Publish or redeploy at any time. No node restarts. |
 | **Tier 2: a new node binary that does not change consensus** | `xcr-core` changes outside the rules layer (P2P and RPC denial-of-service guards, catch-up validation, performance, added client RPC tags) | **The release keys, the shadow run, and the compute vote when it counts (§11).** Patched and unpatched nodes still compute the same state roots. The node is updated in place and keeps its data directory. |
 | **Tier 3: consensus and wire rule additions** | `xcr-core` changes to `state_merkle_root()`, PoNC share validity, what a contract operation does, ZK or STARK verifiers, or the meaning of a WAL record | **Gated by epoch in `RuleSchedule`:** §3 signalling for features, §4 fixed epoch for consensus bug fixes. Mainnet never resets. |
 

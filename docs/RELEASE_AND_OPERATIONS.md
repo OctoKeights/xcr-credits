@@ -25,7 +25,7 @@ xcr-org/xcr-core  (tag: core-X.Y.Z; 29 crates, no external crates in Cargo.lock)
  │     ├──► xcr-org/xcr-desktop  (pins both core-X.Y.Z and ui-X.Y.Z; tag: desktop-X.Y.N)
  │     ├──► xcr-org/xcr-ios      (pins ui-X.Y.Z)
  │     └──► xcr-org/xcr-android  (pins ui-X.Y.Z)
- └──► xcr-org/xcr-web      (checks its CLI, RPC, HTTP and SDK reference against xcr-core and xcr-gateway)
+ └──► xcr-org/xcr-websites      (checks its CLI, RPC, HTTP and SDK reference against xcr-core and xcr-gateway)
 ```
 
 **How a repository pins another.** A downstream `Cargo.toml` names each upstream crate by Git tag, for example `xcr-sdk = { git = "https://github.com/xcr-org/xcr-core.git", tag = "core-0.5.5" }`. A downstream repository therefore moves to a new core or UI release only when its own `Cargo.toml` is edited. At the time of writing `xcr-gateway`, `xcr-ui` and `xcr-desktop` pin `core-0.5.5`; `xcr-desktop`, `xcr-ios` and `xcr-android` pin `ui-0.5.4`.
@@ -47,7 +47,7 @@ Follow these steps for a release `X.Y.Z` that crosses repositories.
 3. **`xcr-desktop`, `xcr-ios` and `xcr-android`** (in parallel, once `ui-X.Y.Z` is on GitHub)
    - **`xcr-desktop`:** add one to `BUILD_NUMBER`, set the version in `Cargo.toml`, and set the tags in `crates/xcr-desktop/Cargo.toml` (`core-X.Y.Z` and `ui-X.Y.Z`). Run `cargo fetch`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`, then commit and push `main`. Publish the app as described under "Publishing Credits Desktop" below.
    - **`xcr-ios` and `xcr-android`:** set the version in `Cargo.toml` and the tags in `crates/*/Cargo.toml` to `ui-X.Y.Z`. Run `cargo fetch`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`, then commit and push `main`.
-4. **`xcr-web`**
+4. **`xcr-websites`**
    1. Rebuild the reference blocks in `web/dev/` (`scripts/dev-site.rs`) and, if `xcr-core/docs/*.md` changed, rebuild `web/org/` (`web/org/tools/build.rs`):
       ```bash
       rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
@@ -152,12 +152,12 @@ Each release has an archive manifest, `credits-archives.manifest` (`XCR_ARCHIVES
    - When moving to a new `core-X.Y.Z` or `ui-X.Y.Z`, run `cargo fetch` so that third-party interface and graphics crates keep their versions. Run `cargo update` only when you mean to update third-party dependencies, and regenerate `assets/licences.txt` in the same change.
 3. **Version format test (`xcr-types`).**
    - `crates/xcr-types/build.rs` embeds the version series (`MAJOR.MINOR`, for example `0.5`), the sequential `BUILD_NUMBER` and the seven-character Git hash (for example `0.5.203.2d8bafc`). When `MAJOR.MINOR` changes, update `build_number_and_short_git_hash_version_format` in `crates/xcr-types/src/tests.rs`.
-4. **Developer reference generated from source (`xcr-web/scripts/dev-site.rs`).** The `xcr-web` CI checks out `xcr-core` and `xcr-gateway` and fails if a public surface is undocumented:
+4. **Developer reference generated from source (`xcr-websites/scripts/dev-site.rs`).** The `xcr-websites` CI checks out `xcr-core` and `xcr-gateway` and fails if a public surface is undocumented:
    - A new `pub mod <name>;` in `crates/xcr-sdk/src/lib.rs` needs an entry in `SDK_MODULES`.
    - A new CLI subcommand or flag in `crates/xcr-cli/src/main.rs` needs an entry in `CLI_DOCS` and, for a flag that takes a value, in `value_hint`.
    - A new JSON-RPC method (`jsonrpc.rs`) or HTTP route (`live_wallet.rs`) in `xcr-gateway` needs an entry in `JSONRPC_DOCS` or `HTTP_DOCS`.
    - A new `NodeRpcRequest` or `NodeRpcResponse` variant is picked up automatically, with its tag read from `crates/xcr-net-protocol/src/rpc/request_table.rs` or `response_table.rs`.
-   - Any "<number> crates" in `xcr-web`'s README, `docs/` or `web/` must equal the number of crates in this workspace, and the `xcr-credits.org` pages generated from these documents (`web/org/tools/build.rs`) must match a rebuild from `main`. So a new crate, or a change to `WHITEPAPER.md`, `CONSENSUS_PONC.md`, `QUANTUM_READINESS.md`, `ZK_COMPLIANCE.md`, `UPGRADES.md`, `SECURITY.md`, `LICENSING.md` or `TRADEMARK.md`, turns `xcr-web`'s CI red until the site is regenerated.
+   - Any "<number> crates" in `xcr-websites`'s README, `docs/` or `web/` must equal the number of crates in this workspace, and the `xcr-credits.org` pages generated from these documents (`web/org/tools/build.rs`) must match a rebuild from `main`. So a new crate, or a change to `WHITEPAPER.md`, `CONSENSUS_PONC.md`, `QUANTUM_READINESS.md`, `ZK_COMPLIANCE.md`, `UPGRADES.md`, `SECURITY.md`, `LICENSING.md` or `TRADEMARK.md`, turns `xcr-websites`'s CI red until the site is regenerated.
 5. **Layers and pinned formats (`xcr-core`).** `crates/xcr-contracts/tests/layers.rs` fails if a crate depends on a lower layer or has no layer, and the vector files under `crates/*/tests/vectors/` pin every wire and storage format ([UPGRADES.md](UPGRADES.md) §10).
 6. **Workflows run pinned code with the least rights.** Every GitHub Action in every repository is named by a full commit SHA, with the release it came from in a comment (`uses: actions/checkout@fbc6…09 # v5.1.0`), so a moved tag can't change what runs. To update one, look up the new release's commit (`git ls-remote https://github.com/<owner>/<action> refs/tags/<tag>`, using the `^{}` line for an annotated tag) and change the SHA and the comment together. A workflow's top-level `permissions` is `contents: read`; only the jobs that publish a release ask for `contents: write`. CodeQL scans each repository's Rust and workflow files. For Rust, `build-mode: none` is the only mode CodeQL supports; it still compiles and runs build scripts and expands macros through rust-analyzer.
 
@@ -169,7 +169,7 @@ Each release has an archive manifest, `credits-archives.manifest` (`XCR_ARCHIVES
 
 | Tier | Scope | Coordination required |
 | :--- | :--- | :--- |
-| **Tier 1: screens and a person's own tools** | `xcr-web`, `xcr-ios`, `xcr-android`, `xcr-ui`, `xcr-gateway`, `xcr-desktop`, and the CLI, wallet, and SDK when a node computes the same things | **None.** No release keys. Ship at any time. No node restarts and no effect on the protocol. |
+| **Tier 1: screens and a person's own tools** | `xcr-websites`, `xcr-ios`, `xcr-android`, `xcr-ui`, `xcr-gateway`, `xcr-desktop`, and the CLI, wallet, and SDK when a node computes the same things | **None.** No release keys. Ship at any time. No node restarts and no effect on the protocol. |
 | **Tier 2: a new node binary that does not change consensus** | `xcr-core` changes outside consensus (P2P and RPC denial-of-service guards, sync checks, performance, added client RPC tags) | **The release keys, the shadow run, and the compute vote when the window is wide enough** ([UPGRADES.md](UPGRADES.md) §10 and §11). No epoch change. Nodes are updated in place and keep their data directory. |
 | **Tier 3: consensus and wire rule additions** | `xcr-core` changes to `state_merkle_root()`, PoNC share rules, what a contract operation does, ZK or STARK verifiers, or the meaning of a WAL record | **Gated by epoch in `RuleSchedule`:** 85% compute signalling over 30 days and 30 days of grace for features, or a fixed epoch for a consensus bug fix only. New tags only; an existing wire or WAL tag is never redefined ([UPGRADES.md](UPGRADES.md)). |
 
@@ -320,4 +320,4 @@ A wrong height or period start time cannot make nodes accept a wrong block: at w
 - [ ] **Genesis time and Bitcoin checkpoint (`crates/xcr-consensus`).** Set the genesis time and pin `MAINNET_BTC_GENESIS_CHECKPOINT` in the launch release (see the two sections above). Until the checkpoint is pinned no build can unlock Mainnet.
 - [ ] **Introducer nodes (`crates/xcr-consensus/src/lifecycle.rs`).** Run `scripts/redeploy-testnet-node.sh` on each introducer listed in `TESTNET_SEED_NODES` and `MAINNET_SEED_NODES` (five addresses today; port `9501` for the practice network, `9500` for Mainnet standby) and let them run under multi-region traffic before launch.
 - [ ] **Windows code signing.** Set up Azure Artifact Signing as described under *Windows code signing* (§1) in both `xcr-core` and `xcr-desktop`. A Mainnet tag of `xcr-core` refuses to publish unsigned Windows binaries. macOS (Developer ID, notarised), iOS and Android signing follow when those apps ship.
-- [ ] **Websites (`xcr-web`).** Confirm that `xcr-credits.{com,org,dev,net}` publish, either through Cloudflare Workers Builds or with the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+- [ ] **Websites (`xcr-websites`).** Confirm that `xcr-credits.{com,org,dev,net}` publish, either through Cloudflare Workers Builds or with the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.

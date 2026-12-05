@@ -185,7 +185,7 @@ file unchanged.
 | `release/X.Y` | `xcr-core`, `xcr-gateway`, `xcr-ui`, `xcr-desktop`, `xcr-ios`, `xcr-android` | One release series (`0.5`, `0.6`, …): its release candidates, its point releases and fixes copied from `main`. Never merged back. | Maintainers, by copying commits from `main` |
 | `explorer-data` | `xcr-gateway` | The network snapshot (`explorer.json`) that the explorer page reads. Rewritten every run. | `.github/workflows/explorer.yml` only |
 
-`xcr-web` has no release branch: the websites publish from `main` (Tier 1), and their reference
+`xcr-websites` has no release branch: the websites publish from `main` (Tier 1), and their reference
 pages follow the newest `xcr-core` release.
 
 Branches outside this table are short-lived work branches and are deleted once their work
@@ -223,7 +223,7 @@ series has one.
 
 | What | Typical rhythm | Release candidate |
 | :--- | :--- | :--- |
-| Websites (`xcr-web`) | Whenever ready | None; CI checks the reference pages |
+| Websites (`xcr-websites`) | Whenever ready | None; CI checks the reference pages |
 | Apps (`xcr-ui`, `xcr-desktop`, `xcr-ios`, `xcr-android`) and the gateway | About monthly | At least 1 week with testers, against the practice network |
 | Node, Tier 2 (`xcr-core` outside consensus) | About every two months | At least 2 weeks on practice-network nodes |
 | Node, Tier 3 (rule changes) | Not more than twice a year, each change tied to a proposal | At least 4 weeks on the practice network with the deployment active there, before the Mainnet start epoch |
@@ -338,7 +338,7 @@ four websites names the same channel in `/.well-known/security.txt` (RFC 9116), 
 maintainer pushes straight to `main` in every repository, there is no code freeze, and CI
 reports problems after a push instead of blocking it. These settings are switched on when the
 project starts taking outside pull requests, for each of the six versioned repositories (for
-`xcr-web`, use only `main`). Names are those used by GitHub in December 2026.
+`xcr-websites`, use only `main`). Names are those used by GitHub in December 2026.
 
 **Organisation (`github.com/xcr-org` → Settings).**
 1. Authentication security: require two-factor authentication for everyone.

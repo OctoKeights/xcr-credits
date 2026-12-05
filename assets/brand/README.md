@@ -28,7 +28,7 @@ The Credits logo is the **shield mark**. It is a two-layer shield carrying the C
 - `app-icon-ios-1024.png` and `app-icon-android-foreground-432.png` for the store builds.
 - `github-avatar-1024.png` and `github-social-preview-1280.png` for GitHub. Neither can be set through the API: upload them in the organisation's and the repository's settings.
 
-The other repositories keep copies of these files. Credits Desktop's window and taskbar icon is a copy of `png/credits-256.png` in [`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui) (`crates/xcr-ui/assets/credits-256.png`). The websites in [`xcr-org/xcr-web`](https://github.com/xcr-org/xcr-web) use `web/shared/logo.svg` (a copy of the small mark) as their header logo and favicon. The xcr-credits.org brand page offers the mark, the small mark, the symbol and a selection of the PNGs as downloads.
+The other repositories keep copies of these files. Credits Desktop's window and taskbar icon is a copy of `png/credits-256.png` in [`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui) (`crates/xcr-ui/assets/credits-256.png`). The websites in [`xcr-org/xcr-websites`](https://github.com/xcr-org/xcr-websites) use `web/shared/logo.svg` (a copy of the small mark) as their header logo and favicon. The xcr-credits.org brand page offers the mark, the small mark, the symbol and a selection of the PNGs as downloads.
 
 ## Regenerating the PNGs
 
@@ -39,7 +39,7 @@ cd assets/brand/render
 cargo run --release
 ```
 
-Then copy the changed files to the repositories that use them: `crates/xcr-ui/assets/` in `xcr-ui`, and `web/shared/logo.svg` and `logo-full.svg` in `xcr-web`. Finally, rebuild xcr-credits.org (see `web/org/README.md` in `xcr-web`), which copies the brand kit downloads.
+Then copy the changed files to the repositories that use them: `crates/xcr-ui/assets/` in `xcr-ui`, and `web/shared/logo.svg` and `logo-full.svg` in `xcr-websites`. Finally, rebuild xcr-credits.org (see `web/org/README.md` in `xcr-websites`), which copies the brand kit downloads.
 
 ## Using the mark
 

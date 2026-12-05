@@ -21,8 +21,8 @@
 - [ ] No file under `crates/*/tests/vectors/` changed, or every changed line is explained above (a changed line is always Tier 3)
 - [ ] A rule change is a new `RuleSchedule` entry, not an edit to an existing rule
 - [ ] Documents updated in the same change, and `docs/CLAIMS.md` if a claim's wording or status changed
-- [ ] Changes needed in other repositories (`xcr-gateway`, `xcr-ui`, `xcr-desktop`, `xcr-ios`, `xcr-android`, `xcr-web`) are listed below
+- [ ] Changes needed in other repositories (`xcr-gateway`, `xcr-ui`, `xcr-desktop`, `xcr-ios`, `xcr-android`, `xcr-websites`) are listed below
 
 ## Other repositories affected
 
-<!-- For example: "xcr-web: rebuild the developer reference (new CLI flag)". Write "None" if none. -->
+<!-- For example: "xcr-websites: rebuild the developer reference (new CLI flag)". Write "None" if none. -->
